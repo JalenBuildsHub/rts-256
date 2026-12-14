@@ -182,8 +182,32 @@ async function api(path, body) {
   }
 }
 
+function clearMatchInteraction() {
+  keys.clear();
+  if (drag) {
+    try { canvas.releasePointerCapture(drag.pointerId); } catch {}
+  }
+  drag = null;
+  hoveredId = null;
+  pointer.inside = false;
+  commandMarkers = [];
+  cancelCommand();
+  clearTimeout(toastTimer);
+  toastTimer = null;
+  $("battle-toast").hidden = true;
+  for (const id of ["menu-dialog", "help-dialog"]) {
+    if ($(id).open) $(id).close();
+  }
+}
+function setBackgroundInert(inert) {
+  for (const id of ["game", "waiting", "lobby"]) $(id).inert = inert;
+}
 function resetSession() {
   clearTimeout(pollTimer);
+  clearMatchInteraction();
+  setBackgroundInert(false);
+  lastFrame = performance.now();
+  $("boot-error").hidden = true;
   requestGeneration = networkCoordinator.reset();
   polling = false;
   pollFailures = 0;
@@ -285,12 +309,14 @@ async function resumeRoom(code) {
 function applyRoom(data) {
   if (data.playerId) playerId = data.playerId;
   if (data.epoch) epoch = data.epoch;
+  const selfPlayer = data.snapshot?.players?.find((player) => player.id === playerId);
+  if (typeof selfPlayer?.name === "string" && selfPlayer.name) $("player-name").value = selfPlayer.name.slice(0, 24);
   if (data.phase === "waiting") {
     $("lobby").hidden = true;
     $("game").hidden = true;
     $("waiting").hidden = false;
     $("waiting-code").textContent = roomCode;
-    $("waiting-name").textContent = data.snapshot?.players?.find((player) => player.id === playerId)?.name || "You";
+    $("waiting-name").textContent = selfPlayer?.name || "You";
     $("waiting-status").textContent = "Connected. Waiting for your opponent.";
     return;
   }
@@ -349,8 +375,6 @@ async function leaveMatch(showLobby = true) {
   mode = null;
   roomCode = null;
   storeRoom(null);
-  if ($("menu-dialog").open) $("menu-dialog").close();
-  if ($("help-dialog").open) $("help-dialog").close();
   if (showLobby) {
     $("game").hidden = true;
     $("waiting").hidden = true;
@@ -960,6 +984,9 @@ function drawPreview() {
 function showResult() {
   networkCoordinator.finish();
   finishedShown=true;clearTimeout(pollTimer);
+  clearMatchInteraction();
+  setBackgroundInert(true);
+  refreshActionAvailability();
   const winning=view.result?.winnerTeam;
   const draw=winning==null;
   const won=winning===ownTeam();
@@ -979,6 +1006,9 @@ function showTerminalResult(reason) {
   if(finishedShown)return;
   networkCoordinator.finish();
   finishedShown=true;clearTimeout(pollTimer);
+  clearMatchInteraction();
+  setBackgroundInert(true);
+  refreshActionAvailability();
   $("waiting").hidden=true;$("lobby").hidden=true;
   if(view)showGame();
   $("result-heading").textContent="Match ended.";
@@ -1008,7 +1038,7 @@ canvas.addEventListener("pointermove",(event)=>{
 });
 canvas.addEventListener("pointerleave",()=>{pointer.inside=false;hoveredId=null;});
 canvas.addEventListener("pointerup",(event)=>{
-  if(!drag||event.pointerId!==drag.pointerId||!view)return;
+  if(!drag||event.pointerId!==drag.pointerId||!view||finishedShown)return;
   const current=drag;drag=null;
   try{canvas.releasePointerCapture(event.pointerId);}catch{}
   const point=eventPoint(event),world=screenToWorld(point.x,point.y);

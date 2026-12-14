@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "test": "interactive-browser-observations",
+  "observedDate": "2026-12-14",
+  "browser": "Connected Edge browser; exact browser version not captured in the test record",
+  "executedAtUtc": null,
+  "deploymentDuringObservedFlows": "2b48deb4e6284910900a2adbbca08834",
+  "laterWaitingNamePresentationFixDeployment": "4a2821c97c4e48d49bd4661a27f6aae6",
+  "publicUrl": "https://rts-256-prealpha.johnsonjjalen.workers.dev",
+  "desktopViewport": {
+    "width": 820,
+    "height": 778
+  },
+  "mobileLobbyViewport": {
+    "width": 390,
+    "height": 844
+  },
+  "humanParticipants": 0,
+  "operator": "automated assistant controlling the rendered browser UI",
+  "observations": [
+    {
+      "flow": "Start practice",
+      "result": "Rendered settlement, bot, map and controls appeared"
+    },
+    {
+      "flow": "Gather and deposit",
+      "result": "Food rose from 120 to 240 in the rendered HUD"
+    },
+    {
+      "flow": "Place barracks",
+      "result": "Construction appeared and timber decreased by 100 to 60"
+    },
+    {
+      "flow": "Train worker",
+      "result": "Food cost of 30 was applied and a worker spawned"
+    },
+    {
+      "flow": "Army movement",
+      "result": "Selected military unit accepted map orders through the UI"
+    },
+    {
+      "flow": "Create invitation and refresh",
+      "result": "Room code and same guest seat resumed; a name presentation defect was found and fixed afterward"
+    },
+    {
+      "flow": "Mobile lobby",
+      "result": "No horizontal overflow at 390 pixels"
+    },
+    {
+      "flow": "Browser console",
+      "result": "No errors observed during the recorded checks"
+    }
+  ],
+  "resultRematch": "Not observed to completion; the connected browser became unavailable. Subsequent controller tests are not visual verification.",
+  "screenshot": {
+    "filename": "RTS-256-Live-Prealpha.png",
+    "sha256": "711a4c61b7e33174ad4f42997ab243b9ea017ff383020bd3fbe0d1af490edcd6",
+    "bytes": 42556,
+    "scope": "Practice after gathering and barracks placement"
+  },
+  "limitations": [
+    "Not an independent human usability test",
+    "Not a two-browser human online match",
+    "Mobile lobby only; touch gameplay not qualified",
+    "Subsequent client fixes require a new rendered result/rematch check",
+    "No large-match or performance inference"
+  ],
+  "latestClientCloudBrowserCheck": {
+    "testedDeploymentId": "0c6908d89b7f47bfb62535fc9c03b58b",
+    "observedDate": "2026-12-14",
+    "browser": "cloud Chrome through the documented browser API",
+    "practiceStarted": true,
+    "initialHUD": {
+      "name": "Release QA",
+      "food": 120,
+      "timber": 160,
+      "population": "4/24",
+      "remainingTime": "08:00"
+    },
+    "openMenu": "Rendered notice states the match continues while the menu is open",
+    "laterObservation": "CDP prepare-tab timeouts prevented AX/DOM/screenshot observations; cleanup also encountered an Emulation.setTimezoneOverride timeout",
+    "resultRematch": "Not observed",
+    "cause": "Undetermined browser-control failure; not evidence of an application crash"
+  }
+}

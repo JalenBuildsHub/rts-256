@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-14",
+  "commit": "da2a9ff11d4a952ab6f2327abdf87a839093424a",
+  "url": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49405252051",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "verify (22)",
+      "conclusion": "success",
+      "tests": 36
+    },
+    {
+      "name": "verify (24)",
+      "conclusion": "success",
+      "tests": 36
+    },
+    {
+      "name": "container",
+      "conclusion": "success",
+      "checks": [
+        "Dockerimagebuild",
+        "serverstartup",
+        "health",
+        "gameHTMLroute"
+      ]
+    }
+  ],
+  "firstRunFailure": "Container verification depended on rg, which was absent from the GitHub runner. Replaced that check with the available Node runtime; build and health had already succeeded.",
+  "humanParticipants": 0
+}

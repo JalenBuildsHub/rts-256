@@ -1,6 +1,6 @@
 # Deploying the bounded pre-alpha
 
-This repository contains a **two-human, four-room pre-alpha** and a separate
+This repository contains a **two-seat, four-room pre-alpha** and a separate
 single-player practice mode. It does not establish support for 128 or 256 people
 in one match. Use the public capacity claim in `docs/STATUS.json`, and keep the
 hosted admission limit at four rooms until a later reviewed gate changes it.

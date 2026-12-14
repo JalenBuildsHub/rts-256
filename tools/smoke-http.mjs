@@ -9,7 +9,17 @@ try {
   await once(server, 'listening');
   const origin = `http://127.0.0.1:${server.address().port}`;
   const call = (path, body, cookie) => fetch(`${origin}${path}`, { method: body ? 'POST' : 'GET', headers: { origin, 'content-type': 'application/json', ...(cookie ? { cookie } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
-  assert.equal((await call('/')).status, 200);
+  const assetPaths = [
+    ['/', 'text/html'], ['/index.html', 'text/html'], ['/styles.css', 'text/css'],
+    ['/app.mjs', 'text/javascript'], ['/network-coordinator.mjs', 'text/javascript'],
+    ['/shared/sim.mjs', 'text/javascript'],
+  ];
+  for (const [path, type] of assetPaths) {
+    const asset = await call(path);
+    assert.equal(asset.status, 200, path);
+    assert.ok(asset.headers.get('content-type')?.startsWith(type), `${path} content type`);
+    assert.ok((await asset.text()).length > 100, `${path} nonempty content`);
+  }
   const a = await call('/api/create', { name: 'HTTP test host' });
   const aCookie = a.headers.get('set-cookie').split(';')[0];
   const { code } = await a.json();
@@ -25,7 +35,7 @@ try {
   assert.equal(stolen.status, 400);
   assert.equal((await call(`/api/state?code=${code}`)).status, 401);
   assert.equal((await (await call('/api/leave', { code }, aCookie)).json()).ok, true);
-  console.log(JSON.stringify({ result: 'passed', transport: 'real localhost HTTP sockets', automatedGuestSessions: 2, humanParticipants: 0, checks: ['assets', 'create', 'join', 'independent cookies', 'own command accepted', 'opponent command rejected', 'unauthenticated view rejected', 'leave'] }, null, 2));
+  console.log(JSON.stringify({ result: 'passed', transport: 'real localhost HTTP sockets', automatedGuestSessions: 2, humanParticipants: 0, assetPaths: assetPaths.map(a => a[0]), checks: ['assets', 'create', 'join', 'independent cookies', 'own command accepted', 'opponent command rejected', 'unauthenticated view rejected', 'leave'] }, null, 2));
 } finally {
   server.closeAllConnections();
   server.close();

@@ -10,6 +10,7 @@ Those larger matches are research milestones, not current capabilities.
 ## Play
 
 [Play the public pre-alpha](https://rts-256-prealpha.johnsonjjalen.workers.dev).
+[Download source releases](https://github.com/JalenBuildsHub/rts-256/releases).
 Current verification is recorded in [docs/STATUS.json](docs/STATUS.json).
 Practice runs locally in your browser against
 a labeled bot. Online play uses a private room code for two guest seats; the
@@ -52,8 +53,13 @@ docker build -t rts-256 .
 docker run --rm -p 8080:8080 rts-256
 ```
 
-The Docker recipe is provided for self-hosting; only mark it tested when an actual
-container build and run appears in the release evidence.
+The Docker build, startup, health endpoint and game route passed
+[GitHub CI](https://github.com/JalenBuildsHub/rts-256/actions/runs/49405252051).
+That check is separate from an independent operator's completed self-hosted match.
+
+Source releases include ZIP and tar.gz archives, SHA-256 checksums and an exact
+commit manifest. The release workflow tests the code and starts a server from the
+packaged archive before publication. See [release instructions](docs/RELEASING.md).
 
 ## What this first slice contains
 

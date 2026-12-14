@@ -3,7 +3,7 @@
   "project": "RTS-256",
   "updatedDate": "2026-12-14",
   "version": "0.1.0-prealpha.1",
-  "phase": "public_prealpha_verification",
+  "phase": "public_two_seat_prealpha",
   "repository": "https://github.com/JalenBuildsHub/rts-256",
   "publicGameUrl": "https://rts-256-prealpha.johnsonjjalen.workers.dev",
   "implementedSeatLimit": 2,
@@ -14,40 +14,85 @@
   "programComplete": false,
   "tests": {
     "local": {
-      "passed": 36,
+      "passed": 39,
       "failed": 0,
-      "skipped": 0,
-      "runtime": "Node24.24.0"
+      "skipped": 0
     },
-    "localhostHTTP": "passed with2independent automatedsessions",
-    "liveHTTPS": "initial17assertionspassed; finaluploadrecheckinprogress",
-    "browser": "practicegatheringandconstructionpassed; finaluploadreviewpending",
+    "githubCI": {
+      "url": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49405252051",
+      "conclusion": "success",
+      "jobs": [
+        "Node 22: 36 tests and real HTTP",
+        "Node 24: 36 tests and real HTTP",
+        "Docker build, startup, health and game route"
+      ]
+    },
+    "liveHTTPS": {
+      "assertionsPassed": 17,
+      "automatedSeats": 2,
+      "completedScoreMatch": true,
+      "scoreMatchSeconds": 140.05,
+      "scope": "automated protocol and cooperative scoring scenario",
+      "testedDeploymentId": "2b48deb4e6284910900a2adbbca08834",
+      "inheritedEvidence": "Latest client-only changes leave all tested backend modules unchanged; full-match evidence was not rerun."
+    },
+    "browser": {
+      "practiceGatherDeposit": "passed",
+      "construction": "passed",
+      "unitTraining": "passed",
+      "inviteCreateResume": "passed; resumed name subsequently fixed",
+      "mobileLobby390px": "passed; no horizontal overflow",
+      "consoleErrorsObserved": 0,
+      "resultRematch": "Pending rendered completion. Latest cloud-browser practice started, then the browser control connection timed out; three controller regression tests pass.",
+      "latestClientPracticeStart": "passed on deployment 0c6908d89b7f47bfb62535fc9c03b58b"
+    },
     "independentHumanPlaytest": "not_run",
-    "container": "CIpending"
+    "clientLifecycle": {
+      "passed": 3,
+      "scope": "actual controller with DOM/Canvas stand-ins; not visual acceptance"
+    }
   },
   "backgroundWorkerActive": false,
   "currentOwners": {
-    "simulation": "rts_architecture",
-    "client": "rts_product",
-    "hostedAdapter": "rts_launch",
-    "integration": "root"
+    "maintainer": "Nymrel contributors",
+    "implementationSession": "root completing the current pre-alpha release; no autonomous background worker"
   },
-  "nextAction": "Complete, test and publish the bounded two-seat pre-alpha; then recruit observed first-session tests.",
+  "nextAction": "Complete observed result/rematch and independent first-session human playtests; finish the engine comparison before expanding to 4/8/16 seats.",
   "knownLimits": [
-    "two seats",
-    "prototype HTTP polling",
-    "no verified large-match capacity",
-    "no independent human playtest yet",
-    "no native or container run verified yet"
+    "Two seats per match, four hosted rooms",
+    "No independent human playtest recorded",
+    "Prototype HTTP polling; >10second request gaps and server restart abort online matches",
+    "No hall rebuild, alliances, ranked matchmaking, chat/moderation, audio or native packages",
+    "128/256 real-human same-match targets remain unverified",
+    "CI runs on source changes; no autonomous feature-development schedule is active"
   ],
   "evidence": [
-    "docs/evidence/hosted-api-2026-12-14.json",
+    "docs/evidence/local-check-2026-12-14.json",
+    "docs/evidence/hosted-api-final-2026-12-14.json",
+    "docs/evidence/hosted-complete-match-2026-12-14.json",
     "docs/evidence/benchmark-2026-12-14.json",
-    "tests/sim.test.mjs",
-    "tests/room.test.mjs",
-    "tests/http.test.mjs",
-    "tests/network-coordinator.test.mjs"
+    "docs/evidence/deployment-2026-12-14.json",
+    "https://github.com/JalenBuildsHub/rts-256/actions/runs/49405252051",
+    "docs/evidence/browser-2026-12-14.json",
+    "docs/evidence/ci-2026-12-14.json"
   ],
   "liveAutomatedGuestSessionsVerified": 2,
-  "publicDeploymentId": "2b48deb4e6284910900a2adbbca08834"
+  "publicDeploymentId": "0c6908d89b7f47bfb62535fc9c03b58b",
+  "verifiedCodeCommit": "da2a9ff11d4a952ab6f2327abdf87a839093424a",
+  "completedHostedAutomatedMatch": true,
+  "executionIssues": [
+    "https://github.com/JalenBuildsHub/rts-256/issues/1",
+    "https://github.com/JalenBuildsHub/rts-256/issues/2",
+    "https://github.com/JalenBuildsHub/rts-256/issues/3",
+    "https://github.com/JalenBuildsHub/rts-256/issues/4",
+    "https://github.com/JalenBuildsHub/rts-256/issues/5",
+    "https://github.com/JalenBuildsHub/rts-256/issues/6",
+    "https://github.com/JalenBuildsHub/rts-256/issues/7"
+  ],
+  "distribution": {
+    "publicSource": true,
+    "publicPlayablePrealpha": true,
+    "taggedRelease": "pending workflow verification",
+    "nativeStoreRelease": false
+  }
 }

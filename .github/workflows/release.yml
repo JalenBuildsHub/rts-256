@@ -1,0 +1,43 @@
+name: Publish pre-alpha
+on:
+  push:
+    branches: [main]
+    paths: ['releases/current.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: prealpha-release
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.repository == 'JalenBuildsHub/rts-256' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm run release:check
+      - run: node tools/smoke-http.mjs
+      - name: Package the exact committed source
+        run: node tools/package-release.mjs
+      - name: Verify checksums and run the packaged server
+        shell: bash
+        run: |
+          (cd .tmp/release && sha256sum -c SHA256SUMS)
+          RTS_RELEASE_TAG=$(node -p "require('./releases/current.json').tag")
+          RTS_EXTRACT_DIR=$(mktemp -d)
+          trap 'rm -rf "$RTS_EXTRACT_DIR"' EXIT
+          tar -xzf ".tmp/release/rts-256-$RTS_RELEASE_TAG.tar.gz" -C "$RTS_EXTRACT_DIR"
+          cd "$RTS_EXTRACT_DIR/rts-256-$RTS_RELEASE_TAG"
+          node tools/smoke-http.mjs
+      - name: Publish a pre-release with source and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/publish-release.mjs

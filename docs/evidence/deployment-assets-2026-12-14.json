@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "checkedAtUtc": "2026-12-14T22:28:12.175Z",
+  "deploymentId": "0c6908d89b7f47bfb62535fc9c03b58b",
+  "url": "https://rts-256-prealpha.johnsonjjalen.workers.dev",
+  "health": {
+    "ok": true,
+    "service": "rts-256-prealpha",
+    "protocol": 1,
+    "maxRooms": 4,
+    "seatsPerRoom": 2
+  },
+  "assets": [
+    {
+      "path": "/",
+      "file": "public/index.html",
+      "bytes": 13424,
+      "sha256": "1589e211e9c3b4233c5c39b10e244b9e587364e3d9ba754d49256d5dc8912383",
+      "matchesLocal": true
+    },
+    {
+      "path": "/index.html",
+      "file": "public/index.html",
+      "bytes": 13424,
+      "sha256": "1589e211e9c3b4233c5c39b10e244b9e587364e3d9ba754d49256d5dc8912383",
+      "matchesLocal": true
+    },
+    {
+      "path": "/styles.css",
+      "file": "public/styles.css",
+      "bytes": 26444,
+      "sha256": "e00e3dae7559487324ad6ea63e6454b0d8b0baefb9c289d35c9cfc65ade613aa",
+      "matchesLocal": true
+    },
+    {
+      "path": "/app.mjs",
+      "file": "public/app.mjs",
+      "bytes": 59427,
+      "sha256": "0be6ec1480706b2ec43218664bd2dd00aef051cb759e9146f4d47766b21d4a7f",
+      "matchesLocal": true
+    },
+    {
+      "path": "/network-coordinator.mjs",
+      "file": "public/network-coordinator.mjs",
+      "bytes": 3762,
+      "sha256": "12b186cfdf892071677d1563bc4d2dc8032604834f2d68c8100df9b6f2a76c26",
+      "matchesLocal": true
+    },
+    {
+      "path": "/shared/sim.mjs",
+      "file": "shared/sim.mjs",
+      "bytes": 32290,
+      "sha256": "f62526c253282bb034c01c9b09850b8fdb447241d4ccc9260c6deaddb38f568c",
+      "matchesLocal": true
+    }
+  ],
+  "passed": true,
+  "scope": "Live health and exact static asset bytes; not full-match or rendered visual verification"
+}

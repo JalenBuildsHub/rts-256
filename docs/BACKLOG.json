@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "updatedDate": "2026-12-14",
-  "source": "Original109-task end-to-end research/execution plan",
-  "capacityRule": "128 then256realhumans inone match; prototype doesnotcompleteprogram",
+  "source": "Original 109-task end-to-end research/execution plan",
+  "capacityRule": "128 then 256 real humans in one match; this prototype does not complete the program.",
   "tasks": [
     {
       "id": "RES-001",
@@ -109,9 +109,12 @@
         "procedure and environment",
         "actual result with limitations"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [
+        "docs/evidence/ci-2026-12-14.json",
+        "tests/sim.test.mjs"
+      ]
     },
     {
       "id": "FOUND-002",
@@ -175,7 +178,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "FOUND-005",
@@ -217,7 +222,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "FOUND-007",
@@ -305,7 +312,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "FOUND-011",
@@ -327,7 +336,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "SIM-001",
@@ -352,7 +363,12 @@
       "evidence": [
         "tests/sim.test.mjs",
         "docs/SIMULATION.md"
-      ]
+      ],
+      "dependencyException": {
+        "scope": "Two-seat JavaScript prototype only",
+        "decision": "docs/adr/0001-prototype.md",
+        "reason": "The prototype exercises core invariants before the final engine and full game rules are selected. Original prerequisites remain open for production and larger-match qualification."
+      }
     },
     {
       "id": "SIM-002",
@@ -397,7 +413,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "SIM-004",
@@ -418,7 +436,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "SIM-005",
@@ -440,7 +460,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "SIM-006",
@@ -483,7 +505,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "SIM-008",
@@ -508,7 +532,12 @@
       "evidence": [
         "tests/sim.test.mjs",
         "docs/SIMULATION.md"
-      ]
+      ],
+      "dependencyException": {
+        "scope": "Two-seat JavaScript prototype only",
+        "decision": "docs/adr/0001-prototype.md",
+        "reason": "The prototype exercises core invariants before the final engine and full game rules are selected. Original prerequisites remain open for production and larger-match qualification."
+      }
     },
     {
       "id": "SIM-009",
@@ -533,7 +562,12 @@
       "evidence": [
         "tests/sim.test.mjs",
         "docs/SIMULATION.md"
-      ]
+      ],
+      "dependencyException": {
+        "scope": "Two-seat JavaScript prototype only",
+        "decision": "docs/adr/0001-prototype.md",
+        "reason": "The prototype exercises core invariants before the final engine and full game rules are selected. Original prerequisites remain open for production and larger-match qualification."
+      }
     },
     {
       "id": "SIM-010",
@@ -555,7 +589,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "CLIENT-001",
@@ -576,7 +612,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "CLIENT-002",
@@ -598,7 +636,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "CLIENT-003",
@@ -620,7 +660,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "CONTENT-001",
@@ -642,7 +684,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "CONTENT-002",
@@ -664,7 +708,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "UX-001",
@@ -732,7 +778,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "NET-002",
@@ -753,7 +801,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "NET-003",
@@ -775,7 +825,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "NET-004",
@@ -797,7 +849,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "NET-005",
@@ -818,7 +872,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "NET-006",
@@ -841,7 +897,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "NET-007",
@@ -864,7 +922,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "NET-008",
@@ -887,7 +947,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "METRIC-001",
@@ -976,7 +1038,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "UX-003",
@@ -997,7 +1061,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "TEAM-001",
@@ -1061,7 +1127,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "CTRL-002",
@@ -1083,7 +1151,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "CTRL-003",
@@ -1127,7 +1197,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "OPS-002",
@@ -1171,7 +1243,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "OSS-002",
@@ -1193,7 +1267,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "OSS-003",
@@ -1281,7 +1357,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "DIST-002",
@@ -1325,7 +1403,9 @@
       ],
       "status": "in_progress",
       "implementation_scope": "two-seat pre-alpha only",
-      "evidence": []
+      "evidence": [],
+      "workState": "partial_awaiting_continuation",
+      "activeClaim": null
     },
     {
       "id": "DIST-004",
@@ -2413,6 +2493,19 @@
       "status": "planned",
       "implementation_scope": null,
       "evidence": []
+    }
+  ],
+  "statusSemantics": {
+    "verified": "Evidence meets the stated implementation scope; larger dependent gates are not implied.",
+    "in_progress": "Partially implemented and awaiting continuation unless an active claim is present. This is not an active background job.",
+    "planned": "Work and acceptance evidence remain outstanding."
+  },
+  "activeClaims": [
+    {
+      "owner": "root",
+      "scope": "First pre-alpha release packaging and evidence integration",
+      "baseCommit": "da2a9ff11d4a952ab6f2327abdf87a839093424a",
+      "state": "active_in_current_session"
     }
   ]
 }

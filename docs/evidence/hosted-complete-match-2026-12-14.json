@@ -29,5 +29,21 @@
     "Cooperative scoring scenario without contested combat",
     "Two-seat result only",
     "No production performance or large-match claim"
-  ]
+  ],
+  "schemaVersion": 1,
+  "test": "hosted-complete-score-match",
+  "testedDeploymentId": "2b48deb4e6284910900a2adbbca08834",
+  "executedDate": "2026-12-14",
+  "executedAtUtc": null,
+  "timestampNote": "Exact execution timestamp was not retained",
+  "reproduce": "RTS_BASE_URL=<authorized deployment URL> node tools/smoke-complete-match.mjs",
+  "sourceCommit": null,
+  "sourceCommitNote": "The exact tested deployment is recorded; source correspondence is pinned by unchanged backend module digests below.",
+  "bothSessionsReceivedIdenticalResult": true,
+  "backendModules": {
+    "deploy/worker.mjs": "462b502624978e681e1f53df239706a2871453b63eecf34b4d0379fe01132f80",
+    "deploy/room.mjs": "080506f17f021b4d8d0ddf4bd5e57d6279d0cd390c388c0c144ee0d15dd0adaf",
+    "shared/sim.mjs": "f62526c253282bb034c01c9b09850b8fdb447241d4ccc9260c6deaddb38f568c"
+  },
+  "evidenceInheritance": "The complete score-match scenario ran on the tested deployment only. Later client-only releases inherit evidence for unchanged backend modules; they do not claim this full scenario was rerun."
 }

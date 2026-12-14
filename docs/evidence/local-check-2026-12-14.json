@@ -6,7 +6,7 @@
   ],
   "runtime": "Node24.24.0 linux x64",
   "tests": {
-    "passed": 36,
+    "passed": 39,
     "failed": 0,
     "skipped": 0
   },
@@ -14,7 +14,8 @@
     "simulation": 17,
     "roomAuthority": 8,
     "httpApp": 3,
-    "networkCoordinator": 8
+    "networkCoordinator": 8,
+    "clientLifecycle": 3
   },
   "realLocalhostHTTP": {
     "passed": true,
@@ -23,7 +24,18 @@
   },
   "limitations": [
     "No independent human playtest",
-    "No128/256matchclaim",
-    "ContainerandremoteCIcheckedseparately"
-  ]
+    "No 128/256-player match claim",
+    "Container and remote CI checked separately",
+    "Client lifecycle mocks do not establish visual acceptance"
+  ],
+  "clientLifecycle": {
+    "controller": "actual app controller and shared simulation with DOM/Canvas stand-ins",
+    "tests": [
+      "practice result and exact fresh-world rematch",
+      "resumed name and fresh-room online rematch",
+      "aborted match terminal input and lobby cleanup"
+    ],
+    "regressionProof": "All three failed before their fixes and passed afterward",
+    "limitation": "Not rendered browser or native focus verification"
+  }
 }

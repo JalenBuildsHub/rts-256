@@ -1,6 +1,7 @@
 {
   "date": "2026-12-14",
-  "deploymentId": "2b48deb4e6284910900a2adbbca08834",
+  "deploymentId": "0c6908d89b7f47bfb62535fc9c03b58b",
+  "modifiedOnUtc": "2026-12-14T22:22:14.351713Z",
   "url": "https://rts-256-prealpha.johnsonjjalen.workers.dev",
   "modules": {
     "deploy/worker.mjs": {
@@ -16,9 +17,12 @@
       "sha256": "f62526c253282bb034c01c9b09850b8fdb447241d4ccc9260c6deaddb38f568c"
     },
     "deploy/assets.mjs": {
-      "bytes": 153028,
-      "sha256": "bfb450db651537a4eb2167198ad2d720ca9eb78c8868774c4e6124fd7f7da98d"
+      "bytes": 154155,
+      "sha256": "d1dffe8d09b67fb6a3e13a2bcbfb24439718c0f8e18c988f61790ca053761af5"
     }
   },
-  "note": "Exact uploaded module contents including generatedassets; no credentials or private account data."
+  "previousDeployment": "4a2821c97c4e48d49bd4661a27f6aae6",
+  "lastFullMatchTestDeployment": "2b48deb4e6284910900a2adbbca08834",
+  "changeFromFullMatchTest": "Client-only waiting-name, rematch-name and result/input/modal cleanup. Simulation, room authority and Worker modules unchanged. The complete hosted score-match was not rerun on this deployment.",
+  "note": "Exact uploaded module bytes including generated assets; no credentials or account identifiers."
 }
