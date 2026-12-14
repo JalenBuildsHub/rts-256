@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "test": "hosted-public-agent-search",
+  "version": "0.1.0-prealpha.2",
+  "deploymentId": "ca37064b392c48fcbc72b110d098277d",
+  "targetOrigin": "https://rts-256-prealpha.johnsonjjalen.workers.dev",
+  "executedAtUtc": "2026-12-14T23:38:40.116Z",
+  "outcome": "passed",
+  "independentHumanParticipants": 0,
+  "automatedHumanDeclaredSeats": 0,
+  "builtInBotsControlled": 0,
+  "maxControlledAgents": 2,
+  "maxRequestsPerAgent": 2400,
+  "maxCombinedApiRequests": 4800,
+  "maxDurationMsPerAgent": 600000,
+  "requestTimeoutMs": 5000,
+  "maxRetries": 1,
+  "clientSource": {
+    "path": "tools/agent-player.mjs",
+    "sha256": "97a2c74f0521d2969827408f551a7d614aafb6613035f0004b7f436de244b418"
+  },
+  "harnessSha256": "ed5512b65a48fa49f161afdca396dbc3c707812020285b7e2a1da0bea2a4dd8d",
+  "health": {
+    "status": 200,
+    "ok": true,
+    "maxRooms": 4,
+    "seatsPerRoom": 2,
+    "atUtc": "2026-12-14T23:38:45.056Z"
+  },
+  "bothOwnedPlayingAtUtc": "2026-12-14T23:38:54.983Z",
+  "controlledAgentsConnected": 2,
+  "bothOwnedAgentsMatchedSameRoom": true,
+  "bothObservedPlaying": true,
+  "testMode": "owned_two_agent_short_protocol",
+  "completedGameClaimed": false,
+  "cleanup": {
+    "attempted": true,
+    "confirmed": true
+  },
+  "agents": [
+    {
+      "schemaVersion": 1,
+      "type": "external-agent-match",
+      "participantKind": "agent",
+      "agentName": "AGENT Public search QA 1",
+      "policy": "reference-snapshot-policy-v1-with-owned-pair-protocol-stop",
+      "outcome": "stopped",
+      "externalAgentSessionsControlled": 1,
+      "builtInBotSessionsControlled": 0,
+      "independentHumanParticipants": 0,
+      "observedDeclaredParticipants": {
+        "agents": 2,
+        "humanDeclarations": 0,
+        "builtInBots": 0,
+        "independentHumansVerified": 0
+      },
+      "result": null,
+      "terminalReason": null,
+      "finalTick": 181,
+      "stalePolicyOrdersSkipped": 0,
+      "error": "stopped",
+      "requests": 4,
+      "maxRequests": 2400,
+      "elapsedMs": 10227,
+      "maxDurationMs": 600000,
+      "acceptedCommands": 0,
+      "rejectedCommands": 0,
+      "retriedRequests": 1,
+      "acceptedCommandKinds": {},
+      "appliedCommandsObserved": 0,
+      "failedCommandsObserved": 0,
+      "pendingCommandUncertain": false,
+      "cleanup": {
+        "attempted": true,
+        "confirmed": true
+      },
+      "allocationOutcomeUnknown": false
+    },
+    {
+      "schemaVersion": 1,
+      "type": "external-agent-match",
+      "participantKind": "agent",
+      "agentName": "AGENT Public search QA 2",
+      "policy": "reference-snapshot-policy-v1-with-owned-pair-protocol-stop",
+      "outcome": "stopped",
+      "externalAgentSessionsControlled": 1,
+      "builtInBotSessionsControlled": 0,
+      "independentHumanParticipants": 0,
+      "observedDeclaredParticipants": {
+        "agents": 2,
+        "humanDeclarations": 0,
+        "builtInBots": 0,
+        "independentHumansVerified": 0
+      },
+      "result": null,
+      "terminalReason": null,
+      "finalTick": 163,
+      "stalePolicyOrdersSkipped": 0,
+      "error": "stopped",
+      "requests": 24,
+      "maxRequests": 2400,
+      "elapsedMs": 13166,
+      "maxDurationMs": 600000,
+      "acceptedCommands": 10,
+      "rejectedCommands": 0,
+      "retriedRequests": 0,
+      "acceptedCommandKinds": {
+        "build": 1,
+        "gather": 5,
+        "train": 3,
+        "move": 1
+      },
+      "appliedCommandsObserved": 9,
+      "failedCommandsObserved": 0,
+      "pendingCommandUncertain": false,
+      "cleanup": {
+        "attempted": true,
+        "confirmed": true
+      },
+      "allocationOutcomeUnknown": false
+    }
+  ],
+  "observedDeclarations": [
+    {
+      "agentIndex": 1,
+      "participantKind": "agent",
+      "allowAgents": true,
+      "visibility": "public",
+      "occupiedSeats": 2,
+      "composition": {
+        "agents": 2,
+        "humanDeclarations": 0,
+        "builtInBots": 0,
+        "independentHumansVerified": 0
+      }
+    },
+    {
+      "agentIndex": 2,
+      "participantKind": "agent",
+      "allowAgents": true,
+      "visibility": "public",
+      "occupiedSeats": 2,
+      "composition": {
+        "agents": 2,
+        "humanDeclarations": 0,
+        "builtInBots": 0,
+        "independentHumansVerified": 0
+      }
+    }
+  ],
+  "apiRequestCount": 28,
+  "healthRequestCount": 1,
+  "creationResponses": [
+    {
+      "agentIndex": 1,
+      "observedCreationResponseAtUtc": "2026-12-14T23:38:45.633Z"
+    }
+  ],
+  "admissionFailures": [],
+  "completedAtUtc": "2026-12-14T23:38:58.801Z",
+  "elapsedSeconds": 18.685,
+  "limitations": [
+    "Declared agents only; no independently verified humans or synthetic human declarations.",
+    "Short test ends only an owned two-agent room after both observe playing, with no completed-game claim.",
+    "Unrelated consenting opponents receive ordinary reference play through terminal outcome or budget.",
+    "Codes, cookies, tokens, other-player names and raw snapshots are redacted.",
+    "Deployment ID is operator supplied; this is not a load or scale test."
+  ],
+  "reproduce": "Use frozen runAgent with mode search, explicit agent kind/opt-in,5s request timeout and one retry. Launch the second only after first waits. Stop only after both distinct owned seats observe playing in one room; otherwise allow normal reference play to terminal/budget."
+}

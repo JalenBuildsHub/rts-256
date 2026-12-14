@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "test": "hosted-api-smoke",
+  "version": "0.1.0-prealpha.2",
+  "deploymentId": "ca37064b392c48fcbc72b110d098277d",
+  "executedAtUtc": "2026-12-14T23:44:05.457Z",
+  "outcome": "failed",
+  "execution": "Bounded automated legacy HTTPS protocol clients in one owned private room; no human playtest or scale claim.",
+  "humanParticipants": 0,
+  "authenticatedSeatsExercised": 2,
+  "requestCount": 9,
+  "maximumRequests": 40,
+  "assertions": [
+    {
+      "id": "create_waiting",
+      "description": "Creation assigns p1 and a waiting room.",
+      "passed": true
+    },
+    {
+      "id": "cookie_attributes",
+      "description": "Room cookie is Secure, HttpOnly and SameSite=Strict.",
+      "passed": true
+    },
+    {
+      "id": "resume_owner",
+      "description": "The same cookie resumes p1 without claiming p2.",
+      "passed": true
+    },
+    {
+      "id": "join_second_seat",
+      "description": "A separate cookie claims p2 and starts the match.",
+      "passed": true
+    },
+    {
+      "id": "third_seat",
+      "description": "A third seat is refused with HTTP 409.",
+      "passed": true
+    },
+    {
+      "id": "private_state",
+      "description": "An unauthenticated state request is refused with HTTP 401.",
+      "passed": true
+    },
+    {
+      "id": "same_origin",
+      "description": "A foreign Origin is refused with HTTP 403.",
+      "passed": true
+    },
+    {
+      "id": "hidden_entities",
+      "description": "The initial p1 snapshot excludes hidden p2 entities.",
+      "passed": true
+    },
+    {
+      "id": "hidden_depletion",
+      "description": "Hidden enemy deposit depletion is omitted or null.",
+      "passed": true
+    },
+    {
+      "id": "ownership",
+      "description": "A forged player ID cannot train from the other settlement.",
+      "passed": false
+    }
+  ],
+  "cleanup": {
+    "attempted": true,
+    "confirmed": false
+  },
+  "failure": {
+    "stage": "ownership",
+    "kind": "assertion_failed"
+  },
+  "assertionsPassed": 9,
+  "assertionsTotal": 10,
+  "completedAtUtc": "2026-12-14T23:44:24.353Z",
+  "targetOrigin": "https://rts-256-prealpha.johnsonjjalen.workers.dev",
+  "wrapperStartedAtUtc": "2026-12-14T23:43:59.095Z",
+  "health": {
+    "status": 200,
+    "ok": true,
+    "maxRooms": 4,
+    "seatsPerRoom": 2,
+    "atUtc": "2026-12-14T23:44:05.456Z"
+  },
+  "healthRequestCount": 1,
+  "actualObservedCreationResponseAtUtc": "2026-12-14T23:44:05.942Z",
+  "actualObservedCleanupResponseAtUtc": null,
+  "admissionRequestDispatchedAtUtc": "2026-12-14T23:44:05.457Z",
+  "allocationOutcomeUnknown": false,
+  "independentHumanParticipants": 0,
+  "automatedHumanDeclaredSeats": 2,
+  "externalAgentSeats": 0,
+  "builtInBots": 0,
+  "legacyRequestOmissions": [
+    "participantKind",
+    "allowAgents",
+    "visibility"
+  ],
+  "observedLegacyRoomMetadata": [
+    {
+      "operation": "create",
+      "resumed": false,
+      "allowAgents": false,
+      "visibility": "private",
+      "participantKind": "human",
+      "occupiedSeats": 1,
+      "phase": "waiting",
+      "players": [
+        {
+          "participantKind": "human",
+          "bot": false
+        }
+      ]
+    },
+    {
+      "operation": "join",
+      "resumed": true,
+      "allowAgents": false,
+      "visibility": "private",
+      "participantKind": "human",
+      "occupiedSeats": 1,
+      "phase": "waiting",
+      "players": [
+        {
+          "participantKind": "human",
+          "bot": false
+        }
+      ]
+    },
+    {
+      "operation": "join",
+      "resumed": false,
+      "allowAgents": false,
+      "visibility": "private",
+      "participantKind": "human",
+      "occupiedSeats": 2,
+      "phase": "playing",
+      "players": [
+        {
+          "participantKind": "human",
+          "bot": false
+        },
+        {
+          "participantKind": "human",
+          "bot": false
+        }
+      ]
+    }
+  ],
+  "legacyFailClosedChecks": [
+    {
+      "operation": "create",
+      "resumed": false,
+      "passed": true
+    },
+    {
+      "operation": "join",
+      "resumed": true,
+      "passed": true
+    },
+    {
+      "operation": "join",
+      "resumed": false,
+      "passed": true
+    }
+  ],
+  "source": {
+    "path": "tools/smoke-hosted.mjs",
+    "sha256": "32511d00198c95f6d747d0afaa938ee1d36b054fe117118c8a133fd210afa4c0"
+  },
+  "harnessSha256": "c03e4136b1deeb8d24b41b9e7b052f7fc01ff6857ccb0887e55a0fd5f0c80db2",
+  "limits": {
+    "maxApiRequests": 40,
+    "apiRequestTimeoutMs": 12000,
+    "automaticAdmissionRetries": 0,
+    "healthRequestTimeoutMs": 12000
+  },
+  "limitations": [
+    "Deployment ID supplied from the verified operator deployment receipt; not attested by this API.",
+    "Two automated sessions declare the legacy human default in a private room; no independently verified humans.",
+    "Room codes, cookies, session credentials, and raw snapshots are redacted.",
+    "This short compatibility protocol check does not claim a completed match or player capacity."
+  ],
+  "reproduce": "Run the existing runHostedSmoke export against this HTTPS origin after the creation cooldown, using one same-process read-only health preflight and no automatic retries of ambiguous allocation requests. Requests intentionally omit new participant and policy metadata."
+}

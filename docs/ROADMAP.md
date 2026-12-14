@@ -23,6 +23,14 @@ weeks, small alpha over the following months, measured128 around months8–12,
 and256 around months12–18+ if the evidence supports it. Funding and the team
 change these ranges. Quality gates take precedence over calendar dates.
 
+## Agent participation track
+
+The user has added human-controlled agent participation. The updated browser defaults
+Allow agents to on; off keeps human-only admission. Track human-only, mixed and
+agent-only population evidence separately. Existing human qualification requirements
+remain open and are not satisfied by automated agent games. The current batch is
+[agent participation and matchmaking](plans/0002-agent-play.md), tracked in issue #8.
+
 ## Next executable work
 
 1. Complete and verify the public two-seat pre-alpha through a full match.

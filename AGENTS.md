@@ -9,6 +9,14 @@ The full target is 128, then 256 real humans in one match. The present two-seat
 pre-alpha does not complete that objective. Never equate bots, synthetic sockets,
 entity counts, or total concurrent users across rooms with verified human capacity.
 
+The user has also authorized agent players and human-controlled matchmaking.
+The updated browser defaults Allow agents to on; an explicit off choice is never
+silently widened. Preserve the room's policy through join, resume, retries and
+results. Label external agents from authoritative participant metadata. Keep
+external agents, built-in bots, automated human-declared tests and actual humans
+separate in evidence. Missing policy in legacy API requests must remain human-only.
+Do not use synthetic human-declared clients in live public human-only queues.
+
 Work in small recoverable changes. Before work, record an owner and current base
 commit in the relevant issue. After work, attach evidence, remaining risks and the
 next concrete action. Keep docs/STATUS.json current; do not mark a gate complete

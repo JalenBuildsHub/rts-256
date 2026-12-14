@@ -28,6 +28,11 @@ let localMatch = null;
 let view = null;
 let mode = null;
 let roomCode = null;
+let roomPolicy = null;
+let roomParticipantKind = null;
+let roomPlayers = [];
+let roomOccupiedSeats = null;
+let allowAgentsPreference = readAgentPreference();
 let playerId = "p1";
 let epoch = 1;
 let seq = 0;
@@ -79,11 +84,47 @@ function storeRoom(code) {
 function storedRoom() {
   try { return sessionStorage.getItem("rts256-room"); } catch { return null; }
 }
+function readAgentPreference() {
+  try { return localStorage.getItem("rts256-allow-agents") !== "false"; } catch { return true; }
+}
+function policyText(allowAgents) {
+  return allowAgents === true ? "Humans and agents" : allowAgents === false ? "Humans only" : "Room policy unavailable";
+}
+function syncAgentPreference() {
+  $("allow-agents").checked = allowAgentsPreference;
+  $("allow-agents").disabled = networkBusy || mode !== null;
+  $("agent-preference-state").textContent = allowAgentsPreference ? "ON" : "OFF";
+  $("agent-preference-description").textContent = policyText(allowAgentsPreference);
+  $("search-description").textContent = "8-minute skirmish · " + policyText(allowAgentsPreference).toLowerCase();
+}
+function syncRoomPolicy() {
+  const policy = mode === "practice" ? "One local bot" : policyText(roomPolicy?.allowAgents);
+  const visibility = mode === "practice" ? "Local practice" : roomPolicy?.visibility === "public" ? "Public match" : roomPolicy?.visibility === "private" ? "Private invite" : "Online match";
+  for (const id of ["waiting-policy", "game-policy", "result-policy"]) $(id).textContent = policy;
+  for (const id of ["waiting-visibility", "result-visibility"]) $(id).textContent = visibility;
+  $("menu-policy").textContent = policy + " · " + visibility;
+  syncAgentPreference();
+}
+function participantLabel(player) {
+  if (mode === "practice" && player?.bot) return "BOT";
+  if (player?.participantKind === "agent") return "AGENT";
+  if (player?.id === playerId) return "YOU";
+  return player?.participantKind === "human" ? "HUMAN" : "PLAYER";
+}
+function labelParticipant(node, player) {
+  const label = participantLabel(player);
+  node.textContent = label;
+  node.className = "participant-badge participant-" + label.toLowerCase();
+}
+function occupiedRoomPlayers(players) {
+  if (mode !== "online") return players;
+  // Snapshot players follow seat order. The unoccupied p2 simulation entry is
+  // not an admitted participant, including after an unstarted room expires.
+  if (roomOccupiedSeats !== null) return players.slice(0, roomOccupiedSeats);
+  return players.filter((player) => player.id === playerId);
+}
 function playerName() {
   return ($("player-name").value.trim() || "Commander").slice(0, 24);
-}
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 function teamColor(team) { return TEAM[team] || { main: "#9a9b76", light: "#dedcba", dark: "#737650", roof: "#8c9070" }; }
 function clamp(n, min, max) { return Math.max(min, Math.min(max, n)); }
@@ -124,10 +165,15 @@ function errorText(code, message) {
     unknown_room: "That invite code is not available. Check the code or create a match.",
     session_missing: "This browser has no seat in that room. Join again with the code.",
     room_waiting: "Your opponent has not joined yet.",
+    waiting_timeout: "This room expired before an opponent joined.",
     rate_limited: "Orders are arriving too quickly. Try again in a moment.",
     capacity: "The server is full right now. Practice locally or try again soon.",
     request_gap: "The room ended after a connection gap. Create a new match to play again.",
-    server_restart: "The prototype server restarted. Create a new match to play again."
+    server_restart: "The prototype server restarted. Create a new match to play again.",
+    agent_policy_mismatch: "This invite allows agents. Choose a humans-only invite or change Allow agents in the lobby.",
+    agent_not_allowed: "This match is for humans only.",
+    participant_kind_mismatch: "This seat already belongs to a different participant type. Start a new match.",
+    search_retry: "That seat was just taken. Find a match again when you’re ready."
   };
   return known[code] || (code ? String(code).replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase()) + "." : "That order could not be completed.");
 }
@@ -149,7 +195,8 @@ function setConnection(label, warning = false) {
 }
 function setNetworkBusy(busy) {
   networkBusy = busy;
-  for (const id of ["create-match", "join-match", "start-practice", "resume-room"]) $(id).disabled = busy;
+  for (const id of ["find-match", "create-match", "join-match", "start-practice", "resume-room"]) $(id).disabled = busy;
+  syncAgentPreference();
 }
 
 async function api(path, body) {
@@ -213,6 +260,10 @@ function resetSession() {
   pollFailures = 0;
   localMatch = null;
   view = null;
+  roomPolicy = null;
+  roomParticipantKind = null;
+  roomPlayers = [];
+  roomOccupiedSeats = null;
   localAccumulator = 0;
   selection.clear();
   previousPositions.clear();
@@ -242,7 +293,9 @@ function showGame() {
 function startPractice() {
   resetSession();
   roomCode = null;
+  storeRoom(null);
   mode = "practice";
+  setNetworkBusy(false);
   playerId = "p1";
   epoch = 1;
   localMatch = createMatch({
@@ -257,38 +310,52 @@ function startPractice() {
   camera.y = 400;
   camera.zoom = 1.25;
   $("mode-label").textContent = "8-MIN PRACTICE · VS BOT";
+  syncRoomPolicy();
   setConnection("LOCAL PRACTICE");
   showGame();
   applySnapshot(snapshotFor(localMatch, playerId));
   $("battlefield").focus({ preventScroll: true });
 }
-async function enterOnline(kind, code) {
+async function enterOnline(kind, code, allowAgents = allowAgentsPreference) {
   if (networkBusy) return;
   setNetworkBusy(true);
   lobbyError("");
+  let generation = requestGeneration;
   try {
-    const data = await api(kind === "create" ? "/api/create" : "/api/join", kind === "create" ? { name: playerName() } : { code, name: playerName() });
+    const body = { name: playerName(), participantKind: "human", allowAgents: allowAgents === true };
+    if (kind === "create") body.visibility = "private";
+    if (kind === "join") body.code = code;
+    const data = await api(kind === "search" ? "/api/search" : kind === "create" ? "/api/create" : "/api/join", body);
+    if (generation !== requestGeneration) {
+      if (data.code && data.code !== roomCode) await api("/api/leave", { code: data.code }).catch(() => {});
+      return;
+    }
     resetSession();
+    generation = requestGeneration;
     mode = "online";
     roomCode = data.code;
+    roomPolicy = { allowAgents: allowAgents === true, visibility: kind === "search" ? "public" : "private" };
     playerId = data.playerId;
     epoch = data.epoch || 1;
     storeRoom(roomCode);
     applyRoom(data);
     schedulePoll(200);
   } catch (error) {
-    lobbyError(error.message);
+    if (generation === requestGeneration) lobbyError(error.message);
   } finally {
-    setNetworkBusy(false);
+    if (generation === requestGeneration) setNetworkBusy(false);
   }
 }
 async function resumeRoom(code) {
   if (networkBusy || !code) return;
   setNetworkBusy(true);
   lobbyError("");
+  let generation = requestGeneration;
   try {
     const data = await api("/api/state?code=" + encodeURIComponent(code));
+    if (generation !== requestGeneration) return;
     resetSession();
+    generation = requestGeneration;
     mode = "online";
     roomCode = data.code;
     playerId = data.playerId;
@@ -297,27 +364,48 @@ async function resumeRoom(code) {
     applyRoom(data);
     schedulePoll(200);
   } catch (error) {
+    if (generation !== requestGeneration) return;
     lobbyError(error.message);
     if ([401, 404].includes(error.status)) {
       storeRoom(null);
       $("resume-room").hidden = true;
     }
   } finally {
-    setNetworkBusy(false);
+    if (generation === requestGeneration) setNetworkBusy(false);
   }
 }
 function applyRoom(data) {
   if (data.playerId) playerId = data.playerId;
   if (data.epoch) epoch = data.epoch;
+  if (typeof data.allowAgents === "boolean") {
+    roomPolicy = { allowAgents: data.allowAgents, visibility: data.visibility === "public" ? "public" : "private" };
+  }
+  if (["human", "agent"].includes(data.participantKind)) roomParticipantKind = data.participantKind;
+  if (Number.isInteger(data.occupiedSeats) && data.occupiedSeats >= 1 && data.occupiedSeats <= 2) roomOccupiedSeats = data.occupiedSeats;
+  else if (data.phase === "playing" || data.snapshot?.phase === "finished" || data.snapshot?.tick > 0) roomOccupiedSeats = 2;
+  else if (data.phase === "waiting") roomOccupiedSeats = 1;
+  if (Array.isArray(data.snapshot?.players)) roomPlayers = occupiedRoomPlayers(data.snapshot.players);
   const selfPlayer = data.snapshot?.players?.find((player) => player.id === playerId);
   if (typeof selfPlayer?.name === "string" && selfPlayer.name) $("player-name").value = selfPlayer.name.slice(0, 24);
+  syncRoomPolicy();
   if (data.phase === "waiting") {
     $("lobby").hidden = true;
     $("game").hidden = true;
     $("waiting").hidden = false;
     $("waiting-code").textContent = roomCode;
     $("waiting-name").textContent = selfPlayer?.name || "You";
-    $("waiting-status").textContent = "Connected. Waiting for your opponent.";
+    labelParticipant($("waiting-kind"), { ...selfPlayer, id: playerId, participantKind: roomParticipantKind || selfPlayer?.participantKind });
+    // The waiting snapshot contains an unoccupied simulation placeholder.
+    // A second admitted participant starts the match immediately.
+    $("waiting-opponent-name").textContent = "Waiting for an opponent";
+    $("waiting-opponent-kind").hidden = true;
+    $("waiting-opponent-kind").textContent = "";
+    const searching = roomPolicy?.visibility === "public";
+    $("waiting-title").textContent = searching ? "Finding your opponent." : "One seat to fill.";
+    $("waiting-description").textContent = searching ? "Your match starts when an opponent joins. You can also share this code." : "Share this invite code. The skirmish starts when your opponent joins.";
+    $("waiting-status").textContent = searching ? "Searching · " + policyText(roomPolicy?.allowAgents) : "Connected. Waiting for your opponent.";
+    $("cancel-room").textContent = searching ? "Cancel search · Return to lobby" : "← Return to lobby";
+    $("copy-code").textContent = "Copy code";
     return;
   }
   if (data.snapshot) {
@@ -327,7 +415,7 @@ function applyRoom(data) {
       camera.y = 400;
       camera.zoom = 1.25;
     }
-    $("mode-label").textContent = "8-MIN ONLINE · TWO HUMANS";
+    $("mode-label").textContent = "8-MIN ONLINE · " + (roomPolicy?.visibility === "public" ? "PUBLIC MATCH" : "PRIVATE INVITE");
     setConnection("ROOM " + roomCode);
     showGame();
     applySnapshot(data.snapshot);
@@ -374,6 +462,7 @@ async function leaveMatch(showLobby = true) {
   resetSession();
   mode = null;
   roomCode = null;
+  setNetworkBusy(false);
   storeRoom(null);
   if (showLobby) {
     $("game").hidden = true;
@@ -390,11 +479,16 @@ async function leaveMatch(showLobby = true) {
 }
 async function playAgain() {
   if (mode === "practice") { startPractice(); return; }
-  await leaveMatch(false);
+  const nextKind = roomPolicy?.visibility === "public" ? "search" : "create";
+  const nextPolicy = allowAgentsPreference && roomPolicy?.allowAgents !== false;
+  const leaving = leaveMatch(false);
+  const generation = requestGeneration;
+  await leaving;
+  if (generation !== requestGeneration || mode !== null) return;
   $("game").hidden = true;
   $("waiting").hidden = true;
   $("lobby").hidden = false;
-  await enterOnline("create");
+  await enterOnline(nextKind, undefined, nextPolicy);
 }
 
 function applySnapshot(next, generation = requestGeneration) {
@@ -483,7 +577,8 @@ function updateHUD() {
   for (let team = 1; team <= 2; team++) {
     const p = view.players.find((v) => v.team === team);
     const prefix = team === 1 ? "team-one" : "team-two";
-    $(prefix + "-name").textContent = p ? p.name + (p.bot ? " · BOT" : p.id === playerId ? " · YOU" : "") : "Team " + team;
+    $(prefix + "-name").textContent = p ? p.name : "Team " + team;
+    labelParticipant($(prefix + "-kind"), p);
     $(prefix + "-score").textContent = p?.score || 0;
   }
   $("site-indicators").innerHTML = view.sites.map((s, i) => '<span class="site-indicator owned-' + s.ownerTeam + (s.contested ? " contested" : "") + '" title="Site ' + (i + 1) + ": " + (s.contested ? "contested" : s.ownerTeam ? "Team " + s.ownerTeam : "neutral") + '"></span>').join("");
@@ -931,7 +1026,7 @@ function renderWorld(now) {
     if(e.kind==="hall"){
       const p=view.players.find(v=>v.id===e.ownerId);
       ctx.textAlign="center";ctx.font="9px ui-monospace,monospace";ctx.fillStyle="#e7efd2";
-      ctx.fillText(p?(p.id===playerId?"YOUR SETTLEMENT":p.name.slice(0,20)+(p.bot?" · BOT":"")):"SETTLEMENT",e.x,e.y+48);
+      ctx.fillText(p?(p.id===playerId?"YOUR SETTLEMENT"+(participantLabel(p)==="AGENT"?" · AGENT":""):p.name.slice(0,20)+" · "+participantLabel(p)):"SETTLEMENT",e.x,e.y+48);
     }
   }
   if(activeCommand==="build"&&pointer.inside){
@@ -981,6 +1076,28 @@ function drawPreview() {
   c.strokeStyle="#92a27642";c.lineWidth=1;c.strokeRect(22,22,796,716);
   c.fillStyle="#81916b";c.font="10px ui-monospace,monospace";c.textAlign="right";c.fillText("N",798,57);c.beginPath();c.moveTo(794,68);c.lineTo(798,60);c.lineTo(802,68);c.fill();
 }
+function renderResultScores(players) {
+  players = occupiedRoomPlayers(players);
+  $("result-scores").replaceChildren();
+  $("result-scores").classList.toggle("single-participant", players.length === 1);
+  for (const player of [...players].sort((a, b) => a.team - b.team)) {
+    const card = document.createElement("div");
+    card.className = "result-score";
+    const name = document.createElement("small");
+    name.textContent = player.name;
+    const badge = document.createElement("span");
+    labelParticipant(badge, player);
+    const score = document.createElement("strong");
+    score.textContent = Math.floor(player.score || 0);
+    const caption = document.createElement("span");
+    caption.textContent = "POINTS";
+    card.append(name, badge, score, caption);
+    $("result-scores").append(card);
+  }
+}
+function rematchText() {
+  return mode === "practice" ? "Play again →" : roomPolicy?.visibility === "public" ? "Find another match →" : "Create a new invite →";
+}
 function showResult() {
   networkCoordinator.finish();
   finishedShown=true;clearTimeout(pollTimer);
@@ -994,11 +1111,11 @@ function showResult() {
   $("result-eyebrow").textContent=draw?"THE CROSSINGS REMAIN DIVIDED":won?"THE FRONTIER IS YOURS":"A NEW STRATEGY AWAITS";
   $("result-crest").textContent=draw?"◈":won?"⚑":"⌁";
   $("result-description").textContent=draw?"Both settlements finished on equal points.":won?"Your side secured the decisive advantage.":"Your opponent secured the decisive advantage.";
-  const players=[...view.players].sort((a,b)=>a.team-b.team);
-  $("result-scores").innerHTML=players.map(p=>'<div class="result-score"><small>'+escapeHTML(p.name)+(p.bot?" · BOT":"")+'</small><strong>'+Math.floor(p.score||0)+'</strong><span>POINTS</span></div>').join("");
+  renderResultScores(view.players);
+  syncRoomPolicy();
   const elapsed=Math.floor(view.tick/HZ),minutes=Math.floor(elapsed/60),seconds=elapsed%60;
-  $("result-footnote").textContent=minutes+"m "+String(seconds).padStart(2,"0")+"s · "+(view.result?.reason||"match complete").replaceAll("_"," ")+(mode==="online"?" · A new room is needed for a rematch.":" · One human and one local bot.");
-  $("rematch").textContent=mode==="online"?"Create a new match →":"Play again →";
+  $("result-footnote").textContent=minutes+"m "+String(seconds).padStart(2,"0")+"s · "+(view.result?.reason||"match complete").replaceAll("_"," ")+(mode==="online"?(roomPolicy?.visibility==="public"?" · Search again for a new opponent.":" · Share a new invite to play again."):" · One human and one local bot.");
+  $("rematch").textContent=rematchText();
   $("result-overlay").hidden=false;
   $("rematch").focus({preventScroll:true});
 }
@@ -1015,9 +1132,10 @@ function showTerminalResult(reason) {
   $("result-eyebrow").textContent="THIS FRONTIER HAS CLOSED";
   $("result-crest").textContent="⌁";
   $("result-description").textContent=errorText(reason);
-  $("result-scores").innerHTML="";
-  $("result-footnote").textContent="This is a small request-driven prototype. Start a new room to play again.";
-  $("rematch").textContent="Create a new match →";
+  renderResultScores(view?.players || roomPlayers);
+  syncRoomPolicy();
+  $("result-footnote").textContent=roomPolicy?.visibility==="public"?"Search again when you’re ready for a new opponent.":"Create a new invite when you’re ready to play again.";
+  $("rematch").textContent=rematchText();
   $("result-overlay").hidden=false;
   $("rematch").focus({preventScroll:true});
 }
@@ -1078,8 +1196,15 @@ mini.addEventListener("pointerdown",(event)=>{
 });
 
 $("start-practice").addEventListener("click",()=>{try{startPractice();}catch(error){lobbyError("The prototype could not start: "+error.message);}});
+$("find-match").addEventListener("click",()=>enterOnline("search"));
 $("create-match").addEventListener("click",()=>enterOnline("create"));
-$("join-form").addEventListener("submit",(event)=>{event.preventDefault();const code=$("join-code").value.trim().toUpperCase();if(!code){lobbyError("Enter the invite code your friend shared.");return;}enterOnline("join",code);});
+$("allow-agents").addEventListener("change",()=>{
+  if(networkBusy||mode!==null){syncAgentPreference();return;}
+  allowAgentsPreference=$("allow-agents").checked;
+  try{localStorage.setItem("rts256-allow-agents",String(allowAgentsPreference));}catch{}
+  syncAgentPreference();
+});
+$("join-form").addEventListener("submit",(event)=>{event.preventDefault();const code=$("join-code").value.trim().toUpperCase();if(!code){lobbyError("Enter an invite code to join a match.");return;}return enterOnline("join",code);});
 $("join-code").addEventListener("input",()=>{$("join-code").value=$("join-code").value.toUpperCase().replace(/[^A-Z0-9]/g,"");});
 $("resume-room").addEventListener("click",()=>resumeRoom(storedRoom()));
 $("cancel-room").addEventListener("click",()=>leaveMatch());
@@ -1161,6 +1286,7 @@ function frame(now) {
   }
   requestAnimationFrame(frame);
 }
+syncAgentPreference();
 drawPreview();
 const saved=storedRoom();
 if(saved){$("resume-room").hidden=false;$("resume-room").textContent="Resume room "+saved+" →";resumeRoom(saved);}

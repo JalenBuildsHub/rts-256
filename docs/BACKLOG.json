@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "updatedDate": "2026-12-14",
-  "source": "Original 109-task end-to-end research/execution plan",
+  "source": "Original 109-task program plus 10 agent-participation tasks authorized December 14, 2026",
   "capacityRule": "128 then 256 real humans in one match; this prototype does not complete the program.",
   "tasks": [
     {
@@ -2493,6 +2493,259 @@
       "status": "planned",
       "implementation_scope": null,
       "evidence": []
+    },
+    {
+      "id": "AGENT-001",
+      "milestone": "G2",
+      "priority": "P0",
+      "owner_role": "simulation_network",
+      "title": "Implement agent admission policy and immutable participant identity",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Admission matrix and legacy default verified; kind and policy survive waiting-room restart"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "verified",
+      "implementation_scope": "two-seat agent-enabled pre-alpha; no independent-human or larger-match qualification",
+      "evidence": [
+        "tests/matchmaking.test.mjs",
+        "tests/room.test.mjs",
+        "docs/evidence/hosted-agent-consent-prealpha2-2026-12-14.json"
+      ],
+      "origin": "User direction on 2026-12-14: agent participation with human-controlled search opt-out",
+      "workState": "completed"
+    },
+    {
+      "id": "AGENT-002",
+      "milestone": "G2",
+      "priority": "P0",
+      "owner_role": "simulation_network",
+      "title": "Implement bounded public matchmaking and claim fencing",
+      "dependencies": [
+        "AGENT-001"
+      ],
+      "acceptance_criteria": [
+        "Compatible searches match; private rooms are excluded; simultaneous and stale claims cannot double-book"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "verified",
+      "implementation_scope": "two-seat agent-enabled pre-alpha; no independent-human or larger-match qualification",
+      "evidence": [
+        "tests/matchmaking.test.mjs",
+        "docs/evidence/hosted-public-search-prealpha2-2026-12-14.json",
+        "docs/DEPLOYMENT.md"
+      ],
+      "origin": "User direction on 2026-12-14: agent participation with human-controlled search opt-out",
+      "workState": "completed"
+    },
+    {
+      "id": "AGENT-003",
+      "milestone": "G2",
+      "priority": "P0",
+      "owner_role": "product",
+      "title": "Add persistent Allow agents search option and authoritative labels",
+      "dependencies": [
+        "AGENT-001",
+        "AGENT-002"
+      ],
+      "acceptance_criteria": [
+        "Explicit off persists across errors and refresh; actual room policy and agent labels appear in waiting/game/results"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "verified",
+      "implementation_scope": "two-seat agent-enabled pre-alpha; no independent-human or larger-match qualification",
+      "evidence": [
+        "tests/client-lifecycle.test.mjs",
+        "docs/evidence/browser-agent-play-prealpha2-2026-12-14.json"
+      ],
+      "origin": "User direction on 2026-12-14: agent participation with human-controlled search opt-out",
+      "workState": "completed"
+    },
+    {
+      "id": "AGENT-004",
+      "milestone": "G2",
+      "priority": "P0",
+      "owner_role": "simulation_network",
+      "title": "Publish provider-neutral external agent player and API guide",
+      "dependencies": [
+        "AGENT-001"
+      ],
+      "acceptance_criteria": [
+        "Uses only filtered HTTP observations and ordinary validated commands; bounded retries, requests and cleanup"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "verified",
+      "implementation_scope": "two-seat agent-enabled pre-alpha; no independent-human or larger-match qualification",
+      "evidence": [
+        "tools/agent-player.mjs",
+        "tests/agent-player.test.mjs",
+        "docs/AGENT-PLAY.md"
+      ],
+      "origin": "User direction on 2026-12-14: agent participation with human-controlled search opt-out",
+      "workState": "completed"
+    },
+    {
+      "id": "AGENT-005",
+      "milestone": "G2",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Complete measured external-agent matches",
+      "dependencies": [
+        "AGENT-002",
+        "AGENT-004"
+      ],
+      "acceptance_criteria": [
+        "Complete match and identical results; humans, external agents and synthetic clients counted separately"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "verified",
+      "implementation_scope": "two-seat agent-enabled pre-alpha; no independent-human or larger-match qualification",
+      "evidence": [
+        "docs/evidence/local-agent-match-2026-12-14.json",
+        "docs/evidence/hosted-agent-pair-prealpha2-2026-12-14.json"
+      ],
+      "origin": "User direction on 2026-12-14: agent participation with human-controlled search opt-out",
+      "workState": "completed"
+    },
+    {
+      "id": "AGENT-006",
+      "milestone": "G2",
+      "priority": "P0",
+      "owner_role": "operations",
+      "title": "Verify and release agent-enabled pre-alpha",
+      "dependencies": [
+        "AGENT-003",
+        "AGENT-005"
+      ],
+      "acceptance_criteria": [
+        "Hosted owned-room admission, browser checks, green CI and verified source release; gaps explicit"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat agent-enabled pre-alpha; no independent-human or larger-match qualification",
+      "evidence": [
+        "docs/evidence/deployment-prealpha2-2026-12-14.json",
+        "docs/evidence/deployment-assets-prealpha2-2026-12-14.json",
+        "docs/evidence/browser-agent-play-prealpha2-2026-12-14.json"
+      ],
+      "origin": "User direction on 2026-12-14: agent participation with human-controlled search opt-out",
+      "workState": "release_verification_in_current_session"
+    },
+    {
+      "id": "AGENT-007",
+      "milestone": "G2",
+      "priority": "P1",
+      "owner_role": "simulation_network",
+      "title": "Prototype durable recovery for human and agent sessions",
+      "dependencies": [
+        "AGENT-006"
+      ],
+      "acceptance_criteria": [
+        "Command journal, atomic checkpoint, authority fencing and duplicate-free reconnect experiment"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": [],
+      "origin": "User direction on 2026-12-14: agent participation with human-controlled search opt-out",
+      "workState": "awaiting_continuation"
+    },
+    {
+      "id": "AGENT-008",
+      "milestone": "G2",
+      "priority": "P1",
+      "owner_role": "security",
+      "title": "Design registered agent identity and abuse controls",
+      "dependencies": [
+        "AGENT-006"
+      ],
+      "acceptance_criteria": [
+        "Threat model and enforceable identity design; no claim that human declarations prove personhood"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": [],
+      "origin": "User direction on 2026-12-14: agent participation with human-controlled search opt-out",
+      "workState": "awaiting_continuation"
+    },
+    {
+      "id": "AGENT-009",
+      "milestone": "G4",
+      "priority": "P1",
+      "owner_role": "quality",
+      "title": "Build representative developed-match scale harness",
+      "dependencies": [
+        "AGENT-004"
+      ],
+      "acceptance_criteria": [
+        "CPU, visibility, navigation, network and memory measured on declared reference hardware"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": [],
+      "origin": "User direction on 2026-12-14: agent participation with human-controlled search opt-out",
+      "workState": "awaiting_continuation"
+    },
+    {
+      "id": "AGENT-010",
+      "milestone": "G4",
+      "priority": "P1",
+      "owner_role": "quality",
+      "title": "Qualify human-only, mixed and agent-only population tracks",
+      "dependencies": [
+        "AGENT-009"
+      ],
+      "acceptance_criteria": [
+        "Population composition and real-human usability reported separately at each target; no cross-room totals substituted"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": [],
+      "origin": "User direction on 2026-12-14: agent participation with human-controlled search opt-out",
+      "workState": "awaiting_continuation"
     }
   ],
   "statusSemantics": {
@@ -2500,7 +2753,14 @@
     "in_progress": "Partially implemented and awaiting continuation unless an active claim is present. This is not an active background job.",
     "planned": "Work and acceptance evidence remain outstanding."
   },
-  "activeClaims": [],
+  "activeClaims": [
+    {
+      "issue": "https://github.com/JalenBuildsHub/rts-256/issues/8",
+      "owner": "root",
+      "baseCommit": "6a9ccc4ddba8b7b7d01d26db1740f7630dc2d668",
+      "scope": "AGENT-006 source release, CI, download verification and checkpoint"
+    }
+  ],
   "lastCompletedClaim": {
     "owner": "root",
     "scope": "First two-seat pre-alpha implementation, public deployment and source release",
@@ -2511,5 +2771,6 @@
       "docs/evidence/release-2026-12-14.json"
     ],
     "remaining": "Observed human and rendered result/rematch acceptance remain open; larger gates are not complete."
-  }
+  },
+  "originalTaskCount": 109
 }

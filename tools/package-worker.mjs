@@ -10,6 +10,7 @@ for (const [url, path, type] of [
   ['/app.mjs', 'public/app.mjs', 'text/javascript; charset=utf-8'],
   ['/network-coordinator.mjs', 'public/network-coordinator.mjs', 'text/javascript; charset=utf-8'],
   ['/shared/sim.mjs', 'shared/sim.mjs', 'text/javascript; charset=utf-8'],
+  ['/agent-play.json', 'public/agent-play.json', 'application/json; charset=utf-8'],
 ]) assets[url] = { body: await readFile(resolve(root, path), 'utf8'), contentType: type };
 assets['/index.html'] = assets['/'];
 const modules = {};

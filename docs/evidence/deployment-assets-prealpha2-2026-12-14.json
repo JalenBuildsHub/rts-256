@@ -1,0 +1,78 @@
+{
+  "checkedAtUtc": "2026-12-14T23:26:51.776Z",
+  "deploymentId": "ca37064b392c48fcbc72b110d098277d",
+  "outcome": "passed",
+  "assets": [
+    {
+      "route": "/",
+      "sourcePath": "public/index.html",
+      "status": 200,
+      "bytes": 15206,
+      "sha256": "3fad6353bdb035b4f883a9e4386f1cb81d575f8622bd8f6c8157af89d6d72735",
+      "sourceMatches": true,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "route": "/index.html",
+      "sourcePath": "public/index.html",
+      "status": 200,
+      "bytes": 15206,
+      "sha256": "3fad6353bdb035b4f883a9e4386f1cb81d575f8622bd8f6c8157af89d6d72735",
+      "sourceMatches": true,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "route": "/styles.css",
+      "sourcePath": "public/styles.css",
+      "status": 200,
+      "bytes": 31039,
+      "sha256": "c771fc75cbf22ee7a9e97e409c28bb586897008c452ebb377a4a4ad286705685",
+      "sourceMatches": true,
+      "contentType": "text/css; charset=utf-8"
+    },
+    {
+      "route": "/app.mjs",
+      "sourcePath": "public/app.mjs",
+      "status": 200,
+      "bytes": 66538,
+      "sha256": "cc0e034523f319b4e09316ccb23e28586cc01667bde05d71abca7c0e3441d382",
+      "sourceMatches": true,
+      "contentType": "text/javascript; charset=utf-8"
+    },
+    {
+      "route": "/network-coordinator.mjs",
+      "sourcePath": "public/network-coordinator.mjs",
+      "status": 200,
+      "bytes": 3762,
+      "sha256": "12b186cfdf892071677d1563bc4d2dc8032604834f2d68c8100df9b6f2a76c26",
+      "sourceMatches": true,
+      "contentType": "text/javascript; charset=utf-8"
+    },
+    {
+      "route": "/shared/sim.mjs",
+      "sourcePath": "shared/sim.mjs",
+      "status": 200,
+      "bytes": 32580,
+      "sha256": "987b45e561f3be5e5bfe8d3a1c0e41c9f519ff51ce0a74ac3b5f640f1d546f72",
+      "sourceMatches": true,
+      "contentType": "text/javascript; charset=utf-8"
+    },
+    {
+      "route": "/agent-play.json",
+      "sourcePath": "public/agent-play.json",
+      "status": 200,
+      "bytes": 2046,
+      "sha256": "afdc7653d329c991e0935212c1bc4bdb3a2a8a7411a70f726fb8f0e6ec8e659e",
+      "sourceMatches": true,
+      "contentType": "application/json; charset=utf-8"
+    }
+  ],
+  "health": {
+    "ok": true,
+    "service": "rts-256-prealpha",
+    "protocol": 1,
+    "maxRooms": 4,
+    "seatsPerRoom": 2
+  },
+  "scope": "Live HTTPS health and exact public asset bytes; separate from gameplay and human-capacity tests."
+}

@@ -50,8 +50,12 @@ test('room cookies resume their owner; separate profiles claim at most two seats
   const f = fixture(), one = f.client('192.0.2.1');
   const created = await one.request('/api/create', { name: 'First player' });
   assert.equal(created.body.phase, 'waiting');
+  assert.equal(created.body.occupiedSeats, 1);
   assert.equal(created.body.playerId, 'p1');
   assert.equal(created.body.snapshot.tick, 0);
+  assert.equal(created.body.allowAgents, false, 'legacy clients without the toggle remain human-only');
+  assert.equal(created.body.visibility, 'private');
+  assert.equal(created.body.participantKind, 'human');
   assert.match(created.headers.get('set-cookie'), /HttpOnly; SameSite=Strict/);
   assert.match(created.headers.get('set-cookie'), /; Secure/);
   assert.equal('token' in created.body, false);
@@ -66,6 +70,7 @@ test('room cookies resume their owner; separate profiles claim at most two seats
   const joined = await two.request('/api/join', { code: code.toLowerCase(), name: 'Second player' });
   assert.equal(joined.body.playerId, 'p2');
   assert.equal(joined.body.phase, 'playing');
+  assert.equal(joined.body.occupiedSeats, 2);
   const third = await f.client('192.0.2.3').request('/api/join', { code, name: 'Third player' });
   assert.equal(third.status, 409);
   assert.equal(third.body.error, 'room_full');
@@ -162,6 +167,7 @@ test('waiting expiry releases a slot and a long request gap aborts rather than s
   assert.equal(expired.status, 200);
   assert.equal(expired.body.phase, 'ended');
   assert.equal(expired.body.terminalReason, 'waiting_timeout');
+  assert.equal(expired.body.occupiedSeats, 1);
   const next = await playing(f);
   f.advance(2500);
   const catchup = await next.one.request(`/api/state?code=${next.code}`);

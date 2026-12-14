@@ -19,6 +19,18 @@ test('rejects unsupported seat counts and invalid match durations', () => {
   assert.throws(() => fresh({ seats: [seats[0], seats[0]] }), /duplicate/);
 });
 
+test('declared remote agents are labeled without enabling the built-in bot', () => {
+  const s = fresh({ seats: [seats[0], { ...seats[1], participantKind: 'agent', bot: false }] });
+  const original = units(s, 'p2').map((unit) => [unit.id, unit.x, unit.y]);
+  step(s, 100);
+  assert.deepEqual(units(s, 'p2').map((unit) => [unit.id, unit.x, unit.y]), original);
+  assert.equal(player(s, 'p2').lastQueuedSeq, 0, 'no autonomous orders are injected for a remote agent');
+  assert.deepEqual(snapshotFor(s, 'p1').players.map((p) => [p.participantKind, p.bot]), [['human', false], ['agent', false]]);
+  assert.equal(snapshotFor(createMatch(), 'p1').players[1].bot, true);
+  assert.equal(snapshotFor(createMatch(), 'p1').players[1].participantKind, 'agent');
+  assert.throws(() => fresh({ seats: [seats[0], { ...seats[1], participantKind: 'unknown' }] }), /participant kind/);
+});
+
 test('unauthorized, hidden-target, non-finite and invalid-sequence commands do not mutate state', () => {
   const s = fresh(), own = units(s, 'p1', 'worker')[0], enemy = units(s, 'p2', 'spear')[0];
   const before = canonicalState(s);

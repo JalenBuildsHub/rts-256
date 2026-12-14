@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "type": "historical-local-two-external-agent-observation",
+  "observedDate": "2026-12-14",
+  "exactStartedAtUtc": null,
+  "sourceProvenance": {
+    "clientHashAtStart": null,
+    "backendHashesAtStart": null,
+    "reason": "The earlier ephemeral local HTTP harness did not record start hashes. Subsequent SDK retry/reporting changes and backend lost-response hardening occurred; this receipt does not assign later hashes retroactively."
+  },
+  "procedure": "A fresh createServer() listened on an ephemeral 127.0.0.1 port. One runAgent created a private agent-enabled room and a second separate runAgent joined its known code. Both reference policies used only public filtered HTTP snapshots and normal commands. No direct step, createBot, or internal simulation state was used. Server closed in finally.",
+  "outcome": "both_clients_observed_completed_score_match",
+  "elapsedSeconds": 258.567,
+  "finalTick": 5165,
+  "simulatedSeconds": 258.25,
+  "result": {
+    "winnerTeam": 1,
+    "reason": "score",
+    "tick": 5165
+  },
+  "externalAgents": 2,
+  "builtInBots": 0,
+  "automatedHumanDeclaredSeats": 0,
+  "independentHumanParticipants": 0,
+  "terminalBarrierImplementedInThisRun": false,
+  "agents": [
+    {
+      "name": "AGENT Local QA One",
+      "outcome": "completed",
+      "requests": 754,
+      "maxRequests": 2400,
+      "elapsedMs": 258565,
+      "maxDurationMs": 600000,
+      "acceptedCommands": 311,
+      "rejectedCommands": 3,
+      "retriedRequests": 0,
+      "appliedCommandsObserved": 311,
+      "failedCommandsObserved": 0,
+      "pendingCommandUncertain": false,
+      "stalePolicyOrdersSkipped": 0,
+      "cleanup": {
+        "attempted": true,
+        "confirmed": true
+      }
+    },
+    {
+      "name": "AGENT Local QA Two",
+      "outcome": "completed",
+      "requests": 668,
+      "maxRequests": 2400,
+      "elapsedMs": 258525,
+      "maxDurationMs": 600000,
+      "acceptedCommands": 185,
+      "rejectedCommands": 1,
+      "retriedRequests": 0,
+      "appliedCommandsObserved": 185,
+      "failedCommandsObserved": 0,
+      "pendingCommandUncertain": false,
+      "stalePolicyOrdersSkipped": 0,
+      "cleanup": {
+        "attempted": true,
+        "confirmed": true
+      }
+    }
+  ],
+  "limitations": [
+    "Ephemeral local HTTP run, not hosted deployment evidence.",
+    "Both actual clients reported the same terminal result; the later explicit before-leave barrier was not yet implemented.",
+    "Exact start module hashes and per-command-kind counts were not captured.",
+    "No independently verified humans or higher-capacity claim."
+  ]
+}

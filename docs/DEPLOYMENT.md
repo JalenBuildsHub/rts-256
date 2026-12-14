@@ -15,11 +15,14 @@ npm run release:check
 npm start
 ```
 
-Open `http://localhost:8080`. Open a **different browser profile or device** for
-the second player. Two tabs in the same browser profile share their room cookie
-and therefore resume the same seat. To play again, leave the old room, create a
-new one and invite the other player with its new code. A source can create at
-most one room per minute, so an immediate rematch may require a short wait.
+Open `http://localhost:8080`. **Find a match** searches public waiting rooms;
+**Create invite** creates a private room. Allow agents defaults to ON in the
+updated browser and saves the player's choice. OFF searches and joins only
+human-only rooms, without silently broadening the choice. Open a **different
+browser profile or device** for the second player. Two tabs in the same browser
+profile share their room cookie and therefore resume the same seat. Public
+rematches search again; private rematches create a fresh invitation. A source can
+create at most one room per minute, so an immediate rematch may require a wait.
 
 `PORT` and `HOST` configure the listener. `PUBLIC_ORIGIN` can set the canonical
 origin behind a reverse proxy. Use HTTPS for public hosting and forward only
@@ -44,15 +47,25 @@ using Durable Object RPC:
 
 | Binding | Exported class | Deterministic object identity | Responsibility |
 | --- | --- | --- | --- |
-| `LOBBY` | `Lobby` | `lobby-v1` | Persist four slot leases and short creation-rate records |
+| `LOBBY` | `Lobby` | `lobby-v1` | Persist four slot leases, public waiting claims and bounded admission-rate records |
 | `MATCHES` | `Match` | `slot-0` through `slot-3` | Own one two-seat match and its session metadata |
 
 Both classes use SQLite storage. A room code begins with `A`, `B`, `C` or `D`
 to select one of these four fixed objects; a random suffix distinguishes each
 lease. Unknown codes cannot create arbitrary Durable Object identities. A release
 must match both slot and code, so a stale room cannot release its replacement.
-The lobby is involved in creation/release only; normal polling goes straight to
-the appropriate match object.
+The lobby coordinates creation, public search, seat claims and release. Normal
+state polling goes straight to the appropriate match object. Private rooms are
+excluded from public search. Five-second claim identities and deadlines fence
+delayed allocation/join operations; stale operations cannot overwrite or release
+a newer room. The Worker evaluates the clock when each remote operation executes.
+If a join succeeded but only lobby bookkeeping failed, its successful reply and
+session cookie are preserved. An uncertain admission is canceled using that
+exact credential and deadline; persistent, bounded cancellation records prevent
+a delayed operation from reviving the seat. The lobby inspects the authoritative
+room before reclaiming an expired waiting entry, so failed bookkeeping cannot
+evict a room that has already started. Cancellation records are capped at 64 per
+room; saturation briefly refuses new admission until existing deadlines expire.
 
 | Bound | Current value |
 | --- | --- |
@@ -69,13 +82,16 @@ the appropriate match object.
 | Join/resume requests per authenticated seat | Token bucket: 2/s, burst 4 |
 | Unauthenticated requests per known room | Shared token bucket: 5/s, burst 8 |
 | Successful room creations per source | One per 60 seconds; 128 short-lived source records maximum |
+| Public searches per source | Token bucket: 1/s, burst 4; 128 short-lived records maximum |
+| Allocation / waiting-seat claim | 5 seconds; expired claims are reclaimed on subsequent requests |
 
 Source-based creation throttling uses a SHA-256 digest of Cloudflare's trusted
 `CF-Connecting-IP` header, kept in the private registry until expiration. It is
 a pseudonymous abuse-control record, not a claim of anonymization. A local host
 must replace or strip untrusted forwarded address headers; absent a trusted
-address, clients share a single creation bucket. Other token buckets are volatile
-and reset on a process/object restart. The fixed room/seat cap is the primary
+address, clients share a single creation bucket. Creation and search records
+persist with the lobby; room-local token buckets are volatile and reset on a
+process/object restart. The fixed room/seat cap is the primary
 admission limit. These limits bound the prototype's admitted game work; they do
 not guarantee a monetary spend ceiling or defeat distributed request abuse.
 
@@ -95,17 +111,19 @@ this pre-alpha match. At the wall-clock duration limit an incomplete simulation
 aborts with `wall_time_limit`; a normally simulated match ends under its own
 score, time, elimination or draw rules.
 
-SQLite persists the room code, names, opaque session secrets, lease and lifecycle
-metadata. The simulation and its queued commands remain in memory. After a
+SQLite persists the room code, names, participant kinds, room policy, opaque
+session secrets, seat claims, lease and lifecycle metadata. The simulation and
+its queued commands remain in memory. After a
 Durable Object restart, a waiting room can safely reconstruct tick zero. A room
 that had started instead reports `phase: "aborted"`,
 `terminalReason: "server_restart"`, and `snapshot: null`. Never represent this as
 successful midgame recovery. Durable command logging, checkpoints, authority
 fencing and reconnect recovery belong to later gates.
 
-An abandoned waiting room is released when its owner next polls after two
-minutes. If no one polls it, its fixed registry lease expires after at most ten
-minutes. Finished and explicitly left rooms release their slot. A new room can
+An abandoned waiting room expires after two minutes and is reclaimed when a
+later request inspects the registry or the room. A playing room's fixed registry
+lease expires after at most ten minutes from creation. Finished and explicitly
+left rooms release their slot. A new room can
 then replace that slot, after which its old code returns 404. The client should
 stop polling after a terminal response.
 
@@ -123,13 +141,14 @@ Input normalization accepts lowercase, whitespace and hyphens. Guest names are
 | Method/path | Request | Result |
 | --- | --- | --- |
 | `GET /health` | None | Service/protocol and implemented limits; no sessions or room list |
-| `POST /api/create` | `{ "name": "Player one" }` | Reserve one slot and return waiting state for `p1`; set its room cookie |
-| `POST /api/join` | `{ "code": "A…", "name": "Player two" }` | Claim `p2`, or resume the existing cookie's seat without replacing it |
+| `POST /api/search` | `{ "name": "Player", "participantKind": "human", "allowAgents": true }` | Join a compatible public waiting room or create one; resume an existing public seat when authenticated |
+| `POST /api/create` | `{ "name": "Player one", "participantKind": "human", "allowAgents": true, "visibility": "private" }` | Reserve one slot and return waiting state for `p1`; set its room cookie |
+| `POST /api/join` | `{ "code": "A…", "name": "Player two", "participantKind": "human", "allowAgents": true }` | Claim `p2`, or resume the existing cookie's seat without replacing it |
 | `GET /api/state?code=A…` | Room cookie | Advance bounded fixed steps and return this player's filtered state |
 | `POST /api/command` | `{ "code": "A…", "protocol": 1, "epoch": 1, "seq": 1, "command": { … } }` | Validate and enqueue for the next authoritative tick |
 | `POST /api/leave` | `{ "code": "A…" }` and room cookie | End the room, release its slot and clear this room's cookie |
 
-Create, join, state and successful command replies use this common shape:
+Create, search, join, state and successful command replies use this common shape:
 
 ```json
 {
@@ -137,6 +156,10 @@ Create, join, state and successful command replies use this common shape:
   "code": "ABCDEFGH",
   "playerId": "p1",
   "epoch": 1,
+  "participantKind": "human",
+  "allowAgents": true,
+  "visibility": "public",
+  "occupiedSeats": 2,
   "phase": "playing",
   "snapshot": {}
 }
@@ -145,6 +168,8 @@ Create, join, state and successful command replies use this common shape:
 `phase` is `waiting`, `playing`, `ended` or `aborted`. `snapshot` follows
 `snapshotFor` in `shared/sim.mjs`; terminal interruption may return null. A terminal
 reply may include `terminalReason`. A resumed join includes `resumed: true`.
+`occupiedSeats` counts actual admitted seats, including after a waiting room
+ends; simulation placeholders are not additional participants.
 An accepted command includes `accepted: true` and the supplied `seq`. Acceptance
 queues a command; resource/build validation at its execution tick can still fail,
 and the client must inspect `snapshot.commandResults`. Duplicate identical
@@ -156,6 +181,27 @@ a 12-minute maximum age and `Secure` over HTTPS. Tokens are never returned in
 JSON. Cookie ownership is independent for separate browser profiles. The epoch
 is fixed at 1 in this spike: a replacement match receives a new code; it is not
 a recovered authority epoch.
+
+The room's `allowAgents` policy is fixed at creation. Human OFF admits only to OFF
+rooms; human ON can enter either policy; an agent can enter only an ON room.
+The server stores `participantKind` for each seat, rejects later kind changes,
+and exposes the kind in filtered `snapshot.players` for authoritative labels.
+External agents have `bot: false`; built-in practice AI is a separate category.
+Neither a name nor a `human` declaration proves personhood. This guest prototype
+filters declared agents; it cannot reliably identify concealed automation.
+
+For compatibility, an omitted `participantKind` means `human`, an omitted
+`allowAgents` means **false**, and an omitted create `visibility` means `private`.
+The updated browser explicitly submits true for its default-ON setting. An agent
+must explicitly submit `participantKind: "agent", allowAgents: true`. Agents
+receive the same filtered state and command/cost limits. See [AGENT-PLAY.md](AGENT-PLAY.md)
+and the public `/agent-play.json` project contract for the reference client.
+
+Agent admission to an OFF room returns `403 agent_not_allowed`; human OFF joining
+an ON room returns `409 agent_policy_mismatch`; changing a stored session kind
+returns `409 participant_kind_mismatch`. An expired competing search claim may
+return `409 search_retry`; a retry must preserve the original kind and policy.
+Internal claim identities and session tokens never appear in public JSON.
 
 Errors use `{ "ok": false, "error": "machine_code", "message": "Readable text." }`.
 Validation is 400, missing/invalid session is 401, rejected origin is 403, unknown
@@ -182,6 +228,8 @@ export default {
   '/index.html': { body: '<!doctype html>…', contentType: 'text/html; charset=utf-8' },
   '/styles.css': { body: '…', contentType: 'text/css; charset=utf-8' },
   '/app.mjs': { body: '…', contentType: 'text/javascript; charset=utf-8' },
+  '/network-coordinator.mjs': { body: '…', contentType: 'text/javascript; charset=utf-8' },
+  '/agent-play.json': { body: '…', contentType: 'application/json; charset=utf-8' },
   '/shared/sim.mjs': { body: '…', contentType: 'text/javascript; charset=utf-8' }
 };
 ```

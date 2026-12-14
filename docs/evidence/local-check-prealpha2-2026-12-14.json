@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-prealpha.2",
+  "checkedAtUtc": "2026-12-14T23:49:18.917350+00:00",
+  "command": "npm run release:check",
+  "outcome": "passed",
+  "tests": {
+    "total": 101,
+    "passed": 101,
+    "failed": 0,
+    "skipped": 0
+  },
+  "baseCommit": "6a9ccc4ddba8b7b7d01d26db1740f7630dc2d668",
+  "testedSourceCommit": null,
+  "sourceProvenance": "Final working-tree module hashes before source publication; metadata is updated after publication.",
+  "runtime": "v24.24.0",
+  "sourceModuleSha256": {
+    "deploy/room.mjs": "bbf0fd9355251e36754bb8e5ba91ab2dc8cb6ab6d2551e6a173fa31c95abf0c3",
+    "deploy/worker.mjs": "af3c4e63e27639433ae9129a02b937e3b43504e00241d49107addb019ec4d9d9",
+    "public/app.mjs": "cc0e034523f319b4e09316ccb23e28586cc01667bde05d71abca7c0e3441d382",
+    "public/network-coordinator.mjs": "12b186cfdf892071677d1563bc4d2dc8032604834f2d68c8100df9b6f2a76c26",
+    "server/http.mjs": "4307da26c8c193ca9395a08c78862667b2dca22eb88473550d70ee812aa7dc5d",
+    "shared/sim.mjs": "987b45e561f3be5e5bfe8d3a1c0e41c9f519ff51ce0a74ac3b5f640f1d546f72",
+    "tests/agent-player.test.mjs": "40143eb741d84f96a8ab9891bfb44a9ed23f5fb5ca2d1228b818f253e0f3ba61",
+    "tests/client-lifecycle.test.mjs": "ff80d217721a78895f5668eb5f3b381b3561ef7d1b1fddfc2b1a4265249f664c",
+    "tests/http.test.mjs": "e680b360f6b47c59f8f67bf1ae33a33f61da9bbf74a1fd73434e970348c22786",
+    "tests/matchmaking.test.mjs": "d0bc1706158f8a58b32205bebb7d9c45dc37c7e6561efb6cdfe5f409726589ca",
+    "tests/network-coordinator.test.mjs": "9cb99ae4552a896c4412313f0516a5dbedc24409085a236c6404acf531c935cf",
+    "tests/room.test.mjs": "73128c64238fe580c2f011a049a64d8eada42d8810262944cc9fecd616b03ef6",
+    "tests/sim.test.mjs": "c466dad51511656cd34c46e77a58dbcd58c1787d1f06ed4e1b671ae3578ad6d5",
+    "tools/agent-player.mjs": "97a2c74f0521d2969827408f551a7d614aafb6613035f0004b7f436de244b418",
+    "tools/benchmark.mjs": "d998016552aa73448c2b3b965aed3ebece8965473d92de9f59a2bfe170b50225",
+    "tools/check.mjs": "eeb28b210fe66d167e64a904e600752b9afa8614af3a8a071d57bb2f1ea4ec7b",
+    "tools/deploy-cloudflare.mjs": "9bf905683fc01356a04cb6878c97639f9fc994e6f9939ebb60b010778d415aa0",
+    "tools/package-release.mjs": "c6bfcb3613ba778ecafbb13815800d89bd521bd83d3ef4a1ba49dacc23bf54ed",
+    "tools/package-worker.mjs": "21c0a1797a611acb2b59c8749ec933088534bf66f452586ac03d296254734698",
+    "tools/publish-release.mjs": "23fdcf72e993e0adf25fca3794ba941c36bad5a911605b7cd7c7859acb760a3a",
+    "tools/smoke-agent-matchmaking.mjs": "70d3dc4c9a298ebdd9c88a2a0702dbe2a12bd20dcf114c43c6cacd239101f06b",
+    "tools/smoke-complete-match.mjs": "b6c7374576fd70a1e6a9fab251c3603bf5ddd4caa1cfca72d196e8342a4e8a02",
+    "tools/smoke-hosted.mjs": "f303d60f716089f547df3e4af9dc3777bba3ad2c53e78fe919ac205b3186298f",
+    "tools/smoke-http.mjs": "c5b892d15408b7122fcabc75060173aa59de032dd4ada1ab4b42f6310e5cc907"
+  },
+  "syntheticBenchmark": {
+    "kind": "synthetic_two_bot_simulation_only",
+    "humanParticipants": 0,
+    "sameMatchSeats": 2,
+    "seed": 20261214,
+    "runtime": "v24.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "ticksExecuted": 3282,
+    "simulatedSeconds": 164.1,
+    "elapsedMs": 294.347,
+    "tickP50Ms": 0.0514,
+    "tickP95Ms": 0.2207,
+    "tickP99Ms": 0.4853,
+    "peakEntities": 24,
+    "peakPlayerSnapshotBytes": 6504,
+    "phase": "finished",
+    "result": {
+      "winnerTeam": 1,
+      "reason": "elimination",
+      "tick": 3282
+    },
+    "canonicalSha256": "e02b24f615b5d26809b7da54c182d2674b26c0d99f093e8bd70f59cc2ef440ba",
+    "limitations": [
+      "No network or rendering in this benchmark",
+      "Two bots are not two human playtest participants",
+      "No 128/256-player inference",
+      "Timing includes this runtime and scenario only"
+    ]
+  },
+  "httpSmoke": {
+    "result": "passed",
+    "transport": "real localhost HTTP sockets",
+    "automatedGuestSessions": 2,
+    "humanParticipants": 0,
+    "assetPaths": [
+      "/",
+      "/index.html",
+      "/styles.css",
+      "/app.mjs",
+      "/network-coordinator.mjs",
+      "/shared/sim.mjs",
+      "/agent-play.json"
+    ],
+    "checks": [
+      "assets",
+      "create",
+      "join",
+      "independent cookies",
+      "own command accepted",
+      "opponent command rejected",
+      "unauthenticated view rejected",
+      "leave"
+    ]
+  },
+  "httpSmokeNote": "Real loopback HTTP ran before later SDK-only timeout/error refinements. HTTP adapter, client and simulation remained unchanged. Exact committed source is checked again in CI.",
+  "independentHumanParticipants": 0,
+  "limitations": [
+    "Node correctness and synthetic tests; not proof of hosted operation, human usability or large-match capacity."
+  ]
+}

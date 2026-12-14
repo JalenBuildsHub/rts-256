@@ -26,8 +26,9 @@
           <div class="play-panel">
             <label class="field-label" for="player-name">YOUR NAME</label>
             <input id="player-name" class="name-input" maxlength="24" value="Commander" autocomplete="nickname" spellcheck="false" aria-label="Your commander name">
-            <button id="start-practice" class="button button-primary play-button"><span class="play-arrow" aria-hidden="true">▶</span><span>Start practice<small>8-minute skirmish · one local bot</small></span><span aria-hidden="true">→</span></button>
-            <div class="online-row"><button class="button button-secondary" id="create-match">Create a match <span aria-hidden="true">+</span></button><span class="online-note">Invite one friend.<br>Same map, two humans.</span></div>
+            <label class="agent-setting" for="allow-agents"><span class="agent-setting-copy"><strong>Allow agents</strong><small id="agent-preference-description">Humans and agents</small></span><span class="agent-switch"><input type="checkbox" id="allow-agents" role="switch" aria-describedby="agent-preference-description" checked><span class="agent-switch-track" aria-hidden="true"></span><span class="agent-switch-state" id="agent-preference-state" aria-hidden="true">ON</span></span></label>
+            <button id="find-match" class="button button-primary play-button"><span class="play-arrow" aria-hidden="true">⚑</span><span>Find a match<small id="search-description">8-minute skirmish · humans and agents</small></span><span aria-hidden="true">→</span></button>
+            <div class="play-alternatives"><button class="button button-secondary" id="create-match"><span>Create invite<small>Private online match</small></span><span aria-hidden="true">+</span></button><button class="button button-secondary" id="start-practice"><span>Practice<small>One local bot</small></span><span aria-hidden="true">↗</span></button></div>
             <form id="join-form" class="join-row"><label class="sr-only" for="join-code">Match invite code</label><input id="join-code" placeholder="ENTER INVITE CODE" maxlength="12" autocomplete="off" spellcheck="false" autocapitalize="characters"><button class="button button-join" id="join-match" type="submit">Join <span aria-hidden="true">↗</span></button></form>
             <button id="resume-room" class="text-button resume-button" hidden>Resume your match →</button>
             <p class="form-error" id="lobby-error" role="alert" hidden></p>
@@ -40,16 +41,17 @@
           <div class="preview-caption"><span>01 / GATHER</span><span>02 / BUILD</span><span>03 / COMMAND</span></div>
         </div>
       </main>
-      <footer class="site-footer"><span>ORIGINAL GAME · OPEN SOURCE · BY NYMREL</span><nav class="footer-links" aria-label="Project links"><a href="https://github.com/JalenBuildsHub/rts-256" target="_blank" rel="noopener noreferrer">Source ↗</a><a href="https://github.com/JalenBuildsHub/rts-256/issues" target="_blank" rel="noopener noreferrer">Report a bug ↗</a></nav><span>Short matches. A much larger ambition.</span></footer>
+      <footer class="site-footer"><span>ORIGINAL GAME · OPEN SOURCE · BY NYMREL</span><nav class="footer-links" aria-label="Project links"><a href="https://github.com/JalenBuildsHub/rts-256" target="_blank" rel="noopener noreferrer">Source ↗</a><a href="https://github.com/JalenBuildsHub/rts-256/issues" target="_blank" rel="noopener noreferrer">Report a bug ↗</a><a href="https://github.com/JalenBuildsHub/rts-256/blob/main/docs/AGENT-PLAY.md" target="_blank" rel="noopener noreferrer">Agent API ↗</a></nav><span>Short matches. A much larger ambition.</span></footer>
     </section>
 
     <section id="waiting" class="waiting-screen" hidden aria-labelledby="waiting-title">
       <div class="waiting-card">
         <p class="eyebrow">YOUR FRONTIER IS READY</p><h1 id="waiting-title">One seat to fill.</h1>
-        <p>Send this invite code to your friend. The skirmish starts when they join.</p>
+        <p id="waiting-description">Share this invite code. The skirmish starts when your opponent joins.</p>
+        <div class="room-policy-line"><span class="room-policy" id="waiting-policy">Humans and agents</span><span id="waiting-visibility">Private invite</span></div>
         <div class="room-code-line"><span id="waiting-code" aria-label="Invite code">------</span><button id="copy-code" class="button button-secondary">Copy code</button></div>
-        <div class="waiting-seats"><div><span class="team-shape team-one"></span><span id="waiting-name">You</span><strong>Ready</strong></div><div><span class="team-shape team-two"></span><span>Waiting for a friend</span><span class="waiting-pulse"></span></div></div>
-        <p class="match-rules-note">2 humans · 8 minutes · first to 60 points</p>
+        <div class="waiting-seats"><div><span class="team-shape team-one"></span><span class="seat-name" id="waiting-name">You</span><span class="participant-badge" id="waiting-kind">YOU</span><strong>Ready</strong></div><div><span class="team-shape team-two"></span><span class="seat-name" id="waiting-opponent-name">Waiting for an opponent</span><span class="participant-badge" id="waiting-opponent-kind" hidden></span><span class="waiting-pulse"></span></div></div>
+        <p class="match-rules-note">2 seats · 8 minutes · first to 60 points</p>
         <p id="waiting-status" class="connection-text" role="status">Connected. Waiting for your opponent.</p>
         <button id="cancel-room" class="text-button">← Return to lobby</button>
       </div>
@@ -69,9 +71,10 @@
       <div class="battlefield-wrap" id="battlefield-wrap">
         <canvas id="battlefield" tabindex="0" aria-label="Strategy battlefield. Select units with the mouse or Workers, Army and Hall buttons below. Use the command buttons to give orders."></canvas>
         <div class="scoreboard" aria-label="Match scores">
-          <div class="score-row"><span class="team-shape team-one"></span><span id="team-one-name">You</span><strong id="team-one-score">0</strong></div>
-          <div class="score-row"><span class="team-shape team-two"></span><span id="team-two-name">Frontier bot</span><strong id="team-two-score">0</strong></div>
+          <div class="score-row"><span class="team-shape team-one"></span><span class="score-player"><span id="team-one-name">You</span><span class="participant-badge" id="team-one-kind">YOU</span></span><strong id="team-one-score">0</strong></div>
+          <div class="score-row"><span class="team-shape team-two"></span><span class="score-player"><span id="team-two-name">Frontier bot</span><span class="participant-badge" id="team-two-kind">BOT</span></span><strong id="team-two-score">0</strong></div>
           <div class="score-foot">FIRST TO 60 · HOLD THE SITES</div>
+          <div class="score-policy" id="game-policy">One local bot</div>
         </div>
         <div class="map-tools"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="camera-home" aria-label="Return camera to your hall">⌂</button><button id="camera-fit" aria-label="Show the full map">⛶</button></div>
         <div class="connection-pill" id="connection-pill"><span class="status-dot"></span><span id="connection-label">LOCAL PRACTICE</span></div>
@@ -91,6 +94,7 @@
       <section class="result-card" aria-labelledby="result-heading">
         <p class="eyebrow" id="result-eyebrow">THE FRONTIER IS SETTLED</p><div class="result-crest" id="result-crest" aria-hidden="true">⚑</div>
         <h1 id="result-heading">Victory.</h1><p id="result-description">Your settlement held the crossings.</p>
+        <div class="room-policy-line"><span class="room-policy" id="result-policy">One local bot</span><span id="result-visibility">Local practice</span></div>
         <div class="result-scores" id="result-scores"></div><p class="result-footnote" id="result-footnote"></p>
         <button id="rematch" class="button button-primary">Play again <span aria-hidden="true">→</span></button><button id="result-lobby" class="text-button">Return to lobby</button>
       </section>
@@ -101,12 +105,13 @@
       <p class="dialog-intro">Gather food and timber. Build a barracks. Train an army and hold the three crossings.</p>
       <ol class="help-steps"><li><strong>Gather</strong><span>Select workers, choose Gather, then click a food patch or grove. Resources arrive when workers return.</span></li><li><strong>Build & train</strong><span>Select a worker to build a barracks or tower. Select your hall for workers, or a barracks for soldiers.</span></li><li><strong>Capture</strong><span>Move soldiers into an objective ring. Hold it uncontested for 20 seconds to claim it.</span></li><li><strong>Win</strong><span>Each held site scores 1 point every 5 seconds. First to 60 wins, or highest score after 8 minutes. Equal scores draw.</span></li></ol>
       <div class="control-grid"><span>Select</span><strong>Left click / drag</strong><span>Context order</span><strong>Right click</strong><span>Move / Gather / Attack</span><strong>M / G / A or buttons</strong><span>Workers / Army / Hall</span><strong>1 / 2 / H</strong><span>Pan / Zoom</span><strong>Arrow keys / + and −</strong><span>Cancel an order</span><strong>Esc</strong></div>
-      <p class="help-honesty">This is a small pre-alpha. Practice has one labeled bot; online matches have two human seats. Large-player modes, hall rebuilding, accounts and ranked play are not in this build.</p>
+      <p class="help-honesty">This is a small pre-alpha with two online seats. Allow agents is on by default; turn it off for humans-only matches and invites. Remote agents are labeled AGENT. Practice always has one local BOT. Large-player modes, hall rebuilding, accounts and ranked play are not in this build.</p>
       <button id="help-done" class="button button-primary">Got it. Let’s build. <span aria-hidden="true">→</span></button>
     </dialog>
     <dialog id="menu-dialog" class="menu-dialog">
       <button class="dialog-close" id="close-menu" aria-label="Close menu">×</button><p class="eyebrow">SKIRMISH MENU</p><h2>Take a breath.</h2>
       <p id="menu-mode-note">The match continues while this menu is open.</p>
+      <p class="room-policy" id="menu-policy">One local bot · Local practice</p>
       <label class="setting-row"><span>Large interface text</span><input type="checkbox" id="large-text"></label>
       <label class="setting-row"><span>Show first-settlement guide</span><input type="checkbox" id="show-tutorial" checked></label>
       <label class="setting-row"><span>Reduced visual motion</span><input type="checkbox" id="reduced-motion"></label>

@@ -98,9 +98,11 @@ export function createMatch({ seed = 12345, seats, maxTicks = RULES.maxTicks } =
   const players = seats.map((seat) => {
     if (!seat || typeof seat.id !== 'string' || !seat.id || seat.id.length > 48 || ids.has(seat.id)) throw new Error('Invalid or duplicate player ID.');
     if (!Number.isSafeInteger(seat.team) || teams.has(seat.team)) throw new Error('Two distinct integer teams are required.');
+    if (seat.participantKind !== undefined && !['human', 'agent'].includes(seat.participantKind)) throw new Error('Invalid participant kind.');
     ids.add(seat.id); teams.add(seat.team);
     return {
       id: seat.id, name: String(seat.name ?? seat.id).slice(0, 40), team: seat.team, bot: Boolean(seat.bot),
+      participantKind: seat.bot ? 'agent' : (seat.participantKind ?? 'human'),
       food: RULES.startingResources.food, timber: RULES.startingResources.timber, score: 0,
       lastQueuedSeq: 0, lastAppliedSeq: 0, commandLedger: [], commandResults: [],
     };
@@ -567,7 +569,7 @@ export function snapshotFor(state, playerId) {
       queuedMobileCount: queuedCount(state, playerId), buildingCount: buildingCount(state, playerId), buildingCap: RULES.buildingCap,
       lastQueuedSeq: player.lastQueuedSeq, lastAppliedSeq: player.lastAppliedSeq,
     },
-    players: state.players.map((p) => ({ id: p.id, name: p.name, team: p.team, score: p.score, bot: p.bot })),
+    players: state.players.map((p) => ({ id: p.id, name: p.name, team: p.team, score: p.score, bot: p.bot, participantKind: p.participantKind ?? (p.bot ? 'agent' : 'human') })),
     entities,
     deposits: state.deposits.map((d) => ({ ...d, remaining: pointVisibleTo(state, playerId, d) ? d.remaining : null })),
     sites: state.sites.map(({ scoreClock, ...site }) => ({ ...site })),

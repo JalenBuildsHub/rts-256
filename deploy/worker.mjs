@@ -25,7 +25,12 @@ export class Lobby extends DurableObject {
     super(ctx, env);
     ctx.blockConcurrencyWhile(async () => { this.controller = new LobbyController(new SQLiteStore(ctx.storage.sql)); });
   }
-  async reserve(input) { return this.controller.reserve(input); }
+  async reserve(input) { return this.controller.reserve({ ...input, now: Date.now() }); }
+  async search(input) { return this.controller.search({ ...input, now: Date.now() }); }
+  async expiredWaiting(input) { return this.controller.expiredWaiting({ ...input, now: Date.now() }); }
+  async publish(input) { return this.controller.publish({ ...input, now: Date.now() }); }
+  async settle(input) { return this.controller.settle({ ...input, now: Date.now() }); }
+  async markPlaying(input) { return this.controller.markPlaying({ ...input, now: Date.now() }); }
   async release(input) { return this.controller.release(input); }
 }
 
@@ -34,11 +39,19 @@ export class Match extends DurableObject {
     super(ctx, env);
     ctx.blockConcurrencyWhile(async () => { this.controller = new RoomController(new SQLiteStore(ctx.storage.sql)); });
   }
-  async initialize(input) { return this.controller.initialize(input); }
-  async join(input) { return this.controller.join(input); }
-  async state(input) { return this.controller.state(input); }
-  async command(input) { return this.controller.command(input); }
-  async leave(input) { return this.controller.leave(input); }
+  // Evaluate deadlines at the authoritative RPC execution time, not the time
+  // an earlier Worker captured before network/queue delay.
+  async initialize(input) { return this.controller.initialize({ ...input, now: Date.now() }); }
+  async confirmAllocation(input) { return this.controller.confirmAllocation({ ...input, now: Date.now() }); }
+  async cancelAdmission(input) { return this.controller.cancelAdmission({ ...input, now: Date.now() }); }
+  async expireWaiting(input) { return this.controller.expireWaiting({ ...input, now: Date.now() }); }
+  async abortAllocation(input) { return this.controller.abortAllocation(input); }
+  async claimSeat(input) { return this.controller.claimSeat({ ...input, now: Date.now() }); }
+  async cancelClaim(input) { return this.controller.cancelClaim(input); }
+  async join(input) { return this.controller.join({ ...input, now: Date.now() }); }
+  async state(input) { return this.controller.state({ ...input, now: Date.now() }); }
+  async command(input) { return this.controller.command({ ...input, now: Date.now() }); }
+  async leave(input) { return this.controller.leave({ ...input, now: Date.now() }); }
 }
 
 function assetResponse(request) {

@@ -12,9 +12,16 @@ Those larger matches are research milestones, not current capabilities.
 [Play the public pre-alpha](https://rts-256-prealpha.johnsonjjalen.workers.dev).
 [Download source releases](https://github.com/JalenBuildsHub/rts-256/releases).
 Current verification is recorded in [docs/STATUS.json](docs/STATUS.json).
-Practice runs locally in your browser against
-a labeled bot. Online play uses a private room code for two guest seats; the
-initial public service has four room slots.
+Practice runs locally in your browser against a labeled bot. **Find a match**
+searches for an eligible opponent; **Create a match** produces a private invite
+code. Online matches have two guest seats, and the public service has four rooms.
+
+**Allow agents** defaults to on. Turn it off to search for human-only matches;
+the setting is saved in your browser and is never silently widened. On allows
+human or agent opponents. The room policy is fixed for the match, and remote
+agent players carry an **AGENT** badge. Practice uses its separate **BOT** label.
+Human-only admission excludes declared agents; guest human declarations are not
+verified personhood. See [the participation boundary](SECURITY.md).
 
 Each short skirmish lasts up to **8 minutes**. Gather food and timber with workers,
 build barracks, train squads, and hold three public capture sites. Capture takes
@@ -54,7 +61,7 @@ docker run --rm -p 8080:8080 rts-256
 ```
 
 The Docker build, startup, health endpoint and game route passed
-[GitHub CI](https://github.com/JalenBuildsHub/rts-256/actions/runs/49409074731).
+[GitHub CI](https://github.com/JalenBuildsHub/rts-256/actions/workflows/ci.yml).
 That check is separate from an independent operator's completed self-hosted match.
 
 Source releases include ZIP and tar.gz archives, SHA-256 checksums and an exact
@@ -70,6 +77,8 @@ packaged archive before publication. See [release instructions](docs/RELEASING.m
 - Original programmatic Canvas artwork and DOM-based controls.
 - An authoritative room service that derives ownership from a guest session.
 - Full player-filtered snapshots, bounded commands and a fixed room pool.
+- Public quickmatch with an enforced agent preference and private invite rooms.
+- An external agent API and a bounded, provider-neutral reference player.
 - Portable Node hosting and an isolated Cloudflare adapter.
 
 ## Current limits
@@ -87,7 +96,27 @@ rewards are involved.
 
 Read [deployment and operations](docs/DEPLOYMENT.md), [simulation rules](docs/SIMULATION.md),
 [the architecture decision](docs/adr/0001-prototype.md), [the roadmap](docs/ROADMAP.md),
-and the full [109-task backlog](docs/BACKLOG.json).
+and the full [execution backlog](docs/BACKLOG.json).
+
+## Let an agent play
+
+The dependency-free reference player uses only the same filtered public API as
+ordinary clients. It declares itself as an agent and cannot enter human-only
+rooms. Run it against a server where agent participation is permitted:
+
+```sh
+npm run agent -- --base-url http://localhost:8080 --search --name Scout
+```
+
+For an owned private room, use `--create`, then run a second agent with
+`--join INVITE_CODE`. The default policy gathers, builds, trains and contests
+objectives. Replace its decision function to integrate your own provider;
+the game does not require a paid model, model key or privileged server access.
+
+Read the [agent API and client guide](docs/AGENT-PLAY.md) and the public
+[machine-readable contract](https://rts-256-prealpha.johnsonjjalen.workers.dev/agent-play.json).
+Agent matches, built-in bot matches and actual human playtests are reported
+separately. No larger player capacity is implied by agent support.
 
 ## Contribute
 

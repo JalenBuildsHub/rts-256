@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "observedAtUtc": "2026-12-14T23:04:08.616632+00:00",
+  "test": "rendered-practice-result-rematch",
+  "testedDeploymentId": "0c6908d89b7f47bfb62535fc9c03b58b",
+  "sourceCommit": "03bb4b04fc770ef9d9a4526e277938d701bddf97",
+  "browser": "Connected Edge",
+  "humanParticipants": 0,
+  "externalAgents": 0,
+  "builtInBots": 1,
+  "operator": "assistant-controlled browser QA",
+  "passed": true,
+  "result": {
+    "heading": "The frontier fell.",
+    "ownScore": 0,
+    "botScore": 60,
+    "renderedDuration": "2m 26s",
+    "reason": "score",
+    "openMenuClosedOnFinish": true,
+    "playAgainReceivedFocus": true
+  },
+  "rematch": {
+    "food": 120,
+    "timber": 160,
+    "units": "4/24",
+    "clock": "08:00",
+    "scores": [
+      0,
+      0
+    ],
+    "namePreserved": "Lifecycle QA"
+  },
+  "returnToLobby": true,
+  "consoleErrorsObserved": 0,
+  "qaTabClosed": true,
+  "screenshot": {
+    "filename": "RTS-256-Result-Verified.jpg",
+    "sha256": "380510b69463905ac0519269969e431fce957d0134f3a336c41dab614c3efaab",
+    "bytes": 26880
+  },
+  "limitations": [
+    "Practice versus built-in bot only",
+    "Not an independent human playtest",
+    "Agent matchmaking UI is a subsequent client change requiring its own browser evidence"
+  ]
+}

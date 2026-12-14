@@ -7,7 +7,22 @@ import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 
 const MAX_REQUESTS = 40; // Includes cleanup; comfortably below the 50-request ceiling.
+const REQUEST_TIMEOUT_MS = 5_000; // Below the room's 10-second request-gap bound.
 const SAFE_CODE = /^[ABCD][ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{7}$/;
+const SAFE_ERRORS = new Set(['rooms_full', 'create_rate_limited', 'rate_limited', 'room_full', 'room_ended', 'room_waiting', 'room_not_found', 'session_required', 'origin_rejected', 'not_your_building', 'not_your_unit', 'invalid_command', 'invalid_sequence', 'protocol_mismatch', 'invalid_json', 'json_required', 'request_too_large', 'server_error', 'stale_or_conflicting_sequence', 'match_finished', 'worker_required', 'command_queue_full', 'unknown_player', 'admission_failed']);
+const SAFE_PHASES = new Set(['waiting', 'playing', 'ended', 'aborted', 'finished']);
+
+function sanitizedResponse(status, body) {
+  return {
+    status: Number.isInteger(status) && status >= 100 && status <= 599 ? status : null,
+    error: body?.error === undefined ? null : SAFE_ERRORS.has(body.error) ? body.error : 'unrecognized_error',
+    phase: SAFE_PHASES.has(body?.phase) ? body.phase : null,
+  };
+}
+
+function cleanupConfirmed(response) {
+  return response.status === 200 && response.body.ok === true && ['ended', 'aborted'].includes(response.body.phase);
+}
 
 function validatedOrigin(value) {
   if (!value) throw new Error('RTS_BASE_URL is required. Set it to the hosted HTTPS origin.');
@@ -37,18 +52,21 @@ export async function runHostedSmoke({ baseURL, deploymentId = null, fetchFn = f
     authenticatedSeatsExercised: 0,
     requestCount: 0,
     maximumRequests: MAX_REQUESTS,
+    requestTimeoutMs: REQUEST_TIMEOUT_MS,
     assertions: [],
     cleanup: { attempted: false, confirmed: false },
   };
   let code = null;
   let stage = 'create_room';
   let unexpectedFailure = false;
+  let lastObservedResponse = null;
 
   function client() {
     const cookies = new Map();
     return async (path, body, extraHeaders = {}) => {
       if (report.requestCount >= MAX_REQUESTS) throw new Error('request_limit');
       report.requestCount++;
+      lastObservedResponse = null;
       const response = await fetchFn(origin + path, {
         method: body === undefined ? 'GET' : 'POST',
         headers: {
@@ -58,24 +76,28 @@ export async function runHostedSmoke({ baseURL, deploymentId = null, fetchFn = f
           ...extraHeaders,
         },
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-        signal: AbortSignal.timeout(12_000),
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+        redirect: 'error',
       });
+      lastObservedResponse = sanitizedResponse(response.status);
       const cookie = response.headers.get('set-cookie');
       if (cookie) {
         const [name, value] = cookie.split(';')[0].split('=');
         if (value) cookies.set(name, value); else cookies.delete(name);
       }
+      const parsed = await response.json();
+      lastObservedResponse = sanitizedResponse(response.status, parsed);
       return {
         status: response.status,
         cookie,
-        body: await response.json(),
+        body: parsed,
         retryAfter: Number(response.headers.get('retry-after')) || null,
       };
     };
   }
 
   function check(id, description, passed) {
-    report.assertions.push({ id, description, passed: Boolean(passed) });
+    report.assertions.push({ id, description, passed: Boolean(passed), ...(!passed && lastObservedResponse ? { observed: lastObservedResponse } : {}) });
     if (!passed) { stage = id; throw new Error('assertion_failed'); }
   }
 
@@ -100,18 +122,9 @@ export async function runHostedSmoke({ baseURL, deploymentId = null, fetchFn = f
       check('join_second_seat', 'A separate cookie claims p2 and starts the match.', joined.status === 200 && joined.body.playerId === 'p2' && joined.body.phase === 'playing');
       report.authenticatedSeatsExercised = 2;
 
-      stage = 'third_seat';
-      const full = await stranger('/api/join', { code, name: 'AutomatedQA third' });
-      check('third_seat', 'A third seat is refused with HTTP 409.', full.status === 409 && full.body.error === 'room_full');
-      stage = 'private_state';
-      const privateState = await stranger('/api/state?code=' + code);
-      check('private_state', 'An unauthenticated state request is refused with HTTP 401.', privateState.status === 401);
-      stage = 'same_origin';
-      const foreign = await one('/api/state?code=' + code, undefined, { Origin: 'https://invalid.example' });
-      check('same_origin', 'A foreign Origin is refused with HTTP 403.', foreign.status === 403);
-
       stage = 'visibility';
       const state = await one('/api/state?code=' + code);
+      check('playing_before_ownership', 'The authenticated room is playing immediately before the ownership probe.', state.status === 200 && state.body.ok === true && state.body.phase === 'playing');
       const self = state.body.snapshot;
       const ownHall = self.entities.find((entity) => entity.kind === 'hall' && entity.ownerId === 'p1');
       const enemyHall = joined.body.snapshot.entities.find((entity) => entity.kind === 'hall' && entity.ownerId === 'p2');
@@ -124,6 +137,7 @@ export async function runHostedSmoke({ baseURL, deploymentId = null, fetchFn = f
         code, protocol: 1, epoch: 1, seq: 1, playerId: 'p2',
         command: { kind: 'train', buildingId: enemyHall.id, unitKind: 'worker' },
       });
+      report.ownershipCheck = sanitizedResponse(forged.status, forged.body);
       check('ownership', 'A forged player ID cannot train from the other settlement.', forged.status === 400 && forged.body.error === 'not_your_building');
       const command = { code, protocol: 1, epoch: 1, seq: 1, command: { kind: 'train', buildingId: ownHall.id, unitKind: 'worker' } };
       stage = 'training';
@@ -142,10 +156,29 @@ export async function runHostedSmoke({ baseURL, deploymentId = null, fetchFn = f
       });
       check('movement', 'A valid owned movement command is accepted.', movement.body.accepted === true);
 
+      // Negative probes do not keep a room active. Count bounded authenticated
+      // heartbeats between them so transport delays do not invalidate the test.
+      stage = 'third_seat';
+      const full = await stranger('/api/join', { code, name: 'AutomatedQA third' });
+      check('third_seat', 'A third seat is refused with HTTP 409.', full.status === 409 && full.body.error === 'room_full');
+      stage = 'heartbeat_before_private_state';
+      const heartbeatOne = await one('/api/state?code=' + code);
+      check('heartbeat_before_private_state', 'The owned room remains playing before the unauthenticated probe.', heartbeatOne.status === 200 && heartbeatOne.body.phase === 'playing');
+      stage = 'private_state';
+      const privateState = await stranger('/api/state?code=' + code);
+      check('private_state', 'An unauthenticated state request is refused with HTTP 401.', privateState.status === 401);
+      stage = 'heartbeat_before_origin';
+      const heartbeatTwo = await one('/api/state?code=' + code);
+      check('heartbeat_before_origin', 'The owned room remains playing before the foreign-origin probe.', heartbeatTwo.status === 200 && heartbeatTwo.body.phase === 'playing');
+      stage = 'same_origin';
+      const foreign = await one('/api/state?code=' + code, undefined, { Origin: 'https://invalid.example' });
+      check('same_origin', 'A foreign Origin is refused with HTTP 403.', foreign.status === 403);
+
       stage = 'leave';
       report.cleanup.attempted = true;
       const left = await one('/api/leave', { code });
-      report.cleanup.confirmed = left.status === 200 && left.body.phase === 'ended';
+      report.cleanup.confirmed = cleanupConfirmed(left);
+      report.cleanup.observed = sanitizedResponse(left.status, left.body);
       check('leave', 'Leaving ends the room and clears the owner cookie.', report.cleanup.confirmed && left.cookie?.includes('Max-Age=0'));
       stage = 'peer_terminal';
       const peer = await two('/api/state?code=' + code);
@@ -156,13 +189,14 @@ export async function runHostedSmoke({ baseURL, deploymentId = null, fetchFn = f
     unexpectedFailure = true;
     report.outcome = 'failed';
     // Never copy raw server replies, URLs, codes, cookies, tokens or fetch causes.
-    report.failure = { stage, kind: error.message === 'assertion_failed' ? 'assertion_failed' : 'request_or_response_error' };
+    report.failure = { stage, kind: error.message === 'assertion_failed' ? 'assertion_failed' : 'request_or_response_error', ...(lastObservedResponse ? { observed: lastObservedResponse } : {}) };
   } finally {
     if (code && !report.cleanup.confirmed) {
       report.cleanup.attempted = true;
       try {
         const left = await one('/api/leave', { code });
-        report.cleanup.confirmed = left.status === 200 && left.body.phase === 'ended';
+        report.cleanup.confirmed = cleanupConfirmed(left);
+        report.cleanup.observed = sanitizedResponse(left.status, left.body);
       } catch { report.cleanup.confirmed = false; }
     }
     report.assertionsPassed = report.assertions.filter((assertion) => assertion.passed).length;

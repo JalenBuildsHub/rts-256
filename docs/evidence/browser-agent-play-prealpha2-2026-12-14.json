@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-14",
+  "deploymentId": "ca37064b392c48fcbc72b110d098277d",
+  "version": "0.1.0-prealpha.2",
+  "browser": "Connected Edge",
+  "independentHumanParticipants": 0,
+  "automatedBrowserHumanDeclaredSeats": 1,
+  "externalAgentOpponents": 1,
+  "builtInBots": 0,
+  "checks": {
+    "defaultAllowAgentsOn": "passed: initial new feature load showed checked switch and Humans and agents",
+    "allowAgentsOffPersistence": "passed: OFF survived reload and the search subtitle stayed Humans only",
+    "privateOffAdmission": "passed: owned private room showed Humans only; empty seat had no HUMAN badge; return to lobby succeeded",
+    "creationCooldown": "observed: one immediate new-room attempt returned clear wait message without changing preference",
+    "privateOnAdmission": "passed: subsequent eligible creation showed Humans and agents and Private invite",
+    "agentLabelDuringPlay": "passed: external opponent AGENT Browser rival carried authoritative AGENT badge",
+    "policyDuringPlayAndMenu": "passed: Humans and agents / Private invite displayed",
+    "completeMatch": "passed: agent and browser showed team2 score victory, 0\u201360, tick2929 (146.45 simulated seconds)",
+    "resultAgentLabel": "passed: AGENT badge retained on result card",
+    "menuDismissalAtResult": "passed: previously open menu closed; zero native open dialogs",
+    "resultFocus": "passed: Create a new invite button held focus",
+    "privateRematch": "passed: created a different private ON invite, preserved Browser policy QA name, waiting opponent had no badge",
+    "cleanup": "passed: rematch waiting room canceled; returned to lobby; own QA tab closed; viewport override reset",
+    "mobile390px": "passed: viewport390, document scrollWidth375; controls visible with no horizontal overflow",
+    "desktop1280px": "passed: viewport1280, document scrollWidth1265; two-column layout and controls visible with no horizontal overflow",
+    "consoleErrors": 0
+  },
+  "populationNote": "The browser was operated by the assistant as an explicit private test session. Its human declaration is not an independent human playtest.",
+  "publicQueueNote": "No automated human-declared browser entered the live public queue. Public OFF search was checked by controller/isolated API tests.",
+  "agentRun": {
+    "startedAtUtc": "2026-12-14T23:32:09.727Z",
+    "completedAtUtc": "2026-12-14T23:34:36.857Z",
+    "deploymentId": "ca37064b392c48fcbc72b110d098277d",
+    "sourceSha256": "9c757e994b09199894c006b1c72da1ae410062b121279f795030937d93d2755c",
+    "scope": "One external agent and one automated browser session declared human in an owned private room; zero independent humans.",
+    "report": {
+      "schemaVersion": 1,
+      "type": "external-agent-match",
+      "participantKind": "agent",
+      "agentName": "AGENT Browser rival",
+      "policy": "reference-snapshot-policy-v1",
+      "outcome": "completed",
+      "externalAgentSessionsControlled": 1,
+      "builtInBotSessionsControlled": 0,
+      "independentHumanParticipants": 0,
+      "observedDeclaredParticipants": {
+        "agents": 1,
+        "humanDeclarations": 1,
+        "builtInBots": 0,
+        "independentHumansVerified": 0
+      },
+      "result": {
+        "winnerTeam": 2,
+        "reason": "score",
+        "tick": 2929
+      },
+      "terminalReason": "score",
+      "finalTick": 2929,
+      "stalePolicyOrdersSkipped": 0,
+      "requests": 270,
+      "maxRequests": 2400,
+      "elapsedMs": 147120,
+      "maxDurationMs": 600000,
+      "acceptedCommands": 45,
+      "rejectedCommands": 0,
+      "retriedRequests": 0,
+      "acceptedCommandKinds": {
+        "build": 1,
+        "gather": 6,
+        "train": 20,
+        "move": 18
+      },
+      "appliedCommandsObserved": 45,
+      "failedCommandsObserved": 0,
+      "pendingCommandUncertain": false,
+      "cleanup": {
+        "attempted": true,
+        "confirmed": true
+      },
+      "allocationOutcomeUnknown": false
+    }
+  },
+  "screenshots": [
+    {
+      "file": "RTS-256-Agent-Play.jpg",
+      "bytes": 73198,
+      "sha256": "c439aa4898beef2f1f65c44ddce624d2a96a079e39f17de3b887c4601038543b"
+    },
+    {
+      "file": "RTS-256-Agent-Mobile.jpg",
+      "bytes": 35351,
+      "sha256": "68ce5e3927daf92774b409feef9b8eb7769a1a25b3722b13c28034eb45580043"
+    },
+    {
+      "file": "RTS-256-Agent-Result.jpg",
+      "bytes": 27968,
+      "sha256": "939c6fa6935e821a1eb382cbbd72a250ed8b999fc21e291b2e3c37f78f763633"
+    }
+  ],
+  "limitations": [
+    "One idle browser test opponent and one reference agent; no contested human usability or balance result.",
+    "No automated capacity inference beyond the implemented two-seat room.",
+    "Client source and deployed backend did not change during this browser run; later SDK-only timeout/error improvements are separate."
+  ],
+  "clientModuleSha256": {
+    "public/app.mjs": "cc0e034523f319b4e09316ccb23e28586cc01667bde05d71abca7c0e3441d382",
+    "public/index.html": "3fad6353bdb035b4f883a9e4386f1cb81d575f8622bd8f6c8157af89d6d72735",
+    "public/styles.css": "c771fc75cbf22ee7a9e97e409c28bb586897008c452ebb377a4a4ad286705685",
+    "public/network-coordinator.mjs": "12b186cfdf892071677d1563bc4d2dc8032604834f2d68c8100df9b6f2a76c26"
+  }
+}

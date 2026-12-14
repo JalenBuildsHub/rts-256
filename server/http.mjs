@@ -14,6 +14,7 @@ const files = new Map([
   ['/app.mjs', ['public/app.mjs', 'text/javascript; charset=utf-8']],
   ['/network-coordinator.mjs', ['public/network-coordinator.mjs', 'text/javascript; charset=utf-8']],
   ['/shared/sim.mjs', ['shared/sim.mjs', 'text/javascript; charset=utf-8']],
+  ['/agent-play.json', ['public/agent-play.json', 'application/json; charset=utf-8']],
 ]);
 
 export function createApp() {

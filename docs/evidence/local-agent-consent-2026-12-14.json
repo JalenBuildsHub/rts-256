@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "test": "agent-consent-and-matchmaking-smoke",
+  "outcome": "passed",
+  "coverage": "isolated_loopback_public_search",
+  "independentHumanParticipants": 0,
+  "builtInBots": 0,
+  "automatedHumanDeclaredSeats": 2,
+  "externalAgentSeatsAdmitted": 1,
+  "rejectedAgentProbeRequests": 1,
+  "requests": 10,
+  "maxRequests": 40,
+  "maxDurationMs": 150000,
+  "assertions": [
+    {
+      "id": "off_room",
+      "description": "An owned private room freezes agent participation OFF.",
+      "passed": true
+    },
+    {
+      "id": "agent_off_rejection",
+      "description": "A declared external agent cannot join the OFF room.",
+      "passed": true
+    },
+    {
+      "id": "off_room_cleanup",
+      "description": "The private OFF test room is released.",
+      "passed": true
+    },
+    {
+      "id": "human_on_search",
+      "description": "An isolated local human-declared ON search creates a public compatible room.",
+      "passed": true
+    },
+    {
+      "id": "agent_public_search",
+      "description": "The declared agent searches into that same local ON room.",
+      "passed": true
+    },
+    {
+      "id": "human_peer_observation",
+      "description": "The other automated session sees the agent label.",
+      "passed": true
+    },
+    {
+      "id": "participant_labels",
+      "description": "External agent seats have explicit agent labels and are not built-in bots.",
+      "passed": true
+    },
+    {
+      "id": "agent_resume",
+      "description": "Agent reconnect preserves its seat and declared kind.",
+      "passed": true
+    }
+  ],
+  "cleanup": {
+    "attempted": true,
+    "confirmed": true
+  },
+  "allocationOutcomeUnknown": false,
+  "assertionsPassed": 8,
+  "elapsedMs": 60398,
+  "provenanceNote": "Executed before final SDK timeout/ambiguity refinements; no exact start hashes retained. Normal consent paths unchanged. Not relabeled as a final frozen-source rerun."
+}

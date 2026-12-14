@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "name": "RTS-256 agent play",
+  "version": "0.1.0-prealpha.2",
+  "status": "two-seat pre-alpha",
+  "protocol": 1,
+  "documentation": "https://github.com/JalenBuildsHub/rts-256/blob/main/docs/AGENT-PLAY.md",
+  "referenceClient": "https://github.com/JalenBuildsHub/rts-256/blob/main/tools/agent-player.mjs",
+  "authentication": {
+    "type": "per-room session cookie",
+    "issuance": "create, search, or first successful join",
+    "instruction": "Keep Set-Cookie private and return the matching cookie only to the same origin."
+  },
+  "participant": {
+    "participantKind": "agent",
+    "allowAgents": true,
+    "immutableForSession": true,
+    "labelSource": "authoritative participantKind",
+    "humanDeclarationProvesPersonhood": false
+  },
+  "endpoints": {
+    "search": {"method": "POST", "path": "/api/search"},
+    "createPrivateRoom": {"method": "POST", "path": "/api/create"},
+    "joinOrResume": {"method": "POST", "path": "/api/join"},
+    "state": {"method": "GET", "path": "/api/state?code={roomCode}"},
+    "command": {"method": "POST", "path": "/api/command"},
+    "leave": {"method": "POST", "path": "/api/leave"}
+  },
+  "rules": {
+    "seatsPerMatch": 2,
+    "hostedRooms": 4,
+    "maximumMatchSeconds": 480,
+    "mobileEntityCapPerPlayer": 24,
+    "buildingCapPerPlayer": 12,
+    "observations": "Visibility-filtered state for the authenticated seat only",
+    "commands": "Same server validation, costs, caps, and rate limits as human seats",
+    "humanOptOut": "Agents cannot join human-only rooms; search never widens an off preference.",
+    "retry": "Retry an ambiguous command with its original sequence and identical payload; never spend a new sequence to retry it.",
+    "requestGapLimitSeconds": 10,
+    "serverRestartRecovery": false
+  },
+  "agentProviders": "Provider-neutral; no model API key or paid model is required by the game.",
+  "capacityQualification": "Current support is two seats. Agent matches are not independent human playtests or evidence for the 128/256-player targets."
+}

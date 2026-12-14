@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "test": "agent-consent-and-matchmaking-smoke",
+  "outcome": "failed",
+  "coverage": "remote_owned_private_rooms",
+  "independentHumanParticipants": 0,
+  "builtInBots": 0,
+  "automatedHumanDeclaredSeats": 1,
+  "externalAgentSeatsAdmitted": 0,
+  "rejectedAgentProbeRequests": 1,
+  "requests": 5,
+  "maxRequests": 40,
+  "maxDurationMs": 180000,
+  "assertions": [
+    {
+      "id": "off_room",
+      "description": "An owned private room freezes agent participation OFF.",
+      "passed": true
+    },
+    {
+      "id": "agent_off_rejection",
+      "description": "A declared external agent cannot join the OFF room.",
+      "passed": true
+    },
+    {
+      "id": "off_room_cleanup",
+      "description": "The private OFF test room is released.",
+      "passed": true
+    }
+  ],
+  "cleanup": {
+    "attempted": true,
+    "confirmed": false
+  },
+  "failure": {
+    "stage": "agent_private_create",
+    "code": "transport_error"
+  },
+  "allocationOutcomeUnknown": true,
+  "assertionsPassed": 3,
+  "elapsedMs": 64024,
+  "startedAtUtc": "2026-12-14T23:31:22.118Z",
+  "completedAtUtc": "2026-12-14T23:32:30.561Z",
+  "targetOrigin": "https://rts-256-prealpha.johnsonjjalen.workers.dev",
+  "clientSourceSha256": {
+    "tools/agent-player.mjs": "9c757e994b09199894c006b1c72da1ae410062b121279f795030937d93d2755c",
+    "tools/smoke-agent-matchmaking.mjs": "d540b3c97200ee05de25285248ac232c5efe5f618213a1b74bc30509c11923d9"
+  },
+  "backendProvenance": {
+    "source": "operator_supplied_deployment_receipt",
+    "apiAttested": false,
+    "deploymentId": "ca37064b392c48fcbc72b110d098277d",
+    "backendModuleSha256": {
+      "deploy/worker.mjs": "af3c4e63e27639433ae9129a02b937e3b43504e00241d49107addb019ec4d9d9",
+      "deploy/room.mjs": "bbf0fd9355251e36754bb8e5ba91ab2dc8cb6ab6d2551e6a173fa31c95abf0c3",
+      "shared/sim.mjs": "987b45e561f3be5e5bfe8d3a1c0e41c9f519ff51ce0a74ac3b5f640f1d546f72"
+    }
+  },
+  "execution": {
+    "nodeVersion": "v24.24.0",
+    "environmentProxyEnabled": true,
+    "preflight": {
+      "requests": 1,
+      "startedAtUtc": "2026-12-14T23:31:22.121Z",
+      "completedAtUtc": "2026-12-14T23:31:26.537Z",
+      "status": 200,
+      "health": {
+        "ok": true,
+        "service": "rts-256-prealpha",
+        "protocol": 1,
+        "maxRooms": 4,
+        "seatsPerRoom": 2
+      }
+    },
+    "privateOnly": true
+  },
+  "requestTimeline": [
+    {
+      "path": "/api/create",
+      "method": "POST",
+      "status": 200,
+      "completedAtUtc": "2026-12-14T23:31:26.921Z",
+      "participantKind": "human",
+      "allowAgents": false,
+      "visibility": "private"
+    },
+    {
+      "path": "/api/join",
+      "method": "POST",
+      "status": 403,
+      "completedAtUtc": "2026-12-14T23:31:27.024Z",
+      "participantKind": "agent",
+      "allowAgents": true
+    },
+    {
+      "path": "/api/leave",
+      "method": "POST",
+      "status": 200,
+      "completedAtUtc": "2026-12-14T23:31:27.212Z"
+    },
+    {
+      "path": "/api/create",
+      "method": "POST",
+      "status": 429,
+      "completedAtUtc": "2026-12-14T23:31:27.380Z",
+      "participantKind": "agent",
+      "allowAgents": true,
+      "visibility": "private"
+    }
+  ]
+}

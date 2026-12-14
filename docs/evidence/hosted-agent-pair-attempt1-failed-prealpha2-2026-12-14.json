@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "type": "private-two-external-agent-match",
+  "outcome": "failed",
+  "startedAtUtc": "2026-12-14T23:28:04.190Z",
+  "completedAtUtc": "2026-12-14T23:28:07.196Z",
+  "elapsedSeconds": 3.005,
+  "targetOrigin": "https://rts-256-prealpha.johnsonjjalen.workers.dev",
+  "visibility": "private",
+  "allowAgents": true,
+  "externalAgentSessionsConnected": 0,
+  "builtInBots": 0,
+  "automatedHumanDeclaredSeats": 0,
+  "independentHumanParticipants": 0,
+  "observedOnlyTwoDeclaredAgents": false,
+  "bothObservedFinalResultBeforeLeave": false,
+  "cleanupBarrier": {
+    "timeoutMs": 4000,
+    "timedOut": false
+  },
+  "sameFinalResult": false,
+  "result": null,
+  "finalTick": null,
+  "requests": 1,
+  "maxRequestsPerAgent": 2400,
+  "maxRequestsCombined": 4800,
+  "maxDurationMsPerAgent": 600000,
+  "acceptedCommandKinds": {},
+  "cleanup": {
+    "confirmed": false
+  },
+  "clientSource": {
+    "path": "tools/agent-player.mjs",
+    "sha256": "9c757e994b09199894c006b1c72da1ae410062b121279f795030937d93d2755c",
+    "provenance": "local_file_bytes_read_at_runner_start"
+  },
+  "backendProvenance": {
+    "source": "operator_supplied_deployment_receipt",
+    "apiAttested": false,
+    "deploymentId": "ca37064b392c48fcbc72b110d098277d",
+    "origin": "https://rts-256-prealpha.johnsonjjalen.workers.dev",
+    "backendModuleSha256": {
+      "deploy/worker.mjs": "af3c4e63e27639433ae9129a02b937e3b43504e00241d49107addb019ec4d9d9",
+      "deploy/room.mjs": "bbf0fd9355251e36754bb8e5ba91ab2dc8cb6ab6d2551e6a173fa31c95abf0c3",
+      "shared/sim.mjs": "987b45e561f3be5e5bfe8d3a1c0e41c9f519ff51ce0a74ac3b5f640f1d546f72"
+    }
+  },
+  "agents": [
+    {
+      "schemaVersion": 1,
+      "type": "external-agent-match",
+      "participantKind": "agent",
+      "agentName": "AGENT Hosted QA one",
+      "policy": "reference-snapshot-policy-v1",
+      "outcome": "error",
+      "externalAgentSessionsControlled": 1,
+      "builtInBotSessionsControlled": 0,
+      "independentHumanParticipants": 0,
+      "observedDeclaredParticipants": null,
+      "result": null,
+      "terminalReason": null,
+      "finalTick": null,
+      "stalePolicyOrdersSkipped": 0,
+      "error": "transport_error",
+      "requests": 1,
+      "maxRequests": 2400,
+      "elapsedMs": 3004,
+      "maxDurationMs": 600000,
+      "acceptedCommands": 0,
+      "rejectedCommands": 0,
+      "retriedRequests": 0,
+      "acceptedCommandKinds": {},
+      "appliedCommandsObserved": 0,
+      "failedCommandsObserved": 0,
+      "pendingCommandUncertain": false,
+      "cleanup": {
+        "attempted": false,
+        "confirmed": false
+      },
+      "allocationOutcomeUnknown": true
+    }
+  ],
+  "limitations": [
+    "Two declared external agents; no independently verified human participants.",
+    "Policies consume only public, player-filtered HTTP snapshots.",
+    "Deployment hashes come from the optional operator receipt, not HTTP API attestation.",
+    "One bounded match does not establish production performance, concurrency capacity, or human usability."
+  ],
+  "runnerEnvironment": {
+    "nodeVersion": "v24.24.0",
+    "environmentProxyEnabled": false,
+    "normalRequestTimeoutMs": 3000
+  },
+  "note": "Initial transport attempt; no response cookie arrived. This failed run is retained and does not establish whether a room was allocated. A later retry must not replace this history.",
+  "participationClarification": "This failed attempt confirmed zero connected agent seats. The runner's generic two-agent limitations sentence describes the intended scenario, not observed participants. Outcome and measured counts are preserved."
+}

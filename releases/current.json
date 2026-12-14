@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "tag": "v0.1.0-prealpha.1",
-  "title": "RTS-256 — first playable two-seat pre-alpha",
+  "tag": "v0.1.0-prealpha.2",
+  "title": "RTS-256 \u2014 agent play with human-controlled matchmaking",
   "prerelease": true,
-  "notes": "releases/v0.1.0-prealpha.1.md"
+  "notes": "releases/v0.1.0-prealpha.2.md"
 }

@@ -13,6 +13,7 @@ try {
     ['/', 'text/html'], ['/index.html', 'text/html'], ['/styles.css', 'text/css'],
     ['/app.mjs', 'text/javascript'], ['/network-coordinator.mjs', 'text/javascript'],
     ['/shared/sim.mjs', 'text/javascript'],
+    ['/agent-play.json', 'application/json'],
   ];
   for (const [path, type] of assetPaths) {
     const asset = await call(path);

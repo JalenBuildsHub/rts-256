@@ -23,7 +23,7 @@ const tree = run('git', ['rev-parse', 'HEAD^{tree}']);
 const committedRelease = JSON.parse(run('git', ['show', 'HEAD:releases/current.json']));
 if (JSON.stringify(committedRelease) !== JSON.stringify(release)) throw new Error('Release manifest must be committed.');
 const files = run('git', ['ls-tree', '-r', '--name-only', 'HEAD']).split('\n');
-for (const required of ['LICENSE', 'NOTICE', 'README.md', 'package.json', 'public/app.mjs', 'shared/sim.mjs', 'server/http.mjs', 'docs/BACKLOG.json']) {
+for (const required of ['LICENSE', 'NOTICE', 'README.md', 'package.json', 'public/app.mjs', 'public/agent-play.json', 'shared/sim.mjs', 'server/http.mjs', 'tools/agent-player.mjs', 'docs/AGENT-PLAY.md', 'docs/BACKLOG.json']) {
   if (!files.includes(required)) throw new Error(`Missing release file: ${required}`);
 }
 if (files.some(p => /(^|\/)(\.env(?:\..*)?|node_modules|dist|\.tmp)(\/|$)/.test(p))) throw new Error('Unexpected generated or environment content in source tree.');
@@ -42,6 +42,8 @@ const manifest = {
   sourceFiles: files.length, license: pkg.license,
   publicGameUrl: 'https://rts-256-prealpha.johnsonjjalen.workers.dev',
   implementedSeatsPerMatch: 2, independentHumanCapacityVerified: 0,
+  participantKinds: ['human', 'agent'], browserAllowsAgentsByDefault: true,
+  privateInvitesAndPublicMatchmaking: true,
   assets,
 };
 writeFileSync(resolve(output, 'release-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);

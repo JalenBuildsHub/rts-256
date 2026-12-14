@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "project": "RTS-256",
   "updatedDate": "2026-12-14",
-  "version": "0.1.0-prealpha.1",
-  "phase": "public_two_seat_prealpha",
+  "version": "0.1.0-prealpha.2",
+  "phase": "public_two_seat_agent_enabled_prealpha",
   "repository": "https://github.com/JalenBuildsHub/rts-256",
   "publicGameUrl": "https://rts-256-prealpha.johnsonjjalen.workers.dev",
   "implementedSeatLimit": 2,
@@ -14,71 +14,142 @@
   "programComplete": false,
   "tests": {
     "local": {
-      "passed": 39,
+      "passed": 101,
       "failed": 0,
-      "skipped": 0
+      "skipped": 0,
+      "evidence": "docs/evidence/local-check-prealpha2-2026-12-14.json"
     },
     "githubCI": {
-      "url": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49409074731",
-      "commit": "03bb4b04fc770ef9d9a4526e277938d701bddf97",
-      "conclusion": "success",
-      "jobs": [
-        "Node 22: 39 tests and real HTTP",
-        "Node 24: 39 tests and real HTTP",
-        "Docker build, startup, health and game route"
-      ]
-    },
-    "liveHTTPS": {
-      "assertionsPassed": 17,
-      "automatedSeats": 2,
-      "completedScoreMatch": true,
-      "scoreMatchSeconds": 140.05,
-      "scope": "automated protocol and cooperative scoring scenario",
-      "testedDeploymentId": "2b48deb4e6284910900a2adbbca08834",
-      "inheritedEvidence": "Latest client-only changes leave all tested backend modules unchanged; full-match evidence was not rerun."
-    },
-    "browser": {
-      "practiceGatherDeposit": "passed",
-      "construction": "passed",
-      "unitTraining": "passed",
-      "inviteCreateResume": "passed; resumed name subsequently fixed",
-      "mobileLobby390px": "passed; no horizontal overflow",
-      "consoleErrorsObserved": 0,
-      "resultRematch": "Pending rendered completion. Latest cloud-browser practice started, then the browser control connection timed out; three controller regression tests pass.",
-      "latestClientPracticeStart": "passed on deployment 0c6908d89b7f47bfb62535fc9c03b58b"
-    },
-    "independentHumanPlaytest": "not_run",
-    "clientLifecycle": {
-      "passed": 3,
-      "scope": "actual controller with DOM/Canvas stand-ins; not visual acceptance"
+      "conclusion": "pending",
+      "url": null,
+      "commit": null,
+      "note": "Source publication will run Node22/24 and Docker checks."
     },
     "releaseCI": {
-      "url": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49409074825",
-      "jobId": 152079131081,
-      "conclusion": "success",
-      "checks": [
-        "39 tests",
-        "real HTTP smoke",
-        "source archives",
-        "SHA-256 validation",
-        "extracted archive server smoke",
-        "pre-release publication",
-        "remote tag and four uploaded files verified"
-      ]
-    }
+      "conclusion": "pending",
+      "url": null,
+      "note": "Publication must verify exact source archives, extracted server, remote tag and download hashes."
+    },
+    "clientLifecycle": {
+      "passed": 14,
+      "scope": "Actual controller with DOM/Canvas stand-ins; rendered checks are recorded separately."
+    },
+    "externalAgentSDK": {
+      "passed": 26,
+      "sourceSha256": "97a2c74f0521d2969827408f551a7d614aafb6613035f0004b7f436de244b418",
+      "scope": "Identity, filtered observations, queue/budget/timeout bounds, exact retries, ambiguity, cleanup and result barrier."
+    },
+    "liveHTTPS": {
+      "outcome": "passed",
+      "assertionsPassed": 20,
+      "automatedHumanDeclaredSeats": 2,
+      "independentHumanParticipants": 0,
+      "cleanupConfirmed": true,
+      "deploymentId": "ca37064b392c48fcbc72b110d098277d",
+      "evidence": "docs/evidence/hosted-api-prealpha2-2026-12-14.json"
+    },
+    "agentMatchmaking": {
+      "publicSearch": {
+        "outcome": "passed",
+        "externalAgents": 2,
+        "apiRequests": 28,
+        "healthRequests": 1,
+        "completedGameClaimed": false,
+        "cleanupConfirmed": true,
+        "evidence": "docs/evidence/hosted-public-search-prealpha2-2026-12-14.json"
+      },
+      "privateConsent": {
+        "outcome": "passed",
+        "assertionsPassed": 7,
+        "requestsIncludingWarmups": 12,
+        "maximumRequests": 40,
+        "externalAgentSeats": 2,
+        "automatedHumanDeclaredSeats": 1,
+        "independentHumanParticipants": 0,
+        "cleanupConfirmed": true,
+        "evidence": "docs/evidence/hosted-agent-consent-prealpha2-2026-12-14.json"
+      }
+    },
+    "agentGames": {
+      "local": {
+        "completed": true,
+        "finalTick": 5165,
+        "simulatedSeconds": 258.25,
+        "startHashesRetained": false,
+        "scope": "Earlier working-tree run; exact provenance limits are retained.",
+        "evidence": "docs/evidence/local-agent-match-2026-12-14.json"
+      },
+      "hosted": {
+        "outcome": "passed",
+        "externalAgents": 2,
+        "builtInBots": 0,
+        "independentHumans": 0,
+        "finalTick": 5073,
+        "simulatedSeconds": 253.65,
+        "elapsedSeconds": 255.213,
+        "requests": 1157,
+        "result": {
+          "winnerTeam": 1,
+          "reason": "score",
+          "tick": 5073
+        },
+        "sameFinalResult": true,
+        "bothObservedBeforeLeave": true,
+        "cleanupConfirmed": true,
+        "retriedRequests": 0,
+        "evidence": "docs/evidence/hosted-agent-pair-prealpha2-2026-12-14.json"
+      },
+      "browserOpponent": {
+        "externalAgents": 1,
+        "automatedBrowserHumanDeclarations": 1,
+        "independentHumans": 0,
+        "outcome": "completed",
+        "finalTick": 2929,
+        "simulatedSeconds": 146.45,
+        "agentRequests": 270,
+        "agentCleanupConfirmed": true,
+        "evidence": "docs/evidence/browser-agent-play-prealpha2-2026-12-14.json"
+      }
+    },
+    "browser": {
+      "defaultOn": "passed",
+      "offPersistsAfterReload": "passed",
+      "privateOffAndOnAdmission": "passed",
+      "authoritativeAgentLabels": "passed in game, menu and result",
+      "emptySeatLabels": "passed: no waiting placeholder participant badge",
+      "resultRematch": "passed: complete hosted private game, AGENT result, menu dismissal, focused fresh-invite action, preserved policy/name, new room, lobby return and cleanup",
+      "mobileLobby390px": "passed; no horizontal overflow",
+      "desktopLobby1280px": "passed; no horizontal overflow",
+      "consoleErrorsObserved": 0,
+      "qaTabClosed": true,
+      "viewportOverrideReset": true,
+      "publicHumanOffSearch": "Isolated controller/API checks only; no automated human-declared live public search.",
+      "practiceResultRematch": "Verified on prealpha.1 earlier this session; current controller retains regression coverage.",
+      "evidence": "docs/evidence/browser-agent-play-prealpha2-2026-12-14.json"
+    },
+    "independentHumanPlaytest": "not_run",
+    "retainedFailedAttempts": [
+      "docs/evidence/hosted-agent-consent-attempt1-failed-prealpha2-2026-12-14.json",
+      "docs/evidence/hosted-agent-pair-attempt1-failed-prealpha2-2026-12-14.json",
+      "docs/evidence/hosted-agent-pair-attempt2-failed-prealpha2-2026-12-14.json",
+      "docs/evidence/hosted-agent-pair-attempt3-failed-prealpha2-2026-12-14.json",
+      "docs/evidence/hosted-api-prealpha2-attempt1-2026-12-14.json"
+    ]
   },
   "backgroundWorkerActive": false,
   "currentOwners": {
     "maintainer": "Nymrel contributors",
-    "implementationSession": "checkpoint saved; next contributor claims the relevant issue before work"
+    "implementationSession": "Batch2 implementation and live checks complete; root owns source publication and verification."
   },
-  "nextAction": "Complete rendered result/rematch and independent first-session human playtests; continue the engine comparison before expanding to 4/8/16 seats.",
+  "nextAction": "Run independent human first-session playtests; compare production engine candidates; prototype durable recovery and representative 4/8/16-seat workloads before changing public capacity.",
   "knownLimits": [
-    "Two seats per match, four hosted rooms",
+    "Two seats per match, four hosted rooms; no higher capacity verified",
     "No independent human playtest recorded",
-    "Prototype HTTP polling; >10second request gaps and server restart abort online matches",
+    "Participant kind is self-declared; human-only rooms exclude declared agents but do not prove personhood",
+    "HTTP polling; request gaps over10seconds and server restart abort online matches",
+    "Earlier proxy/cold-connection and uncertain-delivery test failures remain in evidence; final passing runs do not establish uninterrupted production reliability",
     "No hall rebuild, alliances, ranked matchmaking, chat/moderation, audio or native packages",
-    "128/256 real-human same-match targets remain unverified",
+    "128/256 real-human same-match targets remain open",
     "CI runs on source changes; no autonomous feature-development schedule is active"
   ],
   "evidence": [
@@ -91,11 +162,27 @@
     "docs/evidence/browser-2026-12-14.json",
     "docs/evidence/ci-2026-12-14.json",
     "docs/evidence/deployment-assets-2026-12-14.json",
-    "docs/evidence/release-2026-12-14.json"
+    "docs/evidence/release-2026-12-14.json",
+    "docs/evidence/browser-lifecycle-2026-12-14.json",
+    "docs/evidence/browser-agent-play-prealpha2-2026-12-14.json",
+    "docs/evidence/deployment-assets-prealpha2-2026-12-14.json",
+    "docs/evidence/deployment-prealpha2-2026-12-14.json",
+    "docs/evidence/hosted-agent-consent-attempt1-failed-prealpha2-2026-12-14.json",
+    "docs/evidence/hosted-agent-consent-prealpha2-2026-12-14.json",
+    "docs/evidence/hosted-agent-pair-attempt1-failed-prealpha2-2026-12-14.json",
+    "docs/evidence/hosted-agent-pair-attempt2-failed-prealpha2-2026-12-14.json",
+    "docs/evidence/hosted-agent-pair-attempt3-failed-prealpha2-2026-12-14.json",
+    "docs/evidence/hosted-agent-pair-prealpha2-2026-12-14.json",
+    "docs/evidence/hosted-api-prealpha2-2026-12-14.json",
+    "docs/evidence/hosted-api-prealpha2-attempt1-2026-12-14.json",
+    "docs/evidence/hosted-public-search-prealpha2-2026-12-14.json",
+    "docs/evidence/local-check-prealpha2-2026-12-14.json",
+    "docs/evidence/local-agent-consent-2026-12-14.json",
+    "docs/evidence/local-agent-match-2026-12-14.json"
   ],
   "liveAutomatedGuestSessionsVerified": 2,
-  "publicDeploymentId": "0c6908d89b7f47bfb62535fc9c03b58b",
-  "verifiedCodeCommit": "03bb4b04fc770ef9d9a4526e277938d701bddf97",
+  "publicDeploymentId": "ca37064b392c48fcbc72b110d098277d",
+  "verifiedCodeCommit": null,
   "completedHostedAutomatedMatch": true,
   "executionIssues": [
     "https://github.com/JalenBuildsHub/rts-256/issues/1",
@@ -104,18 +191,118 @@
     "https://github.com/JalenBuildsHub/rts-256/issues/4",
     "https://github.com/JalenBuildsHub/rts-256/issues/5",
     "https://github.com/JalenBuildsHub/rts-256/issues/6",
-    "https://github.com/JalenBuildsHub/rts-256/issues/7"
+    "https://github.com/JalenBuildsHub/rts-256/issues/7",
+    "https://github.com/JalenBuildsHub/rts-256/issues/8"
   ],
   "distribution": {
     "publicSource": true,
     "publicPlayablePrealpha": true,
-    "taggedRelease": "published; all four files downloaded and SHA-256 verified",
+    "taggedRelease": "prealpha.2 pending publication and download verification; prealpha.1 remains available",
     "nativeStoreRelease": false,
     "sourceArchives": [
       "zip",
       "tar.gz"
     ]
   },
-  "releaseUrl": "https://github.com/JalenBuildsHub/rts-256/releases/tag/v0.1.0-prealpha.1",
-  "releaseTag": "v0.1.0-prealpha.1"
+  "releaseUrl": "https://github.com/JalenBuildsHub/rts-256/releases/tag/v0.1.0-prealpha.2",
+  "releaseTag": "v0.1.0-prealpha.2",
+  "currentBatch": {
+    "issue": "https://github.com/JalenBuildsHub/rts-256/issues/8",
+    "plan": "docs/plans/0002-agent-play.md",
+    "tasks": [
+      "AGENT-001",
+      "AGENT-002",
+      "AGENT-003",
+      "AGENT-004",
+      "AGENT-005",
+      "AGENT-006"
+    ],
+    "phase": "release_verification",
+    "humanChoice": "Allow agents on/off; default on in updated browser, no silent broadening",
+    "completed": [
+      "Implemented and hosted default-ON Allow agents with a saved human opt-out",
+      "Implemented policy-compatible public matchmaking and private invites with immutable participant identity",
+      "Added authoritative AGENT labels and corrected empty-seat and result/rematch behavior",
+      "Prepared the provider-neutral external agent SDK, reference policy and bounded verification tools",
+      "Passed101 local tests, including26 SDK and14 actual-controller tests",
+      "Verified hosted public agent pairing and private OFF/ON admission with cleanup",
+      "Completed a hosted two-external-agent score match with matching results before cleanup",
+      "Completed a rendered browser-versus-agent match and private rematch flow, with390px and1280px layout checks",
+      "Preserved earlier failures and all original109 research tasks; appended10 agent tasks"
+    ]
+  },
+  "previousReleases": [
+    {
+      "version": "0.1.0-prealpha.1",
+      "codeCommit": "03bb4b04fc770ef9d9a4526e277938d701bddf97",
+      "deploymentId": "0c6908d89b7f47bfb62535fc9c03b58b",
+      "releaseUrl": "https://github.com/JalenBuildsHub/rts-256/releases/tag/v0.1.0-prealpha.1",
+      "tests": {
+        "local": {
+          "passed": 39,
+          "failed": 0,
+          "skipped": 0
+        },
+        "githubCI": {
+          "url": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49409074731",
+          "commit": "03bb4b04fc770ef9d9a4526e277938d701bddf97",
+          "conclusion": "success",
+          "jobs": [
+            "Node 22: 39 tests and real HTTP",
+            "Node 24: 39 tests and real HTTP",
+            "Docker build, startup, health and game route"
+          ]
+        },
+        "liveHTTPS": {
+          "assertionsPassed": 17,
+          "automatedSeats": 2,
+          "completedScoreMatch": true,
+          "scoreMatchSeconds": 140.05,
+          "scope": "automated protocol and cooperative scoring scenario",
+          "testedDeploymentId": "2b48deb4e6284910900a2adbbca08834",
+          "inheritedEvidence": "Latest client-only changes leave all tested backend modules unchanged; full-match evidence was not rerun."
+        },
+        "browser": {
+          "practiceGatherDeposit": "passed",
+          "construction": "passed",
+          "unitTraining": "passed",
+          "inviteCreateResume": "passed; resumed name subsequently fixed",
+          "mobileLobby390px": "passed; no horizontal overflow",
+          "consoleErrorsObserved": 0,
+          "resultRematch": "passed for prealpha.1 in Edge on the current live deployment: result, open-menu dismissal, initial-state rematch, lobby return; agent client update requires fresh verification",
+          "latestClientPracticeStart": "passed on deployment 0c6908d89b7f47bfb62535fc9c03b58b"
+        },
+        "independentHumanPlaytest": "not_run",
+        "clientLifecycle": {
+          "passed": 3,
+          "scope": "actual controller with DOM/Canvas stand-ins; not visual acceptance"
+        },
+        "releaseCI": {
+          "url": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49409074825",
+          "jobId": 152079131081,
+          "conclusion": "success",
+          "checks": [
+            "39 tests",
+            "real HTTP smoke",
+            "source archives",
+            "SHA-256 validation",
+            "extracted archive server smoke",
+            "pre-release publication",
+            "remote tag and four uploaded files verified"
+          ]
+        }
+      }
+    }
+  ],
+  "sourceProvenance": "Deployed module bytes are pinned in the deployment receipt. This checkpoint precedes the source-publication commit and its CI/release results; see main for the finalized receipt.",
+  "externalAgentSeatsVerifiedInOneMatch": 2,
+  "completedHostedExternalAgentMatch": true,
+  "participantPolicy": {
+    "browserDefaultAllowAgents": true,
+    "humanOptOut": "Human-only admission; no silent broadening",
+    "legacyApiDefaultAllowAgents": false,
+    "immutableSeatKinds": true,
+    "privateInvitesExcludedFromPublicSearch": true,
+    "humanDeclarationProvesPersonhood": false
+  }
 }

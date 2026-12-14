@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-14",
+  "version": "0.1.0-prealpha.2",
+  "deploymentId": "ca37064b392c48fcbc72b110d098277d",
+  "modifiedOnUtc": "2026-12-14T23:26:16.565077Z",
+  "url": "https://rts-256-prealpha.johnsonjjalen.workers.dev",
+  "modules": {
+    "deploy/worker.mjs": {
+      "bytes": 5016,
+      "sha256": "af3c4e63e27639433ae9129a02b937e3b43504e00241d49107addb019ec4d9d9"
+    },
+    "deploy/room.mjs": {
+      "bytes": 36907,
+      "sha256": "bbf0fd9355251e36754bb8e5ba91ab2dc8cb6ab6d2551e6a173fa31c95abf0c3"
+    },
+    "shared/sim.mjs": {
+      "bytes": 32580,
+      "sha256": "987b45e561f3be5e5bfe8d3a1c0e41c9f519ff51ce0a74ac3b5f640f1d546f72"
+    },
+    "deploy/assets.mjs": {
+      "bytes": 172564,
+      "sha256": "cf912a29bf640801db53d1c589092201aef3b06f795cc3cf831aa69d406b8399"
+    }
+  },
+  "previousDeployment": "0c6908d89b7f47bfb62535fc9c03b58b",
+  "note": "Exact successful upload bytes and API deployment receipt. Account identifiers and credentials omitted. Live checks recorded separately."
+}

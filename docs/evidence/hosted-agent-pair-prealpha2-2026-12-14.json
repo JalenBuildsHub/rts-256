@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "type": "private-two-external-agent-match",
+  "outcome": "passed",
+  "startedAtUtc": "2026-12-14T23:41:55.741Z",
+  "completedAtUtc": "2026-12-14T23:46:10.954Z",
+  "elapsedSeconds": 255.213,
+  "targetOrigin": "https://rts-256-prealpha.johnsonjjalen.workers.dev",
+  "visibility": "private",
+  "allowAgents": true,
+  "externalAgentSessionsConnected": 2,
+  "builtInBots": 0,
+  "automatedHumanDeclaredSeats": 0,
+  "independentHumanParticipants": 0,
+  "observedOnlyTwoDeclaredAgents": true,
+  "bothObservedFinalResultBeforeLeave": true,
+  "cleanupBarrier": {
+    "timeoutMs": 4000,
+    "timedOut": false
+  },
+  "sameFinalResult": true,
+  "result": {
+    "winnerTeam": 1,
+    "reason": "score",
+    "tick": 5073
+  },
+  "finalTick": 5073,
+  "requests": 1157,
+  "maxRequestsPerAgent": 2400,
+  "maxRequestsCombined": 4800,
+  "maxDurationMsPerAgent": 600000,
+  "acceptedCommandKinds": {
+    "build": 2,
+    "gather": 12,
+    "train": 94,
+    "move": 152,
+    "attack": 241
+  },
+  "cleanup": {
+    "confirmed": true
+  },
+  "clientSource": {
+    "path": "tools/agent-player.mjs",
+    "sha256": "97a2c74f0521d2969827408f551a7d614aafb6613035f0004b7f436de244b418",
+    "provenance": "local_file_bytes_read_at_runner_start"
+  },
+  "backendProvenance": {
+    "source": "operator_supplied_deployment_receipt",
+    "apiAttested": false,
+    "deploymentId": "ca37064b392c48fcbc72b110d098277d",
+    "origin": "https://rts-256-prealpha.johnsonjjalen.workers.dev",
+    "backendModuleSha256": {
+      "deploy/worker.mjs": "af3c4e63e27639433ae9129a02b937e3b43504e00241d49107addb019ec4d9d9",
+      "deploy/room.mjs": "bbf0fd9355251e36754bb8e5ba91ab2dc8cb6ab6d2551e6a173fa31c95abf0c3",
+      "shared/sim.mjs": "987b45e561f3be5e5bfe8d3a1c0e41c9f519ff51ce0a74ac3b5f640f1d546f72"
+    }
+  },
+  "agents": [
+    {
+      "schemaVersion": 1,
+      "type": "external-agent-match",
+      "participantKind": "agent",
+      "agentName": "AGENT Hosted QA final on",
+      "policy": "reference-snapshot-policy-v1",
+      "outcome": "completed",
+      "externalAgentSessionsControlled": 1,
+      "builtInBotSessionsControlled": 0,
+      "independentHumanParticipants": 0,
+      "observedDeclaredParticipants": {
+        "agents": 2,
+        "humanDeclarations": 0,
+        "builtInBots": 0,
+        "independentHumansVerified": 0
+      },
+      "result": {
+        "winnerTeam": 1,
+        "reason": "score",
+        "tick": 5073
+      },
+      "terminalReason": "score",
+      "finalTick": 5073,
+      "stalePolicyOrdersSkipped": 1,
+      "requests": 611,
+      "maxRequests": 2400,
+      "elapsedMs": 255209,
+      "maxDurationMs": 600000,
+      "acceptedCommands": 303,
+      "rejectedCommands": 2,
+      "retriedRequests": 0,
+      "acceptedCommandKinds": {
+        "build": 1,
+        "gather": 6,
+        "train": 47,
+        "move": 104,
+        "attack": 145
+      },
+      "appliedCommandsObserved": 303,
+      "failedCommandsObserved": 0,
+      "pendingCommandUncertain": false,
+      "cleanup": {
+        "attempted": true,
+        "confirmed": true
+      },
+      "allocationOutcomeUnknown": false
+    },
+    {
+      "schemaVersion": 1,
+      "type": "external-agent-match",
+      "participantKind": "agent",
+      "agentName": "AGENT Hosted QA final tw",
+      "policy": "reference-snapshot-policy-v1",
+      "outcome": "completed",
+      "externalAgentSessionsControlled": 1,
+      "builtInBotSessionsControlled": 0,
+      "independentHumanParticipants": 0,
+      "observedDeclaredParticipants": {
+        "agents": 2,
+        "humanDeclarations": 0,
+        "builtInBots": 0,
+        "independentHumansVerified": 0
+      },
+      "result": {
+        "winnerTeam": 1,
+        "reason": "score",
+        "tick": 5073
+      },
+      "terminalReason": "score",
+      "finalTick": 5073,
+      "stalePolicyOrdersSkipped": 0,
+      "requests": 546,
+      "maxRequests": 2400,
+      "elapsedMs": 254610,
+      "maxDurationMs": 600000,
+      "acceptedCommands": 198,
+      "rejectedCommands": 2,
+      "retriedRequests": 0,
+      "acceptedCommandKinds": {
+        "build": 1,
+        "gather": 6,
+        "train": 47,
+        "move": 48,
+        "attack": 96
+      },
+      "appliedCommandsObserved": 198,
+      "failedCommandsObserved": 0,
+      "pendingCommandUncertain": false,
+      "cleanup": {
+        "attempted": true,
+        "confirmed": true
+      },
+      "allocationOutcomeUnknown": false
+    }
+  ],
+  "limitations": [
+    "Two declared external agents; no independently verified human participants.",
+    "Policies consume only public, player-filtered HTTP snapshots.",
+    "Deployment hashes come from the optional operator receipt, not HTTP API attestation.",
+    "One bounded match does not establish production performance, concurrency capacity, or human usability."
+  ],
+  "execution": {
+    "nodeVersion": "v24.24.0",
+    "environmentProxyEnabled": true,
+    "normalRequestTimeoutMs": 5000,
+    "firstConnectedAtUtc": "2026-12-14T23:41:56.335Z",
+    "preflight": {
+      "requests": 1,
+      "startedAtUtc": "2026-12-14T23:41:52.013Z",
+      "completedAtUtc": "2026-12-14T23:41:55.739Z",
+      "status": 200,
+      "health": {
+        "ok": true,
+        "service": "rts-256-prealpha",
+        "protocol": 1,
+        "maxRooms": 4,
+        "seatsPerRoom": 2
+      }
+    },
+    "privateOnly": true,
+    "attempt": 4
+  },
+  "priorAttemptEvidence": [
+    "docs/evidence/hosted-agent-pair-attempt1-failed-prealpha2-2026-12-14.json",
+    "docs/evidence/hosted-agent-pair-attempt2-failed-prealpha2-2026-12-14.json",
+    "docs/evidence/hosted-agent-pair-attempt3-failed-prealpha2-2026-12-14.json"
+  ]
+}
