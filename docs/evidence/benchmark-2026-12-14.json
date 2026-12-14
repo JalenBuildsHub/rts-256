@@ -1,0 +1,31 @@
+{
+  "kind": "synthetic_two_bot_simulation_only",
+  "humanParticipants": 0,
+  "sameMatchSeats": 2,
+  "seed": 20261214,
+  "runtime": "v24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "ticksExecuted": 3282,
+  "simulatedSeconds": 164.1,
+  "elapsedMs": 290.721,
+  "tickP50Ms": 0.0494,
+  "tickP95Ms": 0.2277,
+  "tickP99Ms": 0.5251,
+  "peakEntities": 24,
+  "peakPlayerSnapshotBytes": 6452,
+  "phase": "finished",
+  "result": {
+    "winnerTeam": 1,
+    "reason": "elimination",
+    "tick": 3282
+  },
+  "canonicalSha256": "2e4c211214423be39add07fbc85767ce9f400c7bf1c78bb13ad39ace5c3cfd98",
+  "limitations": [
+    "No network or rendering in this benchmark",
+    "Two bots are not two human playtest participants",
+    "No 128/256-player inference",
+    "Timing includes this runtime and scenario only"
+  ]
+}

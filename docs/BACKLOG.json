@@ -1,0 +1,2418 @@
+{
+  "schemaVersion": 1,
+  "updatedDate": "2026-12-14",
+  "source": "Original109-task end-to-end research/execution plan",
+  "capacityRule": "128 then256realhumans inone match; prototype doesnotcompleteprogram",
+  "tasks": [
+    {
+      "id": "RES-001",
+      "milestone": "G0",
+      "priority": "P0",
+      "owner_role": "research",
+      "title": "Review primary RTS engine and networking sources",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Record source-backed tradeoffs and unresolved project-specific capacity questions"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "verified",
+      "implementation_scope": null,
+      "evidence": [
+        "Initial research/execution plan dated2026-12-14; see docs/ROADMAP.md for public summary"
+      ]
+    },
+    {
+      "id": "RES-002",
+      "milestone": "G0",
+      "priority": "P0",
+      "owner_role": "research",
+      "title": "Review original IP and code/asset licensing",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Separate code and asset permissions; record Steam integration implications"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "verified",
+      "implementation_scope": null,
+      "evidence": [
+        "Initial research/execution plan dated2026-12-14; see docs/ROADMAP.md for public summary"
+      ]
+    },
+    {
+      "id": "RES-003",
+      "milestone": "G0",
+      "priority": "P0",
+      "owner_role": "distribution",
+      "title": "Review official distribution and hosting requirements",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Record current platform facts and explicitly assumed cost-model inputs"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "verified",
+      "implementation_scope": null,
+      "evidence": [
+        "Initial research/execution plan dated2026-12-14; see docs/ROADMAP.md for public summary"
+      ]
+    },
+    {
+      "id": "PLAN-001",
+      "milestone": "G0",
+      "priority": "P0",
+      "owner_role": "product",
+      "title": "Write the complete execution plan and checkpoint",
+      "dependencies": [
+        "RES-001",
+        "RES-002",
+        "RES-003"
+      ],
+      "acceptance_criteria": [
+        "Deliver reviewable plan, dependency backlog, source ledger, and resumable state"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "verified",
+      "implementation_scope": null,
+      "evidence": [
+        "Initial research/execution plan dated2026-12-14; see docs/ROADMAP.md for public summary"
+      ]
+    },
+    {
+      "id": "FOUND-001",
+      "milestone": "G0",
+      "priority": "P0",
+      "owner_role": "technical_lead",
+      "title": "Resolve repository and reproducible prototype environment",
+      "dependencies": [
+        "PLAN-001"
+      ],
+      "acceptance_criteria": [
+        "A clean build on a second environment runs a tiny deterministic scenario"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "FOUND-002",
+      "milestone": "G0",
+      "priority": "P0",
+      "owner_role": "product",
+      "title": "Assign actual decision owners and delivery capacity",
+      "dependencies": [
+        "PLAN-001"
+      ],
+      "acceptance_criteria": [
+        "Record named owners, available hours, hardware, and realistic implementation kickoff"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "FOUND-003",
+      "milestone": "G0",
+      "priority": "P1",
+      "owner_role": "brand",
+      "title": "Select and clear an original public name",
+      "dependencies": [
+        "PLAN-001"
+      ],
+      "acceptance_criteria": [
+        "Document search results and rights review; no unverified availability claims"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "FOUND-004",
+      "milestone": "G0",
+      "priority": "P0",
+      "owner_role": "licensing",
+      "title": "Create dependency and asset provenance inventory",
+      "dependencies": [
+        "RES-002",
+        "FOUND-001"
+      ],
+      "acceptance_criteria": [
+        "Each imported item has source, pinned revision, license, and allowed use"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "FOUND-005",
+      "milestone": "G0",
+      "priority": "P0",
+      "owner_role": "research",
+      "title": "Run initial audience interviews and rules sessions",
+      "dependencies": [
+        "FOUND-002"
+      ],
+      "acceptance_criteria": [
+        "Record 12\u201320 sessions or justified sample limits and the decisions they inform"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "FOUND-006",
+      "milestone": "G0",
+      "priority": "P0",
+      "owner_role": "simulation_network",
+      "title": "Build the minimal custom engine comparison",
+      "dependencies": [
+        "FOUND-001"
+      ],
+      "acceptance_criteria": [
+        "Gather, construct, move through a choke, fight, apply fog, and record performance"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "FOUND-007",
+      "milestone": "G0",
+      "priority": "P0",
+      "owner_role": "simulation_network",
+      "title": "Evaluate the strongest existing-engine candidate",
+      "dependencies": [
+        "FOUND-001",
+        "RES-001"
+      ],
+      "acceptance_criteria": [
+        "Same representative workload with effort, licensing, reconnect, and distribution findings"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "FOUND-008",
+      "milestone": "G0",
+      "priority": "P0",
+      "owner_role": "technical_lead",
+      "title": "Record engine and platform architecture decision",
+      "dependencies": [
+        "FOUND-004",
+        "FOUND-006",
+        "FOUND-007"
+      ],
+      "acceptance_criteria": [
+        "Measured comparison and explicit fallback; provisional license updated if a fork wins"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "FOUND-009",
+      "milestone": "G0",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Choose reference hardware and network profiles",
+      "dependencies": [
+        "FOUND-001"
+      ],
+      "acceptance_criteria": [
+        "Record exact client/server hardware, browser versions, RTT/loss/jitter profiles"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "FOUND-010",
+      "milestone": "G0",
+      "priority": "P1",
+      "owner_role": "operations",
+      "title": "Set initial resource and cost controls",
+      "dependencies": [
+        "FOUND-002",
+        "FOUND-009"
+      ],
+      "acceptance_criteria": [
+        "Record real execution capacity and proposed caps; no unapproved paid resources"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "FOUND-011",
+      "milestone": "G0",
+      "priority": "P0",
+      "owner_role": "product",
+      "title": "Approve the first playable rules envelope",
+      "dependencies": [
+        "FOUND-005",
+        "FOUND-008"
+      ],
+      "acceptance_criteria": [
+        "Record resources, units, tiers, victory, duration, entity caps, and deferred scope"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "SIM-001",
+      "milestone": "G1",
+      "priority": "P0",
+      "owner_role": "simulation_network",
+      "title": "Implement fixed-step deterministic simulation core",
+      "dependencies": [
+        "FOUND-008",
+        "FOUND-011"
+      ],
+      "acceptance_criteria": [
+        "Stable IDs, seeds, command order, state digests, and no wall-clock game decisions"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "verified",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": [
+        "tests/sim.test.mjs",
+        "docs/SIMULATION.md"
+      ]
+    },
+    {
+      "id": "SIM-002",
+      "milestone": "G1",
+      "priority": "P0",
+      "owner_role": "gameplay",
+      "title": "Implement worker gathering and resource accounting",
+      "dependencies": [
+        "SIM-001"
+      ],
+      "acceptance_criteria": [
+        "Costs and income are authoritative; no negative balances or duplication"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "verified",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": [
+        "tests/sim.test.mjs",
+        "docs/SIMULATION.md"
+      ]
+    },
+    {
+      "id": "SIM-003",
+      "milestone": "G1",
+      "priority": "P0",
+      "owner_role": "gameplay",
+      "title": "Implement construction and production queues",
+      "dependencies": [
+        "SIM-002"
+      ],
+      "acceptance_criteria": [
+        "Placement, cost, ownership, cap, cancellation, and completion rules are enforced"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "SIM-004",
+      "milestone": "G1",
+      "priority": "P0",
+      "owner_role": "simulation_network",
+      "title": "Implement navigation and bounded path requests",
+      "dependencies": [
+        "SIM-001"
+      ],
+      "acceptance_criteria": [
+        "Choke movement, invalidation, congestion, and path queue limits are observable"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "SIM-005",
+      "milestone": "G1",
+      "priority": "P0",
+      "owner_role": "gameplay",
+      "title": "Implement first combat counters and attack-move",
+      "dependencies": [
+        "SIM-003",
+        "SIM-004"
+      ],
+      "acceptance_criteria": [
+        "Worker/scout/spear/ranged interactions form a complete readable combat loop"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "SIM-006",
+      "milestone": "G1",
+      "priority": "P0",
+      "owner_role": "gameplay",
+      "title": "Implement technology and development choices",
+      "dependencies": [
+        "SIM-003",
+        "SIM-005"
+      ],
+      "acceptance_criteria": [
+        "Two-tier prototype changes strategic decisions without bypassing prerequisites"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "SIM-007",
+      "milestone": "G1",
+      "priority": "P0",
+      "owner_role": "gameplay",
+      "title": "Implement territory scoring and match endings",
+      "dependencies": [
+        "SIM-005"
+      ],
+      "acceptance_criteria": [
+        "Capture, time limit, ties, surrender, result, and rematch behave consistently"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "SIM-008",
+      "milestone": "G1",
+      "priority": "P1",
+      "owner_role": "gameplay",
+      "title": "Build deterministic practice bots",
+      "dependencies": [
+        "SIM-005",
+        "SIM-007"
+      ],
+      "acceptance_criteria": [
+        "Bots use legal visibility, complete matches, and are labeled in all records"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "verified",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": [
+        "tests/sim.test.mjs",
+        "docs/SIMULATION.md"
+      ]
+    },
+    {
+      "id": "SIM-009",
+      "milestone": "G1",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Create deterministic reference scenarios",
+      "dependencies": [
+        "SIM-001",
+        "SIM-007"
+      ],
+      "acceptance_criteria": [
+        "Pinned seeds and inputs reproduce outcomes; invariants detect accounting errors"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "verified",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": [
+        "tests/sim.test.mjs",
+        "docs/SIMULATION.md"
+      ]
+    },
+    {
+      "id": "SIM-010",
+      "milestone": "G1",
+      "priority": "P0",
+      "owner_role": "gameplay",
+      "title": "Freeze and implement objective and defeat/rebuild state rules",
+      "dependencies": [
+        "FOUND-011",
+        "SIM-007"
+      ],
+      "acceptance_criteria": [
+        "Version site/capture/score values and one-use rebuild trigger, cost, ownership, interruption, and fallback"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "CLIENT-001",
+      "milestone": "G1",
+      "priority": "P0",
+      "owner_role": "client",
+      "title": "Implement camera, selection, and batched map rendering",
+      "dependencies": [
+        "FOUND-008"
+      ],
+      "acceptance_criteria": [
+        "Stable frame/memory measurements on reference hardware"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "CLIENT-002",
+      "milestone": "G1",
+      "priority": "P0",
+      "owner_role": "client",
+      "title": "Implement core controls and contextual UI",
+      "dependencies": [
+        "CLIENT-001",
+        "SIM-005"
+      ],
+      "acceptance_criteria": [
+        "Hotkeys, groups, queued commands, attack-move, and clear counters work"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "CLIENT-003",
+      "milestone": "G1",
+      "priority": "P0",
+      "owner_role": "client",
+      "title": "Complete the start-to-result-to-rematch flow",
+      "dependencies": [
+        "CLIENT-002",
+        "SIM-007"
+      ],
+      "acceptance_criteria": [
+        "A fresh player can enter, finish, understand the outcome, and play again"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "CONTENT-001",
+      "milestone": "G1",
+      "priority": "P0",
+      "owner_role": "art_content",
+      "title": "Create original prototype art and sound assets",
+      "dependencies": [
+        "FOUND-004",
+        "FOUND-011"
+      ],
+      "acceptance_criteria": [
+        "Readable archetypes and complete provenance for every required asset"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "CONTENT-002",
+      "milestone": "G1",
+      "priority": "P0",
+      "owner_role": "art_content",
+      "title": "Create first map family and navigation validation",
+      "dependencies": [
+        "SIM-004",
+        "CONTENT-001"
+      ],
+      "acceptance_criteria": [
+        "Spawns, resources, paths, and objectives support complete small matches"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "UX-001",
+      "milestone": "G1",
+      "priority": "P0",
+      "owner_role": "product",
+      "title": "Observe first-time play and rematches",
+      "dependencies": [
+        "CLIENT-003",
+        "CONTENT-002",
+        "SIM-008",
+        "SIM-010"
+      ],
+      "acceptance_criteria": [
+        "At least 20 sessions where feasible; record coaching, failures, choices, and return intent"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "GATE-001",
+      "milestone": "G1",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Review the complete small game gate",
+      "dependencies": [
+        "SIM-009",
+        "UX-001"
+      ],
+      "acceptance_criteria": [
+        "Repeated full matches; documented fun/clarity findings and corrective priorities"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "NET-001",
+      "milestone": "G2",
+      "priority": "P0",
+      "owner_role": "simulation_network",
+      "title": "Define versioned command and state protocol",
+      "dependencies": [
+        "SIM-001",
+        "FOUND-008"
+      ],
+      "acceptance_criteria": [
+        "Bounded binary schema, IDs, versions, acknowledgments, and compatibility policy"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "NET-002",
+      "milestone": "G2",
+      "priority": "P0",
+      "owner_role": "simulation_network",
+      "title": "Implement server authority and command validation",
+      "dependencies": [
+        "NET-001"
+      ],
+      "acceptance_criteria": [
+        "Reject unauthorized ownership, impossible costs, invalid sequences, and malformed commands"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "NET-003",
+      "milestone": "G2",
+      "priority": "P0",
+      "owner_role": "simulation_network",
+      "title": "Implement authoritative fog and relevance filtering",
+      "dependencies": [
+        "NET-002",
+        "SIM-004"
+      ],
+      "acceptance_criteria": [
+        "Ordinary clients receive no unauthorized live enemy state through any payload"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "NET-004",
+      "milestone": "G2",
+      "priority": "P0",
+      "owner_role": "simulation_network",
+      "title": "Implement snapshots and player reconnect",
+      "dependencies": [
+        "NET-001",
+        "NET-003"
+      ],
+      "acceptance_criteria": [
+        "Same seat restored, duplicate commands ignored, filtered snapshot, measured reconnect time"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "NET-005",
+      "milestone": "G2",
+      "priority": "P0",
+      "owner_role": "simulation_network",
+      "title": "Implement bounded queues and slow-client behavior",
+      "dependencies": [
+        "NET-001"
+      ],
+      "acceptance_criteria": [
+        "Acknowledged baseline IDs make delta coalescing safe; memory is bounded and resync is controlled"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "NET-006",
+      "milestone": "G2",
+      "priority": "P0",
+      "owner_role": "client",
+      "title": "Connect two real browsers to the same match",
+      "dependencies": [
+        "CLIENT-003",
+        "NET-002",
+        "NET-003"
+      ],
+      "acceptance_criteria": [
+        "Both can complete one authoritative shared match with correct visible state"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "NET-007",
+      "milestone": "G2",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Build external protocol load and fault harness",
+      "dependencies": [
+        "NET-004",
+        "NET-005",
+        "NET-006"
+      ],
+      "acceptance_criteria": [
+        "Separate generator drives commands, packet faults, joins, and reconnects"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "NET-008",
+      "milestone": "G2",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Audit hidden-state and command abuse cases",
+      "dependencies": [
+        "NET-002",
+        "NET-003",
+        "NET-007"
+      ],
+      "acceptance_criteria": [
+        "Visibility, overflow, duplication, rate limits, and admin access tests pass"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "METRIC-001",
+      "milestone": "G2",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Freeze telemetry definitions before external tests",
+      "dependencies": [
+        "GATE-001"
+      ],
+      "acceptance_criteria": [
+        "Version reliability, activation, joins, retries, admission rejections, active time, and completion denominators"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "NET-009",
+      "milestone": "G2",
+      "priority": "P0",
+      "owner_role": "product",
+      "title": "Run 2\u201316-human online playtests",
+      "dependencies": [
+        "GATE-001",
+        "NET-006",
+        "NET-008",
+        "METRIC-001"
+      ],
+      "acceptance_criteria": [
+        "Record completion, controls, fairness, latency, and disconnect behavior"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "GATE-002",
+      "milestone": "G2",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Review online multiplayer gate",
+      "dependencies": [
+        "NET-004",
+        "NET-008",
+        "NET-009"
+      ],
+      "acceptance_criteria": [
+        "Evidence covers complete human matches and authoritative network behavior"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "UX-002",
+      "milestone": "G3",
+      "priority": "P0",
+      "owner_role": "client",
+      "title": "Build short tutorial and guest practice",
+      "dependencies": [
+        "GATE-001"
+      ],
+      "acceptance_criteria": [
+        "Fresh players learn economy, combat counter, and capture without account gating"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "UX-003",
+      "milestone": "G3",
+      "priority": "P0",
+      "owner_role": "client",
+      "title": "Implement remapping and accessible UI settings",
+      "dependencies": [
+        "CLIENT-002"
+      ],
+      "acceptance_criteria": [
+        "Text scale, colors/shapes, captions, camera effects, and keyboard menus are tested"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "TEAM-001",
+      "milestone": "G3",
+      "priority": "P0",
+      "owner_role": "gameplay",
+      "title": "Implement companies, alliance ownership, and requests",
+      "dependencies": [
+        "GATE-002"
+      ],
+      "acceptance_criteria": [
+        "Companies up to eight; leaders suggest actions without seizing ownership"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "TEAM-002",
+      "milestone": "G3",
+      "priority": "P0",
+      "owner_role": "gameplay",
+      "title": "Prototype supply and bounded transfers",
+      "dependencies": [
+        "TEAM-001",
+        "SIM-003"
+      ],
+      "acceptance_criteria": [
+        "One clear supply rule creates useful choices and cannot duplicate resources"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "CTRL-001",
+      "milestone": "G3",
+      "priority": "P0",
+      "owner_role": "backend",
+      "title": "Implement guest/account boundaries and sessions",
+      "dependencies": [
+        "GATE-002"
+      ],
+      "acceptance_criteria": [
+        "Identity/session lifecycle and least-privilege server tickets work"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "CTRL-002",
+      "milestone": "G3",
+      "priority": "P0",
+      "owner_role": "backend",
+      "title": "Implement parties and match allocation",
+      "dependencies": [
+        "CTRL-001",
+        "TEAM-001"
+      ],
+      "acceptance_criteria": [
+        "Friends can join together; allocations enforce versions, capacity, and region policy"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "CTRL-003",
+      "milestone": "G3",
+      "priority": "P0",
+      "owner_role": "backend",
+      "title": "Persist match history and idempotent results",
+      "dependencies": [
+        "CTRL-002",
+        "SIM-007"
+      ],
+      "acceptance_criteria": [
+        "Retries cannot duplicate outcomes; aborted matches remain visible"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "OPS-001",
+      "milestone": "G3",
+      "priority": "P0",
+      "owner_role": "operations",
+      "title": "Prepare simple containerized test deployment",
+      "dependencies": [
+        "CTRL-002",
+        "FOUND-010"
+      ],
+      "acceptance_criteria": [
+        "Reproducible startup, secrets separation, health checks, and configured admissions"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "OPS-002",
+      "milestone": "G3",
+      "priority": "P0",
+      "owner_role": "operations",
+      "title": "Implement bounded telemetry and event metrics",
+      "dependencies": [
+        "OPS-001",
+        "NET-007"
+      ],
+      "acceptance_criteria": [
+        "Trace tick/frame/latency/egress and funnel definitions without leaking private data"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "OSS-001",
+      "milestone": "G3",
+      "priority": "P0",
+      "owner_role": "community",
+      "title": "Prepare licensed public repository and governance",
+      "dependencies": [
+        "FOUND-004",
+        "FOUND-008"
+      ],
+      "acceptance_criteria": [
+        "README, licenses, credits, contributing, conduct, security route, and ownership exist"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "OSS-002",
+      "milestone": "G3",
+      "priority": "P0",
+      "owner_role": "operations",
+      "title": "Document independent local and private hosting",
+      "dependencies": [
+        "OPS-001",
+        "OSS-001"
+      ],
+      "acceptance_criteria": [
+        "No private Nymrel service needed for basic play; TLS/connectivity requirements documented"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "OSS-003",
+      "milestone": "G3",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Run an independent clean build and host test",
+      "dependencies": [
+        "OSS-002"
+      ],
+      "acceptance_criteria": [
+        "A second operator follows docs and completes a match without private assistance"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "MOD-001",
+      "milestone": "G3",
+      "priority": "P0",
+      "owner_role": "community",
+      "title": "Implement mute, block, reporting, and moderation records",
+      "dependencies": [
+        "CTRL-001",
+        "CTRL-003"
+      ],
+      "acceptance_criteria": [
+        "Reports reference match/time; private evidence, sanctions, and appeals have owners"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "MOD-002",
+      "milestone": "G3",
+      "priority": "P0",
+      "owner_role": "gameplay",
+      "title": "Prevent allied griefing in placement and interaction rules",
+      "dependencies": [
+        "TEAM-001",
+        "SIM-003"
+      ],
+      "acceptance_criteria": [
+        "No spawn trapping, resource seizure, or unbounded ping flooding"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "DIST-001",
+      "milestone": "G3",
+      "priority": "P1",
+      "owner_role": "distribution",
+      "title": "Prepare standalone game site and status matrix",
+      "dependencies": [
+        "FOUND-003",
+        "UX-002",
+        "GATE-002"
+      ],
+      "acceptance_criteria": [
+        "Play/source/self-host/support paths work and capacity claims match evidence"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "DIST-002",
+      "milestone": "G3",
+      "priority": "P1",
+      "owner_role": "distribution",
+      "title": "Package and verify the itch.io browser build",
+      "dependencies": [
+        "DIST-001",
+        "OPS-001"
+      ],
+      "acceptance_criteria": [
+        "Actual embed, secure connection, assets, fullscreen, focus, and startup work"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "DIST-003",
+      "milestone": "G3",
+      "priority": "P1",
+      "owner_role": "community",
+      "title": "Publish the first useful source release",
+      "dependencies": [
+        "OSS-001",
+        "OSS-003"
+      ],
+      "acceptance_criteria": [
+        "Public tagged source and artifacts are reachable and independently buildable"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "in_progress",
+      "implementation_scope": "two-seat pre-alpha only",
+      "evidence": []
+    },
+    {
+      "id": "DIST-004",
+      "milestone": "G3",
+      "priority": "P1",
+      "owner_role": "community",
+      "title": "Prepare and execute authorized tester recruiting",
+      "dependencies": [
+        "DIST-001",
+        "DIST-003"
+      ],
+      "acceptance_criteria": [
+        "Relevant consented invitations lead to booked human sessions; record actual outcomes"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "TEST-032",
+      "milestone": "G3",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Run 16\u201332-human alpha events",
+      "dependencies": [
+        "TEAM-002",
+        "CTRL-003",
+        "OPS-002",
+        "MOD-001",
+        "MOD-002",
+        "UX-003"
+      ],
+      "acceptance_criteria": [
+        "Report joins, full matches, useful roles, browser failures, and measured workload"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "GATE-003",
+      "milestone": "G3",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Review public alpha gate",
+      "dependencies": [
+        "TEST-032",
+        "OSS-003",
+        "DIST-002",
+        "UX-002"
+      ],
+      "acceptance_criteria": [
+        "Verified small-game release, clean self-host, usable tutorial, and contributor path"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "PERF-001",
+      "milestone": "G4",
+      "priority": "P0",
+      "owner_role": "simulation_network",
+      "title": "Profile developed economies and clustered battles",
+      "dependencies": [
+        "GATE-003",
+        "NET-007"
+      ],
+      "acceptance_criteria": [
+        "CPU, memory, paths, vision, queues, and bytes include worst-case scenarios"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "PERF-002",
+      "milestone": "G4",
+      "priority": "P0",
+      "owner_role": "simulation_network",
+      "title": "Optimize measured navigation and replication bottlenecks",
+      "dependencies": [
+        "PERF-001"
+      ],
+      "acceptance_criteria": [
+        "Evidence improves the limiting profile without changing validated rules silently"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "PERF-003",
+      "milestone": "G4",
+      "priority": "P0",
+      "owner_role": "client",
+      "title": "Optimize strategic zoom and minimum-spec rendering",
+      "dependencies": [
+        "PERF-001",
+        "UX-003"
+      ],
+      "acceptance_criteria": [
+        "Worst-case frame times, memory, clarity, and input meet declared test targets"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "REC-001",
+      "milestone": "G4",
+      "priority": "P0",
+      "owner_role": "simulation_network",
+      "title": "Implement durable command logs and checkpoints",
+      "dependencies": [
+        "NET-004",
+        "CTRL-003"
+      ],
+      "acceptance_criteria": [
+        "Atomic tick/log manifest and complete RNG/timer/queue/seat state restore from contiguous committed logs"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "REC-002",
+      "milestone": "G4",
+      "priority": "P0",
+      "owner_role": "simulation_network",
+      "title": "Implement fenced match recovery and finalization",
+      "dependencies": [
+        "REC-001",
+        "OPS-001"
+      ],
+      "acceptance_criteria": [
+        "Epoch fences commands, logs, routing, and finalization; accepted-but-lost inputs reconcile safely"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "REC-003",
+      "milestone": "G4",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Run worker, storage, and network failure drills",
+      "dependencies": [
+        "REC-002"
+      ],
+      "acceptance_criteria": [
+        "Recovery and input-loss objectives measured; unrecoverable cases have honest outcomes"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "REC-004",
+      "milestone": "G4",
+      "priority": "P0",
+      "owner_role": "gameplay",
+      "title": "Implement disconnect grace and casual substitution",
+      "dependencies": [
+        "NET-004",
+        "TEAM-001"
+      ],
+      "acceptance_criteria": [
+        "One owner per settlement; 180-second reservation and backfill have no duplication exploit"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "REPLAY-001",
+      "milestone": "G4",
+      "priority": "P1",
+      "owner_role": "client",
+      "title": "Build replay inspection and safe spectator access",
+      "dependencies": [
+        "REC-001",
+        "NET-003"
+      ],
+      "acceptance_criteria": [
+        "Build/content compatibility recorded; active competitive information cannot leak"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "MOD-003",
+      "milestone": "G4",
+      "priority": "P0",
+      "owner_role": "community",
+      "title": "Staff and rehearse moderation for large events",
+      "dependencies": [
+        "MOD-001",
+        "MOD-002"
+      ],
+      "acceptance_criteria": [
+        "Coverage, escalation, appeals, and abuse reports operate during the full event"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "CONTENT-003",
+      "milestone": "G4",
+      "priority": "P1",
+      "owner_role": "art_content",
+      "title": "Complete intended three-resource and three-tier content",
+      "dependencies": [
+        "CONTENT-002",
+        "TEAM-002"
+      ],
+      "acceptance_criteria": [
+        "Counters, buildings, progression, and original assets stay inside budgets"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "TEST-064",
+      "milestone": "G4",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Run 64-human events with developed maps",
+      "dependencies": [
+        "PERF-002",
+        "PERF-003",
+        "REC-003",
+        "REC-004",
+        "MOD-003",
+        "CONTENT-003"
+      ],
+      "acceptance_criteria": [
+        "Complete matches with coordination, recovery, performance, and cost evidence"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "GATE-004",
+      "milestone": "G4",
+      "priority": "P0",
+      "owner_role": "technical_lead",
+      "title": "Review reliable 64-player gate",
+      "dependencies": [
+        "TEST-064",
+        "REPLAY-001"
+      ],
+      "acceptance_criteria": [
+        "Remaining large-match risks assigned; no unverified scale claim"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "PERF-128",
+      "milestone": "G5",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Run full-duration 128-client representative load",
+      "dependencies": [
+        "GATE-004"
+      ],
+      "acceptance_criteria": [
+        "3,072 mobile entities plus all other caps; heavy combat, network faults, and recovery"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "COST-001",
+      "milestone": "G5",
+      "priority": "P0",
+      "owner_role": "operations",
+      "title": "Measure candidate hosting density and full costs",
+      "dependencies": [
+        "PERF-128",
+        "OPS-002"
+      ],
+      "acceptance_criteria": [
+        "Replace model assumptions with observed compute, bandwidth, idle capacity, and support"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "CONTENT-004",
+      "milestone": "G5",
+      "priority": "P1",
+      "owner_role": "art_content",
+      "title": "Finish launch maps and art/audio consistency",
+      "dependencies": [
+        "CONTENT-003",
+        "TEST-064"
+      ],
+      "acceptance_criteria": [
+        "At least three tested maps, readable silhouettes, editable source, and credits"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "UX-004",
+      "milestone": "G5",
+      "priority": "P0",
+      "owner_role": "product",
+      "title": "Validate broad-beta onboarding and accessibility",
+      "dependencies": [
+        "UX-002",
+        "UX-003",
+        "TEST-064"
+      ],
+      "acceptance_criteria": [
+        "50 new-player sessions; settings and failure reasons tested on supported devices"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "COMM-128",
+      "milestone": "G5",
+      "priority": "P0",
+      "owner_role": "community",
+      "title": "Recruit and prepare 128-human event cohorts",
+      "dependencies": [
+        "DIST-004",
+        "TEST-064"
+      ],
+      "acceptance_criteria": [
+        "Real RSVP/attendance data, standby roster, staffed support, and clear joining instructions"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "TEST-128",
+      "milestone": "G5",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Complete three qualifying 128-human events",
+      "dependencies": [
+        "PERF-128",
+        "COST-001",
+        "CONTENT-004",
+        "UX-004",
+        "COMM-128"
+      ],
+      "acceptance_criteria": [
+        "Separate days; at least 15 overlapping minutes at target; outcomes and attrition reported"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "GATE-005",
+      "milestone": "G5",
+      "priority": "P0",
+      "owner_role": "technical_lead",
+      "title": "Review proven 128-player release candidate",
+      "dependencies": [
+        "TEST-128"
+      ],
+      "acceptance_criteria": [
+        "All performance, gameplay, rights, cost, and recovery evidence meets release decision"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "REL-001",
+      "milestone": "G6",
+      "priority": "P0",
+      "owner_role": "operations",
+      "title": "Implement reproducible release promotion and rollback",
+      "dependencies": [
+        "GATE-003"
+      ],
+      "acceptance_criteria": [
+        "Build once; hashes, versions, stable/test channels, old artifacts, and drain behavior verified"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "REL-002",
+      "milestone": "G6",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Rehearse failed deployment and migration recovery",
+      "dependencies": [
+        "REL-001",
+        "REC-003"
+      ],
+      "acceptance_criteria": [
+        "Operator restores service and communicates status without losing active-match ownership"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "DIST-005",
+      "milestone": "G6",
+      "priority": "P1",
+      "owner_role": "client",
+      "title": "Evaluate and implement desktop packaging",
+      "dependencies": [
+        "GATE-003",
+        "REL-001"
+      ],
+      "acceptance_criteria": [
+        "Choose wrapper/native build by measurements; clean install and update work"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "DIST-006",
+      "milestone": "G6",
+      "priority": "P1",
+      "owner_role": "licensing",
+      "title": "Review desktop/store dependency compatibility",
+      "dependencies": [
+        "DIST-005",
+        "FOUND-004"
+      ],
+      "acceptance_criteria": [
+        "Actual Steam integration and assets have documented distribution rights"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "DIST-007",
+      "milestone": "G6",
+      "priority": "P1",
+      "owner_role": "distribution",
+      "title": "Complete Steam publisher onboarding when authorized",
+      "dependencies": [
+        "RES-003",
+        "DIST-006"
+      ],
+      "acceptance_criteria": [
+        "Current fee/contract/tax checklist satisfied and receipts recorded"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "DIST-008",
+      "milestone": "G6",
+      "priority": "P1",
+      "owner_role": "distribution",
+      "title": "Prepare and submit accurate Steam store materials",
+      "dependencies": [
+        "DIST-007",
+        "DIST-001"
+      ],
+      "acceptance_criteria": [
+        "Current gameplay, requirements, content disclosures, Coming Soon timing, and support"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "DIST-009",
+      "milestone": "G6",
+      "priority": "P1",
+      "owner_role": "distribution",
+      "title": "Configure free Steam Playtest and verify distribution",
+      "dependencies": [
+        "DIST-005",
+        "DIST-007"
+      ],
+      "acceptance_criteria": [
+        "Child app build, actual clean install, full match, reconnect, and no monetization"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "DIST-010",
+      "milestone": "G6",
+      "priority": "P1",
+      "owner_role": "community",
+      "title": "Prepare gameplay trailer, press kit, and creator guide",
+      "dependencies": [
+        "GATE-004",
+        "DIST-001"
+      ],
+      "acceptance_criteria": [
+        "Current-build footage, original media, accurate status, and usable joining instructions"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "DIST-011",
+      "milestone": "G6",
+      "priority": "P1",
+      "owner_role": "community",
+      "title": "Execute authorized creator/community campaigns",
+      "dependencies": [
+        "DIST-010",
+        "COMM-128"
+      ],
+      "acceptance_criteria": [
+        "Record actual published links and completed-player attribution; no invented outreach"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "REL-003",
+      "milestone": "G6",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Verify stable-release checklist and support coverage",
+      "dependencies": [
+        "GATE-005",
+        "REL-002",
+        "CONTENT-004",
+        "UX-004",
+        "MOD-003"
+      ],
+      "acceptance_criteria": [
+        "Rights, builds, self-host, cost limits, supported devices, rollback, and operators ready"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "REL-004",
+      "milestone": "G6",
+      "priority": "P0",
+      "owner_role": "operations",
+      "title": "Release and verify stable web/download channels",
+      "dependencies": [
+        "REL-003",
+        "DIST-002",
+        "DIST-003"
+      ],
+      "acceptance_criteria": [
+        "Users can discover, enter, complete, report, and return through the public path"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "REL-005",
+      "milestone": "G6",
+      "priority": "P1",
+      "owner_role": "distribution",
+      "title": "Release and verify Steam channel if ready",
+      "dependencies": [
+        "REL-003",
+        "DIST-008",
+        "DIST-009"
+      ],
+      "acceptance_criteria": [
+        "Partner gate passed; download/install/match/reconnect checked after publication"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "GATE-006",
+      "milestone": "G6",
+      "priority": "P0",
+      "owner_role": "product",
+      "title": "Review distributed launch and early cohorts",
+      "dependencies": [
+        "REL-004",
+        "DIST-010"
+      ],
+      "acceptance_criteria": [
+        "Actual availability, support outcomes, channel quality, and known issues recorded"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "PERF-256",
+      "milestone": "G7",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Run 256-client peak and long-duration scenarios",
+      "dependencies": [
+        "GATE-005",
+        "PERF-128"
+      ],
+      "acceptance_criteria": [
+        "6,144 mobile entities plus full caps; clustered combat, network, renderer, and recovery"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "PERF-257",
+      "milestone": "G7",
+      "priority": "P0",
+      "owner_role": "simulation_network",
+      "title": "Resolve 256-tier bottlenecks and cost risk",
+      "dependencies": [
+        "PERF-256"
+      ],
+      "acceptance_criteria": [
+        "Profile-led changes independently reviewed; revise architecture only with measured need"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "UX-256",
+      "milestone": "G7",
+      "priority": "P0",
+      "owner_role": "product",
+      "title": "Validate 64-person alliances and company information load",
+      "dependencies": [
+        "PERF-257",
+        "TEST-128"
+      ],
+      "acceptance_criteria": [
+        "Players retain useful decisions; map travel, alerts, and visibility remain understandable"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "COMM-256",
+      "milestone": "G7",
+      "priority": "P0",
+      "owner_role": "community",
+      "title": "Recruit and staff 256-human event cohorts",
+      "dependencies": [
+        "COMM-128",
+        "GATE-006"
+      ],
+      "acceptance_criteria": [
+        "Measured attendance model, standby plan, operators, and clear admission limits"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "TEST-256",
+      "milestone": "G7",
+      "priority": "P0",
+      "owner_role": "quality",
+      "title": "Complete three qualifying 256-human events",
+      "dependencies": [
+        "PERF-257",
+        "UX-256",
+        "COMM-256",
+        "REC-003"
+      ],
+      "acceptance_criteria": [
+        "Separate days; sustained target humans; published technical/gameplay/cost evidence"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "GATE-007",
+      "milestone": "G7",
+      "priority": "P0",
+      "owner_role": "technical_lead",
+      "title": "Review and release the verified 256-player tier",
+      "dependencies": [
+        "TEST-256"
+      ],
+      "acceptance_criteria": [
+        "No unresolved critical scale, integrity, usability, cost, or operations failures"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "LIVE-001",
+      "milestone": "G8",
+      "priority": "P0",
+      "owner_role": "operations",
+      "title": "Operate 7/30/90-day post-launch reviews",
+      "dependencies": [
+        "GATE-006"
+      ],
+      "acceptance_criteria": [
+        "Fix major player blockers and measure full service cost and reliability"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "LIVE-002",
+      "milestone": "G8",
+      "priority": "P1",
+      "owner_role": "product",
+      "title": "Analyze eligible retention and channel cohorts",
+      "dependencies": [
+        "LIVE-001"
+      ],
+      "acceptance_criteria": [
+        "D7/next-event definitions, denominators, build versions, and actual opportunities included"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "LIVE-003",
+      "milestone": "G8",
+      "priority": "P1",
+      "owner_role": "community",
+      "title": "Grow repeat contributors and backup maintainers",
+      "dependencies": [
+        "GATE-006"
+      ],
+      "acceptance_criteria": [
+        "Independent release/recovery knowledge and manageable review queues"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "LIVE-004",
+      "milestone": "G8",
+      "priority": "P1",
+      "owner_role": "art_content",
+      "title": "Ship map tooling and data-mod documentation",
+      "dependencies": [
+        "CONTENT-004",
+        "GATE-006"
+      ],
+      "acceptance_criteria": [
+        "A third party creates and hosts a compatible map/rules variant"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "LIVE-005",
+      "milestone": "G8",
+      "priority": "P2",
+      "owner_role": "operations",
+      "title": "Expand region/fleet automation only with demand",
+      "dependencies": [
+        "COST-001",
+        "LIVE-002"
+      ],
+      "acceptance_criteria": [
+        "Measured queue/latency benefits justify operational complexity and cost"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "LIVE-006",
+      "milestone": "G8",
+      "priority": "P2",
+      "owner_role": "product",
+      "title": "Test voluntary support and managed-server offers",
+      "dependencies": [
+        "LIVE-002"
+      ],
+      "acceptance_criteria": [
+        "Actual margin, player feedback, rights, and platform rules support the offer"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "LIVE-007",
+      "milestone": "G8",
+      "priority": "P1",
+      "owner_role": "licensing",
+      "title": "Maintain dependencies, licenses, and asset provenance",
+      "dependencies": [
+        "LIVE-003"
+      ],
+      "acceptance_criteria": [
+        "Every release preserves rights and records relevant updates"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    },
+    {
+      "id": "LIVE-008",
+      "milestone": "G8",
+      "priority": "P1",
+      "owner_role": "product",
+      "title": "Review full-program completion and stewardship",
+      "dependencies": [
+        "LIVE-001",
+        "GATE-007"
+      ],
+      "acceptance_criteria": [
+        "256-tier distribution, self-hosting, maintenance ownership, and future roadmap verified"
+      ],
+      "required_evidence": [
+        "artifact or commit identifier",
+        "procedure and environment",
+        "actual result with limitations"
+      ],
+      "status": "planned",
+      "implementation_scope": null,
+      "evidence": []
+    }
+  ]
+}

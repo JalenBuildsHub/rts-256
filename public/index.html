@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#183b3a">
+  <meta name="description" content="An original open-source real-time strategy prototype. Build a settlement, gather resources and hold the crossings in a short skirmish.">
+  <title>RTS-256 · Three Crossings</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app">
+    <section id="lobby" class="lobby">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="RTS-256 home">
+          <svg class="brand-mark" width="36" height="40" viewBox="0 0 36 40" aria-hidden="true"><path d="M5 34V17h6v5h5V9h5v13h5v-5h5v17Z" fill="currentColor"/><path d="M18 3v10M19 3h11l-4 4 4 4H19" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 37h30" stroke="currentColor" stroke-width="2"/></svg>
+          <span>RTS<span class="brand-rule">—</span>256<small>WORKING CODENAME</small></span>
+        </a>
+        <nav class="header-actions" aria-label="Main navigation"><span class="build-pill"><span class="status-dot"></span>Pre-alpha · 1–2 players</span><button class="text-button" id="lobby-help">How to play <span aria-hidden="true">↗</span></button></nav>
+      </header>
+      <main class="lobby-main">
+        <div class="intro">
+          <p class="eyebrow"><span></span> AN OPEN-SOURCE STRATEGY EXPERIMENT</p>
+          <h1>Build your town.<br><em>Hold the crossings.</em></h1>
+          <p class="intro-copy">A small settlement. An open frontier. Gather resources, raise an army, and make every crossing count.</p>
+          <div class="play-panel">
+            <label class="field-label" for="player-name">YOUR NAME</label>
+            <input id="player-name" class="name-input" maxlength="24" value="Commander" autocomplete="nickname" spellcheck="false" aria-label="Your commander name">
+            <button id="start-practice" class="button button-primary play-button"><span class="play-arrow" aria-hidden="true">▶</span><span>Start practice<small>8-minute skirmish · one local bot</small></span><span aria-hidden="true">→</span></button>
+            <div class="online-row"><button class="button button-secondary" id="create-match">Create a match <span aria-hidden="true">+</span></button><span class="online-note">Invite one friend.<br>Same map, two humans.</span></div>
+            <form id="join-form" class="join-row"><label class="sr-only" for="join-code">Match invite code</label><input id="join-code" placeholder="ENTER INVITE CODE" maxlength="12" autocomplete="off" spellcheck="false" autocapitalize="characters"><button class="button button-join" id="join-match" type="submit">Join <span aria-hidden="true">↗</span></button></form>
+            <button id="resume-room" class="text-button resume-button" hidden>Resume your match →</button>
+            <p class="form-error" id="lobby-error" role="alert" hidden></p>
+          </div>
+          <p class="prototype-note">Early research build. Local practice works without a game server.<br>Keyboard and mouse recommended for the battlefield.</p>
+        </div>
+        <div class="field-preview" aria-label="Illustrated map preview">
+          <div class="preview-topline"><span>FIELD NOTES / 001</span><span><span class="mini-diamond"></span> THREE CROSSINGS</span></div>
+          <div class="preview-canvas-wrap"><canvas id="preview-canvas" width="840" height="760" aria-label="Original illustrated frontier map, with two settlements and three contested crossings"></canvas><div class="preview-tag preview-tag-left"><span class="team-shape team-one"></span> YOUR SETTLEMENT</div><div class="preview-tag preview-tag-right"><span class="team-shape team-two"></span> THE OPPOSING CAMP</div><div class="preview-bottom-label"><span class="crosshair-symbol" aria-hidden="true">⌖</span><span>Three sites.<br><strong>One shared frontier.</strong></span></div></div>
+          <div class="preview-caption"><span>01 / GATHER</span><span>02 / BUILD</span><span>03 / COMMAND</span></div>
+        </div>
+      </main>
+      <footer class="site-footer"><span>ORIGINAL GAME · OPEN SOURCE · BY NYMREL</span><nav class="footer-links" aria-label="Project links"><a href="https://github.com/JalenBuildsHub/rts-256" target="_blank" rel="noopener noreferrer">Source ↗</a><a href="https://github.com/JalenBuildsHub/rts-256/issues" target="_blank" rel="noopener noreferrer">Report a bug ↗</a></nav><span>Short matches. A much larger ambition.</span></footer>
+    </section>
+
+    <section id="waiting" class="waiting-screen" hidden aria-labelledby="waiting-title">
+      <div class="waiting-card">
+        <p class="eyebrow">YOUR FRONTIER IS READY</p><h1 id="waiting-title">One seat to fill.</h1>
+        <p>Send this invite code to your friend. The skirmish starts when they join.</p>
+        <div class="room-code-line"><span id="waiting-code" aria-label="Invite code">------</span><button id="copy-code" class="button button-secondary">Copy code</button></div>
+        <div class="waiting-seats"><div><span class="team-shape team-one"></span><span id="waiting-name">You</span><strong>Ready</strong></div><div><span class="team-shape team-two"></span><span>Waiting for a friend</span><span class="waiting-pulse"></span></div></div>
+        <p class="match-rules-note">2 humans · 8 minutes · first to 60 points</p>
+        <p id="waiting-status" class="connection-text" role="status">Connected. Waiting for your opponent.</p>
+        <button id="cancel-room" class="text-button">← Return to lobby</button>
+      </div>
+    </section>
+
+    <section id="game" class="game-screen" hidden aria-label="Battlefield">
+      <header class="game-header">
+        <div class="game-title"><span class="mini-crest" aria-hidden="true">⚑</span><div>THREE CROSSINGS<small id="mode-label">PRACTICE · VS BOT</small></div></div>
+        <div class="resource-strip" aria-label="Your resources">
+          <div class="resource-chip"><span class="resource-icon food-icon" aria-hidden="true">●</span><div><strong id="food-count">0</strong><small>FOOD</small></div></div>
+          <div class="resource-chip"><span class="resource-icon timber-icon" aria-hidden="true">♠</span><div><strong id="timber-count">0</strong><small>TIMBER</small></div></div>
+          <div class="resource-chip population-chip"><span class="resource-icon" aria-hidden="true">♟</span><div><strong id="population-count">0/24</strong><small>UNITS</small></div></div>
+        </div>
+        <div class="match-clock"><span id="clock">08:00</span><small>TIME LEFT</small></div>
+        <button id="game-menu" class="menu-button" aria-label="Open game menu"><span aria-hidden="true">☰</span></button>
+      </header>
+      <div class="battlefield-wrap" id="battlefield-wrap">
+        <canvas id="battlefield" tabindex="0" aria-label="Strategy battlefield. Select units with the mouse or Workers, Army and Hall buttons below. Use the command buttons to give orders."></canvas>
+        <div class="scoreboard" aria-label="Match scores">
+          <div class="score-row"><span class="team-shape team-one"></span><span id="team-one-name">You</span><strong id="team-one-score">0</strong></div>
+          <div class="score-row"><span class="team-shape team-two"></span><span id="team-two-name">Frontier bot</span><strong id="team-two-score">0</strong></div>
+          <div class="score-foot">FIRST TO 60 · HOLD THE SITES</div>
+        </div>
+        <div class="map-tools"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="camera-home" aria-label="Return camera to your hall">⌂</button><button id="camera-fit" aria-label="Show the full map">⛶</button></div>
+        <div class="connection-pill" id="connection-pill"><span class="status-dot"></span><span id="connection-label">LOCAL PRACTICE</span></div>
+        <div id="command-hint" class="command-hint" hidden></div>
+        <div class="tutorial-card" id="tutorial-card"><button id="hide-tutorial" aria-label="Hide tutorial" class="tutorial-close">×</button><span class="tutorial-number" id="tutorial-number">01</span><div><small>YOUR FIRST SETTLEMENT</small><p id="tutorial-text">Select a worker to get started.</p><div class="tutorial-progress" id="tutorial-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+        <div id="battle-toast" class="battle-toast" role="status" aria-live="polite" hidden></div>
+        <div class="minimap-panel"><canvas id="minimap" width="208" height="130" aria-label="Minimap. Click to move the camera."></canvas><span>THREE CROSSINGS</span></div>
+      </div>
+      <footer class="command-dock">
+        <div class="selection-panel"><div id="selection-emblem" class="selection-emblem" aria-hidden="true">⌖</div><div><span class="field-label">SELECTED</span><h2 id="selection-title">Your settlement</h2><p id="selection-detail">Choose a worker, army, or building.</p><div class="selection-health" id="selection-health" hidden><i></i></div></div></div>
+        <div class="action-panel"><div class="quick-select" aria-label="Select your units"><button id="select-workers">Workers <kbd>1</kbd></button><button id="select-army">Army <kbd>2</kbd></button><button id="select-hall">Hall <kbd>H</kbd></button><button id="game-help" aria-label="How to play">?</button></div><div id="action-buttons" class="action-buttons" aria-label="Selection actions"></div><p class="action-note" id="action-note">Left click to select. Right click to give an order.</p></div>
+        <div class="objective-panel"><span class="field-label">THE OBJECTIVE</span><p>Hold the crossings.</p><small>Capture in 20 seconds.<br>Each site earns 1 point every 5 seconds.</small><div class="site-indicators" id="site-indicators" aria-label="Objective control"></div></div>
+      </footer>
+    </section>
+
+    <div class="result-overlay" id="result-overlay" hidden>
+      <section class="result-card" aria-labelledby="result-heading">
+        <p class="eyebrow" id="result-eyebrow">THE FRONTIER IS SETTLED</p><div class="result-crest" id="result-crest" aria-hidden="true">⚑</div>
+        <h1 id="result-heading">Victory.</h1><p id="result-description">Your settlement held the crossings.</p>
+        <div class="result-scores" id="result-scores"></div><p class="result-footnote" id="result-footnote"></p>
+        <button id="rematch" class="button button-primary">Play again <span aria-hidden="true">→</span></button><button id="result-lobby" class="text-button">Return to lobby</button>
+      </section>
+    </div>
+    <dialog id="help-dialog" class="help-dialog">
+      <button class="dialog-close" id="close-help" aria-label="Close help">×</button>
+      <p class="eyebrow">YOUR FIRST SKIRMISH</p><h2>A settlement worth defending.</h2>
+      <p class="dialog-intro">Gather food and timber. Build a barracks. Train an army and hold the three crossings.</p>
+      <ol class="help-steps"><li><strong>Gather</strong><span>Select workers, choose Gather, then click a food patch or grove. Resources arrive when workers return.</span></li><li><strong>Build & train</strong><span>Select a worker to build a barracks or tower. Select your hall for workers, or a barracks for soldiers.</span></li><li><strong>Capture</strong><span>Move soldiers into an objective ring. Hold it uncontested for 20 seconds to claim it.</span></li><li><strong>Win</strong><span>Each held site scores 1 point every 5 seconds. First to 60 wins, or highest score after 8 minutes. Equal scores draw.</span></li></ol>
+      <div class="control-grid"><span>Select</span><strong>Left click / drag</strong><span>Context order</span><strong>Right click</strong><span>Move / Gather / Attack</span><strong>M / G / A or buttons</strong><span>Workers / Army / Hall</span><strong>1 / 2 / H</strong><span>Pan / Zoom</span><strong>Arrow keys / + and −</strong><span>Cancel an order</span><strong>Esc</strong></div>
+      <p class="help-honesty">This is a small pre-alpha. Practice has one labeled bot; online matches have two human seats. Large-player modes, hall rebuilding, accounts and ranked play are not in this build.</p>
+      <button id="help-done" class="button button-primary">Got it. Let’s build. <span aria-hidden="true">→</span></button>
+    </dialog>
+    <dialog id="menu-dialog" class="menu-dialog">
+      <button class="dialog-close" id="close-menu" aria-label="Close menu">×</button><p class="eyebrow">SKIRMISH MENU</p><h2>Take a breath.</h2>
+      <p id="menu-mode-note">The match continues while this menu is open.</p>
+      <label class="setting-row"><span>Large interface text</span><input type="checkbox" id="large-text"></label>
+      <label class="setting-row"><span>Show first-settlement guide</span><input type="checkbox" id="show-tutorial" checked></label>
+      <label class="setting-row"><span>Reduced visual motion</span><input type="checkbox" id="reduced-motion"></label>
+      <button id="menu-resume" class="button button-primary">Return to the field →</button>
+      <button id="menu-leave" class="text-button danger-text">Leave this match</button>
+    </dialog>
+    <div id="boot-error" class="boot-error" hidden role="alert"></div>
+  </div>
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>

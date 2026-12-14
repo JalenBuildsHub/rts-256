@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-14",
+  "procedure": [
+    "npm run release:check",
+    "node tools/smoke-http.mjs"
+  ],
+  "runtime": "Node24.24.0 linux x64",
+  "tests": {
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0
+  },
+  "groups": {
+    "simulation": 17,
+    "roomAuthority": 8,
+    "httpApp": 3,
+    "networkCoordinator": 8
+  },
+  "realLocalhostHTTP": {
+    "passed": true,
+    "automatedSessions": 2,
+    "humans": 0
+  },
+  "limitations": [
+    "No independent human playtest",
+    "No128/256matchclaim",
+    "ContainerandremoteCIcheckedseparately"
+  ]
+}

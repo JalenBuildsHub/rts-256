@@ -1,0 +1,12 @@
+{
+  "main_module": "deploy/worker.mjs",
+  "compatibility_date": "2026-12-14",
+  "bindings": [
+    { "name": "LOBBY", "type": "durable_object_namespace", "class_name": "Lobby" },
+    { "name": "MATCHES", "type": "durable_object_namespace", "class_name": "Match" }
+  ],
+  "exports": {
+    "Lobby": { "type": "durable-object", "storage": "sqlite" },
+    "Match": { "type": "durable-object", "storage": "sqlite" }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-14",
+  "deploymentId": "2b48deb4e6284910900a2adbbca08834",
+  "url": "https://rts-256-prealpha.johnsonjjalen.workers.dev",
+  "modules": {
+    "deploy/worker.mjs": {
+      "bytes": 3698,
+      "sha256": "462b502624978e681e1f53df239706a2871453b63eecf34b4d0379fe01132f80"
+    },
+    "deploy/room.mjs": {
+      "bytes": 17595,
+      "sha256": "080506f17f021b4d8d0ddf4bd5e57d6279d0cd390c388c0c144ee0d15dd0adaf"
+    },
+    "shared/sim.mjs": {
+      "bytes": 32290,
+      "sha256": "f62526c253282bb034c01c9b09850b8fdb447241d4ccc9260c6deaddb38f568c"
+    },
+    "deploy/assets.mjs": {
+      "bytes": 153028,
+      "sha256": "bfb450db651537a4eb2167198ad2d720ca9eb78c8868774c4e6124fd7f7da98d"
+    }
+  },
+  "note": "Exact uploaded module contents including generatedassets; no credentials or private account data."
+}

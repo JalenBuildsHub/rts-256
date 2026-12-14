@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "test": "hosted-api-smoke",
+  "version": "0.1.0-prealpha.1",
+  "deploymentId": "2b48deb4e6284910900a2adbbca08834",
+  "executedAtUtc": "2026-12-14T22:01:58.894Z",
+  "outcome": "passed",
+  "execution": "automated HTTPS clients; not a human playtest or load test",
+  "humanParticipants": 0,
+  "authenticatedSeatsExercised": 2,
+  "requestCount": 14,
+  "maximumRequests": 40,
+  "assertions": [
+    {
+      "id": "create_waiting",
+      "description": "Creation assigns p1 and a waiting room.",
+      "passed": true
+    },
+    {
+      "id": "cookie_attributes",
+      "description": "Room cookie is Secure, HttpOnly and SameSite=Strict.",
+      "passed": true
+    },
+    {
+      "id": "resume_owner",
+      "description": "The same cookie resumes p1 without claiming p2.",
+      "passed": true
+    },
+    {
+      "id": "join_second_seat",
+      "description": "A separate cookie claims p2 and starts the match.",
+      "passed": true
+    },
+    {
+      "id": "third_seat",
+      "description": "A third seat is refused with HTTP 409.",
+      "passed": true
+    },
+    {
+      "id": "private_state",
+      "description": "An unauthenticated state request is refused with HTTP 401.",
+      "passed": true
+    },
+    {
+      "id": "same_origin",
+      "description": "A foreign Origin is refused with HTTP 403.",
+      "passed": true
+    },
+    {
+      "id": "hidden_entities",
+      "description": "The initial p1 snapshot excludes hidden p2 entities.",
+      "passed": true
+    },
+    {
+      "id": "hidden_depletion",
+      "description": "Hidden enemy deposit depletion is omitted or null.",
+      "passed": true
+    },
+    {
+      "id": "ownership",
+      "description": "A forged player ID cannot train from the other settlement.",
+      "passed": true
+    },
+    {
+      "id": "training",
+      "description": "A valid owned training command is accepted.",
+      "passed": true
+    },
+    {
+      "id": "duplicate_retry",
+      "description": "An identical sequence and command retry is accepted.",
+      "passed": true
+    },
+    {
+      "id": "applied_once",
+      "description": "The duplicate training command is applied and charged only once.",
+      "passed": true
+    },
+    {
+      "id": "fixed_ticks",
+      "description": "Authoritative simulation ticks advance.",
+      "passed": true
+    },
+    {
+      "id": "movement",
+      "description": "A valid owned movement command is accepted.",
+      "passed": true
+    },
+    {
+      "id": "leave",
+      "description": "Leaving ends the room and clears the owner cookie.",
+      "passed": true
+    },
+    {
+      "id": "peer_terminal",
+      "description": "The other seat receives ended/player_left.",
+      "passed": true
+    }
+  ],
+  "cleanup": {
+    "attempted": true,
+    "confirmed": true
+  },
+  "assertionsPassed": 17,
+  "assertionsTotal": 17,
+  "completedAtUtc": "2026-12-14T22:02:15.639Z"
+}

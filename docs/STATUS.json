@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "project": "RTS-256",
+  "updatedDate": "2026-12-14",
+  "version": "0.1.0-prealpha.1",
+  "phase": "public_prealpha_verification",
+  "repository": "https://github.com/JalenBuildsHub/rts-256",
+  "publicGameUrl": "https://rts-256-prealpha.johnsonjjalen.workers.dev",
+  "implementedSeatLimit": 2,
+  "hostedRoomLimit": 4,
+  "realHumanCapacityVerified": 0,
+  "sameMatchTarget": 256,
+  "firstLargeReleaseTarget": 128,
+  "programComplete": false,
+  "tests": {
+    "local": {
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0,
+      "runtime": "Node24.24.0"
+    },
+    "localhostHTTP": "passed with2independent automatedsessions",
+    "liveHTTPS": "initial17assertionspassed; finaluploadrecheckinprogress",
+    "browser": "practicegatheringandconstructionpassed; finaluploadreviewpending",
+    "independentHumanPlaytest": "not_run",
+    "container": "CIpending"
+  },
+  "backgroundWorkerActive": false,
+  "currentOwners": {
+    "simulation": "rts_architecture",
+    "client": "rts_product",
+    "hostedAdapter": "rts_launch",
+    "integration": "root"
+  },
+  "nextAction": "Complete, test and publish the bounded two-seat pre-alpha; then recruit observed first-session tests.",
+  "knownLimits": [
+    "two seats",
+    "prototype HTTP polling",
+    "no verified large-match capacity",
+    "no independent human playtest yet",
+    "no native or container run verified yet"
+  ],
+  "evidence": [
+    "docs/evidence/hosted-api-2026-12-14.json",
+    "docs/evidence/benchmark-2026-12-14.json",
+    "tests/sim.test.mjs",
+    "tests/room.test.mjs",
+    "tests/http.test.mjs",
+    "tests/network-coordinator.test.mjs"
+  ],
+  "liveAutomatedGuestSessionsVerified": 2,
+  "publicDeploymentId": "2b48deb4e6284910900a2adbbca08834"
+}
