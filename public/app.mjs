@@ -290,7 +290,7 @@ function applyRoom(data) {
     $("game").hidden = true;
     $("waiting").hidden = false;
     $("waiting-code").textContent = roomCode;
-    $("waiting-name").textContent = playerName();
+    $("waiting-name").textContent = data.snapshot?.players?.find((player) => player.id === playerId)?.name || "You";
     $("waiting-status").textContent = "Connected. Waiting for your opponent.";
     return;
   }

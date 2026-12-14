@@ -2,7 +2,9 @@ name: Verify game
 on:
   push:
     branches: [main]
+    paths-ignore: ['docs/**', '**/*.md', 'LICENSE', 'NOTICE']
   pull_request:
+    paths-ignore: ['docs/**', '**/*.md', 'LICENSE', 'NOTICE']
   workflow_dispatch:
 permissions:
   contents: read
@@ -43,4 +45,5 @@ jobs:
             sleep 1
           done
           node -e "const h=require('/tmp/rts-health.json');if(!h.ok||h.seatsPerRoom!==2)process.exit(1)"
-          curl --fail --silent http://127.0.0.1:8080/ | rg 'Build your town'
+          curl --fail --silent http://127.0.0.1:8080/ > /tmp/rts-game.html
+          node -e "if(!require('node:fs').readFileSync('/tmp/rts-game.html','utf8').includes('Build your town'))process.exit(1)"

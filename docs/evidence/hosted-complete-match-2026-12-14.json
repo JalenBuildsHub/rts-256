@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "scenario": "automated_three_site_score_victory",
+  "automatedGuestSessions": 2,
+  "humanParticipants": 0,
+  "sameMatchSeats": 2,
+  "finalTick": 2801,
+  "simulatedSeconds": 140.05,
+  "result": {
+    "winnerTeam": 1,
+    "reason": "score",
+    "tick": 2801
+  },
+  "scores": [
+    {
+      "team": 1,
+      "score": 60
+    },
+    {
+      "team": 2,
+      "score": 0
+    }
+  ],
+  "elapsedSeconds": 144.72,
+  "requests": 215,
+  "deployment": "https://rts-256-prealpha.johnsonjjalen.workers.dev",
+  "limitations": [
+    "Automated clients, not human playtesters",
+    "Cooperative scoring scenario without contested combat",
+    "Two-seat result only",
+    "No production performance or large-match claim"
+  ]
+}
