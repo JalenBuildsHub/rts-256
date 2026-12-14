@@ -2500,12 +2500,16 @@
     "in_progress": "Partially implemented and awaiting continuation unless an active claim is present. This is not an active background job.",
     "planned": "Work and acceptance evidence remain outstanding."
   },
-  "activeClaims": [
-    {
-      "owner": "root",
-      "scope": "First pre-alpha release packaging and evidence integration",
-      "baseCommit": "da2a9ff11d4a952ab6f2327abdf87a839093424a",
-      "state": "active_in_current_session"
-    }
-  ]
+  "activeClaims": [],
+  "lastCompletedClaim": {
+    "owner": "root",
+    "scope": "First two-seat pre-alpha implementation, public deployment and source release",
+    "codeCommit": "03bb4b04fc770ef9d9a4526e277938d701bddf97",
+    "releaseUrl": "https://github.com/JalenBuildsHub/rts-256/releases/tag/v0.1.0-prealpha.1",
+    "evidence": [
+      "docs/STATUS.json",
+      "docs/evidence/release-2026-12-14.json"
+    ],
+    "remaining": "Observed human and rendered result/rematch acceptance remain open; larger gates are not complete."
+  }
 }

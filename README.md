@@ -54,7 +54,7 @@ docker run --rm -p 8080:8080 rts-256
 ```
 
 The Docker build, startup, health endpoint and game route passed
-[GitHub CI](https://github.com/JalenBuildsHub/rts-256/actions/runs/49405252051).
+[GitHub CI](https://github.com/JalenBuildsHub/rts-256/actions/runs/49409074731).
 That check is separate from an independent operator's completed self-hosted match.
 
 Source releases include ZIP and tar.gz archives, SHA-256 checksums and an exact

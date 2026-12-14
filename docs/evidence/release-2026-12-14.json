@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "checkedAtUtc": "2026-12-14T22:30:38.488Z",
+  "releaseUrl": "https://github.com/JalenBuildsHub/rts-256/releases/tag/v0.1.0-prealpha.1",
+  "tag": "v0.1.0-prealpha.1",
+  "commit": "03bb4b04fc770ef9d9a4526e277938d701bddf97",
+  "prerelease": true,
+  "publishedAtUtc": "2026-12-14T22:29:26Z",
+  "workflowUrl": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49409074825",
+  "allFourPublishedFilesDownloaded": true,
+  "checksumVerification": "passed",
+  "assets": [
+    {
+      "name": "rts-256-v0.1.0-prealpha.1.tar.gz",
+      "bytes": 111047,
+      "sha256": "baec7f60a956e9e87a3bd1f077b9bd20eceebd12ca87db299e2db624d305c876",
+      "url": "https://github.com/JalenBuildsHub/rts-256/releases/download/v0.1.0-prealpha.1/rts-256-v0.1.0-prealpha.1.tar.gz"
+    },
+    {
+      "name": "rts-256-v0.1.0-prealpha.1.zip",
+      "bytes": 136452,
+      "sha256": "a03a978e6c6b294c04d61ef3e5937d1d4eb63f9e233141bc7587bb20f203ede7",
+      "url": "https://github.com/JalenBuildsHub/rts-256/releases/download/v0.1.0-prealpha.1/rts-256-v0.1.0-prealpha.1.zip"
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 283,
+      "sha256": "11f62514f15f68b816dc77b3d5fe6d0c9791a50ff6d3fd24987c66ff07f1f4c1",
+      "url": "https://github.com/JalenBuildsHub/rts-256/releases/download/v0.1.0-prealpha.1/SHA256SUMS"
+    },
+    {
+      "name": "release-manifest.json",
+      "bytes": 746,
+      "sha256": "53bb9281b92c2b1bfc2de3ef80d3b0cc69427f5be05c96428128137ce90c9d02",
+      "url": "https://github.com/JalenBuildsHub/rts-256/releases/download/v0.1.0-prealpha.1/release-manifest.json"
+    }
+  ],
+  "manifest": {
+    "schemaVersion": 1,
+    "version": "0.1.0-prealpha.1",
+    "tag": "v0.1.0-prealpha.1",
+    "commit": "03bb4b04fc770ef9d9a4526e277938d701bddf97",
+    "tree": "86da8efd014498fb05d2ea9e11bb5f49c7671120",
+    "sourceFiles": 56,
+    "license": "Apache-2.0",
+    "publicGameUrl": "https://rts-256-prealpha.johnsonjjalen.workers.dev",
+    "implementedSeatsPerMatch": 2,
+    "independentHumanCapacityVerified": 0,
+    "assets": [
+      {
+        "name": "rts-256-v0.1.0-prealpha.1.tar.gz",
+        "bytes": 111047,
+        "sha256": "baec7f60a956e9e87a3bd1f077b9bd20eceebd12ca87db299e2db624d305c876"
+      },
+      {
+        "name": "rts-256-v0.1.0-prealpha.1.zip",
+        "bytes": 136452,
+        "sha256": "a03a978e6c6b294c04d61ef3e5937d1d4eb63f9e233141bc7587bb20f203ede7"
+      }
+    ]
+  },
+  "scope": "Public release downloads and byte integrity; packaged server startup separately passed in release CI",
+  "remoteTagCommitVerified": "03bb4b04fc770ef9d9a4526e277938d701bddf97",
+  "remoteTagVerification": "git ls-remote --tags origin v0.1.0-prealpha.1"
+}

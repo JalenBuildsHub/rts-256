@@ -1,30 +1,53 @@
 {
+  "schemaVersion": 1,
   "date": "2026-12-14",
-  "commit": "da2a9ff11d4a952ab6f2327abdf87a839093424a",
-  "url": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49405252051",
+  "commit": "03bb4b04fc770ef9d9a4526e277938d701bddf97",
+  "workflowUrl": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49409074731",
   "conclusion": "success",
   "jobs": [
     {
       "name": "verify (22)",
+      "jobId": 152079103562,
       "conclusion": "success",
-      "tests": 36
+      "testsPassed": 39,
+      "actualHTTP": "passed; all six browser assets and two guest sessions"
     },
     {
       "name": "verify (24)",
+      "jobId": 152079103618,
       "conclusion": "success",
-      "tests": 36
+      "testsPassed": 39,
+      "actualHTTP": "passed; all six browser assets and two guest sessions"
     },
     {
       "name": "container",
+      "jobId": 152079103199,
       "conclusion": "success",
       "checks": [
-        "Dockerimagebuild",
-        "serverstartup",
+        "Docker build",
+        "server startup",
         "health",
-        "gameHTMLroute"
+        "game route"
       ]
     }
   ],
-  "firstRunFailure": "Container verification depended on rg, which was absent from the GitHub runner. Replaced that check with the available Node runtime; build and health had already succeeded.",
-  "humanParticipants": 0
+  "releaseWorkflow": {
+    "url": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49409074825",
+    "jobId": 152079131081,
+    "conclusion": "success",
+    "checks": [
+      "39 tests",
+      "real HTTP smoke",
+      "source archives",
+      "SHA-256 validation",
+      "extracted archive server smoke",
+      "pre-release publication",
+      "remote tag and four uploaded files verified"
+    ]
+  },
+  "limitations": [
+    "Automated checks; not independent human playtests",
+    "No large-match claim",
+    "Current browser result/rematch visual verification remains open"
+  ]
 }

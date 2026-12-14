@@ -19,11 +19,12 @@
       "skipped": 0
     },
     "githubCI": {
-      "url": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49405252051",
+      "url": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49409074731",
+      "commit": "03bb4b04fc770ef9d9a4526e277938d701bddf97",
       "conclusion": "success",
       "jobs": [
-        "Node 22: 36 tests and real HTTP",
-        "Node 24: 36 tests and real HTTP",
+        "Node 22: 39 tests and real HTTP",
+        "Node 24: 39 tests and real HTTP",
         "Docker build, startup, health and game route"
       ]
     },
@@ -50,14 +51,28 @@
     "clientLifecycle": {
       "passed": 3,
       "scope": "actual controller with DOM/Canvas stand-ins; not visual acceptance"
+    },
+    "releaseCI": {
+      "url": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49409074825",
+      "jobId": 152079131081,
+      "conclusion": "success",
+      "checks": [
+        "39 tests",
+        "real HTTP smoke",
+        "source archives",
+        "SHA-256 validation",
+        "extracted archive server smoke",
+        "pre-release publication",
+        "remote tag and four uploaded files verified"
+      ]
     }
   },
   "backgroundWorkerActive": false,
   "currentOwners": {
     "maintainer": "Nymrel contributors",
-    "implementationSession": "root completing the current pre-alpha release; no autonomous background worker"
+    "implementationSession": "checkpoint saved; next contributor claims the relevant issue before work"
   },
-  "nextAction": "Complete observed result/rematch and independent first-session human playtests; finish the engine comparison before expanding to 4/8/16 seats.",
+  "nextAction": "Complete rendered result/rematch and independent first-session human playtests; continue the engine comparison before expanding to 4/8/16 seats.",
   "knownLimits": [
     "Two seats per match, four hosted rooms",
     "No independent human playtest recorded",
@@ -74,11 +89,13 @@
     "docs/evidence/deployment-2026-12-14.json",
     "https://github.com/JalenBuildsHub/rts-256/actions/runs/49405252051",
     "docs/evidence/browser-2026-12-14.json",
-    "docs/evidence/ci-2026-12-14.json"
+    "docs/evidence/ci-2026-12-14.json",
+    "docs/evidence/deployment-assets-2026-12-14.json",
+    "docs/evidence/release-2026-12-14.json"
   ],
   "liveAutomatedGuestSessionsVerified": 2,
   "publicDeploymentId": "0c6908d89b7f47bfb62535fc9c03b58b",
-  "verifiedCodeCommit": "da2a9ff11d4a952ab6f2327abdf87a839093424a",
+  "verifiedCodeCommit": "03bb4b04fc770ef9d9a4526e277938d701bddf97",
   "completedHostedAutomatedMatch": true,
   "executionIssues": [
     "https://github.com/JalenBuildsHub/rts-256/issues/1",
@@ -92,7 +109,13 @@
   "distribution": {
     "publicSource": true,
     "publicPlayablePrealpha": true,
-    "taggedRelease": "pending workflow verification",
-    "nativeStoreRelease": false
-  }
+    "taggedRelease": "published; all four files downloaded and SHA-256 verified",
+    "nativeStoreRelease": false,
+    "sourceArchives": [
+      "zip",
+      "tar.gz"
+    ]
+  },
+  "releaseUrl": "https://github.com/JalenBuildsHub/rts-256/releases/tag/v0.1.0-prealpha.1",
+  "releaseTag": "v0.1.0-prealpha.1"
 }
