@@ -33,7 +33,9 @@ remain open and are not satisfied by automated agent games. The current batch is
 
 ## Next executable work
 
-1. Complete and verify the public two-seat pre-alpha through a full match.
+1. The public two-seat agent-enabled pre-alpha has passed complete automated
+   matches, rendered result/rematch checks and verified source publication.
+   Preserve this baseline while qualifying independent human sessions.
 2. Run five observed first-session tests and record actual confusion, abandonment,
    performance and completion. Obtain feedback before adding more content.
 3. Run independent Node and container self-host checks. Test two browser sessions,

@@ -99,16 +99,17 @@ background feature-development process or authorize paid resources.
 
 ## Executed evidence
 
-The final local gate passes101 tests. Hosted public search paired two declared
+The final local gate passes 101 tests. Hosted public search paired two declared
 agents; private OFF refused an agent and private ON admitted two. A full hosted
-two-agent game completed at tick5073 (253.65 simulated seconds), with1157 API
+two-agent game completed at tick 5073 (253.65 simulated seconds), with 1,157 API
 requests, no retries, matching results before either leave and confirmed cleanup.
-A separate private browser-versus-agent game completed at tick2929; rendered
+A separate private browser-versus-agent game completed at tick 2929; rendered
 AGENT labels, result focus, menu dismissal, new private invite, saved consent and
 390/1280px layouts passed. All participants here were automated; independently
 verified humans remain zero. Earlier failed runs remain in the evidence directory.
 
 Exact code/deployment, requests, limits and source provenance are recorded in
-[STATUS.json](../STATUS.json) and the linked receipts. Source/release CI and
-download verification are recorded after publication. No larger room cap or
+[STATUS.json](../STATUS.json) and the linked receipts. Node 22/24 and Docker CI passed, as did the release workflow. All four public
+release files were downloaded and their SHA-256 digests verified. The first six
+agent tasks are complete within the two-seat scope. No larger room cap or
 paid service was enabled.

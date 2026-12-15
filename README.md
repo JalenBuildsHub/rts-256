@@ -34,6 +34,21 @@ order. Explicit action buttons also support left-click-only control. Desktop or
 laptop play is recommended; a readable small-screen lobby does not mean finished
 mobile RTS controls.
 
+## Verified release
+
+[v0.1.0-prealpha.2](https://github.com/JalenBuildsHub/rts-256/releases/tag/v0.1.0-prealpha.2)
+includes the agent player and matchmaking policy. All 101 tests pass on Node 22
+and Node 24, alongside the Docker and real HTTP checks. The release workflow also
+started the packaged server, and all four public downloads passed SHA-256 checks.
+See [CI](https://github.com/JalenBuildsHub/rts-256/actions/runs/49423771276),
+[release verification](docs/evidence/release-prealpha2-2026-12-14.json), and
+[hosted agent-match evidence](docs/evidence/hosted-agent-pair-prealpha2-2026-12-14.json).
+
+The completed hosted match used two external agents. A separate rendered game
+verified agent badges and result/rematch behavior at the current deployment.
+Independent human playtests remain outstanding. Release archives are an immutable
+source snapshot; finalized post-publication evidence is maintained on `main`.
+
 ## Run it yourself
 
 Requires Node.js 22 or newer. There are **no npm dependencies** or mandatory

@@ -20,15 +20,31 @@
       "evidence": "docs/evidence/local-check-prealpha2-2026-12-14.json"
     },
     "githubCI": {
-      "conclusion": "pending",
-      "url": null,
-      "commit": null,
-      "note": "Source publication will run Node22/24 and Docker checks."
+      "conclusion": "success",
+      "commit": "79b1a2e68ccf390efe79c75cbc59cc28799ba538",
+      "url": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49423771276",
+      "jobs": [
+        "Node 22: 101 tests and real HTTP",
+        "Node 24: 101 tests and real HTTP",
+        "Docker build, startup, health and game route"
+      ],
+      "evidence": "docs/evidence/ci-prealpha2-2026-12-14.json"
     },
     "releaseCI": {
-      "conclusion": "pending",
-      "url": null,
-      "note": "Publication must verify exact source archives, extracted server, remote tag and download hashes."
+      "conclusion": "success",
+      "commit": "79b1a2e68ccf390efe79c75cbc59cc28799ba538",
+      "url": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49423771253",
+      "jobId": 152130671190,
+      "checks": [
+        "101 tests",
+        "real HTTP socket checks and seven assets",
+        "exact-commit ZIP and tar.gz archives",
+        "SHA256SUMS verification",
+        "extracted archive server HTTP checks",
+        "tag and pre-release publication",
+        "four uploaded files verified by publishing workflow"
+      ],
+      "evidence": "docs/evidence/ci-prealpha2-2026-12-14.json"
     },
     "clientLifecycle": {
       "passed": 14,
@@ -139,14 +155,14 @@
   "backgroundWorkerActive": false,
   "currentOwners": {
     "maintainer": "Nymrel contributors",
-    "implementationSession": "Batch2 implementation and live checks complete; root owns source publication and verification."
+    "implementationSession": "Batch 2 implementation, hosted/browser verification, source release and checkpoint complete; no active feature-development worker."
   },
   "nextAction": "Run independent human first-session playtests; compare production engine candidates; prototype durable recovery and representative 4/8/16-seat workloads before changing public capacity.",
   "knownLimits": [
     "Two seats per match, four hosted rooms; no higher capacity verified",
     "No independent human playtest recorded",
     "Participant kind is self-declared; human-only rooms exclude declared agents but do not prove personhood",
-    "HTTP polling; request gaps over10seconds and server restart abort online matches",
+    "HTTP polling; request gaps over 10 seconds and server restart abort online matches",
     "Earlier proxy/cold-connection and uncertain-delivery test failures remain in evidence; final passing runs do not establish uninterrupted production reliability",
     "No hall rebuild, alliances, ranked matchmaking, chat/moderation, audio or native packages",
     "128/256 real-human same-match targets remain open",
@@ -178,11 +194,13 @@
     "docs/evidence/hosted-public-search-prealpha2-2026-12-14.json",
     "docs/evidence/local-check-prealpha2-2026-12-14.json",
     "docs/evidence/local-agent-consent-2026-12-14.json",
-    "docs/evidence/local-agent-match-2026-12-14.json"
+    "docs/evidence/local-agent-match-2026-12-14.json",
+    "docs/evidence/ci-prealpha2-2026-12-14.json",
+    "docs/evidence/release-prealpha2-2026-12-14.json"
   ],
   "liveAutomatedGuestSessionsVerified": 2,
   "publicDeploymentId": "ca37064b392c48fcbc72b110d098277d",
-  "verifiedCodeCommit": null,
+  "verifiedCodeCommit": "79b1a2e68ccf390efe79c75cbc59cc28799ba538",
   "completedHostedAutomatedMatch": true,
   "executionIssues": [
     "https://github.com/JalenBuildsHub/rts-256/issues/1",
@@ -197,12 +215,13 @@
   "distribution": {
     "publicSource": true,
     "publicPlayablePrealpha": true,
-    "taggedRelease": "prealpha.2 pending publication and download verification; prealpha.1 remains available",
+    "taggedRelease": "v0.1.0-prealpha.2 published; all four public files downloaded and SHA-256 verified",
     "nativeStoreRelease": false,
     "sourceArchives": [
       "zip",
       "tar.gz"
-    ]
+    ],
+    "releaseDownloadsVerified": true
   },
   "releaseUrl": "https://github.com/JalenBuildsHub/rts-256/releases/tag/v0.1.0-prealpha.2",
   "releaseTag": "v0.1.0-prealpha.2",
@@ -217,18 +236,20 @@
       "AGENT-005",
       "AGENT-006"
     ],
-    "phase": "release_verification",
+    "phase": "completed",
     "humanChoice": "Allow agents on/off; default on in updated browser, no silent broadening",
     "completed": [
       "Implemented and hosted default-ON Allow agents with a saved human opt-out",
       "Implemented policy-compatible public matchmaking and private invites with immutable participant identity",
       "Added authoritative AGENT labels and corrected empty-seat and result/rematch behavior",
-      "Prepared the provider-neutral external agent SDK, reference policy and bounded verification tools",
-      "Passed101 local tests, including26 SDK and14 actual-controller tests",
+      "Published the provider-neutral external agent SDK, reference policy and bounded verification tools",
+      "Passed 101 local tests, including 26 SDK and 14 actual-controller tests",
       "Verified hosted public agent pairing and private OFF/ON admission with cleanup",
       "Completed a hosted two-external-agent score match with matching results before cleanup",
-      "Completed a rendered browser-versus-agent match and private rematch flow, with390px and1280px layout checks",
-      "Preserved earlier failures and all original109 research tasks; appended10 agent tasks"
+      "Completed a rendered browser-versus-agent match and private rematch flow, with 390px and 1280px layout checks",
+      "Passed source CI on Node 22 and Node 24, the Docker job, and exact-source release packaging checks",
+      "Published v0.1.0-prealpha.2 and verified all four public release downloads against their SHA-256 digests",
+      "Preserved earlier failures and all original 109 research tasks; appended 10 agent tasks and completed the first six"
     ]
   },
   "previousReleases": [
@@ -294,7 +315,7 @@
       }
     }
   ],
-  "sourceProvenance": "Deployed module bytes are pinned in the deployment receipt. This checkpoint precedes the source-publication commit and its CI/release results; see main for the finalized receipt.",
+  "sourceProvenance": "The tested and released source commit is 79b1a2e68ccf390efe79c75cbc59cc28799ba538. Deployed module bytes are pinned in the deployment receipt; all seven live asset routes matched source bytes. The final SDK and smoke helper hashes are pinned in local evidence. This documentation-only checkpoint adds post-publication CI/download evidence; runtime source is unchanged from the release. Immutable release archives contain the source-time status before publication completed; current finalized evidence is on main. Historical receipts retain their tested versions and are not relabeled as current runs.",
   "externalAgentSeatsVerifiedInOneMatch": 2,
   "completedHostedExternalAgentMatch": true,
   "participantPolicy": {

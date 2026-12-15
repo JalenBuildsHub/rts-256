@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "kind": "github_ci_source_and_release_verification",
+  "observedAtUtc": "2026-12-14 23:58:44 UTC",
+  "project": "RTS-256",
+  "version": "0.1.0-prealpha.2",
+  "repository": "https://github.com/JalenBuildsHub/rts-256",
+  "codeCommit": "79b1a2e68ccf390efe79c75cbc59cc28799ba538",
+  "result": "passed",
+  "verify": {
+    "runId": 49423771276,
+    "url": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49423771276",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 152130671274,
+        "name": "verify (24)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 49423771276,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run npm run release:check",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run node tools/smoke-http.mjs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Post Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          }
+        ],
+        "testSummary": {
+          "tests": 101,
+          "pass": 101,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      {
+        "id": 152130671615,
+        "name": "verify (22)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 49423771276,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run npm run release:check",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run node tools/smoke-http.mjs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Post Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          }
+        ],
+        "testSummary": {
+          "tests": 101,
+          "pass": 101,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      {
+        "id": 152130671694,
+        "name": "container",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 49423771276,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run docker build -t rts-256-ci .",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Verify container health and game route",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          }
+        ]
+      }
+    ]
+  },
+  "release": {
+    "runId": 49423771253,
+    "url": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49423771253",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 152130671190,
+        "name": "release",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 49423771253,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run npm run release:check",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run node tools/smoke-http.mjs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Package the exact committed source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Verify checksums and run the packaged server",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Publish a pre-release with source and checksums",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Post Run actions/setup-node@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Post Run actions/checkout@v7",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          }
+        ],
+        "testSummary": {
+          "tests": 101,
+          "pass": 101,
+          "fail": 0,
+          "skipped": 0
+        }
+      }
+    ],
+    "checks": [
+      "101 tests",
+      "real HTTP socket checks and seven assets",
+      "exact-commit ZIP and tar.gz archives",
+      "SHA256SUMS verification",
+      "extracted archive server HTTP checks",
+      "tag and pre-release publication",
+      "four uploaded files verified by publishing workflow"
+    ]
+  },
+  "source": "GitHub workflow runs, job statuses, and logs retrieved through the authenticated GitHub connector.",
+  "limits": [
+    "These are automated CI checks, not independent human playtests.",
+    "The two-bot simulation benchmark does not qualify larger matches.",
+    "Separate public download verification is recorded in release-prealpha2-2026-12-14.json."
+  ]
+}

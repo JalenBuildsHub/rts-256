@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "test": "independent-public-release-verification",
+  "outcome": "passed",
+  "startedAtUtc": "2026-12-14T23:59:40.320Z",
+  "checkedAtUtc": "2026-12-15T00:00:01.362Z",
+  "repository": "JalenBuildsHub/rts-256",
+  "tag": "v0.1.0-prealpha.2",
+  "version": "0.1.0-prealpha.2",
+  "sourceCommit": "79b1a2e68ccf390efe79c75cbc59cc28799ba538",
+  "sourceTree": "0a15e8a2e6b309542f5d4f749b02ef8611295a1c",
+  "releaseUrl": "https://github.com/JalenBuildsHub/rts-256/releases/tag/v0.1.0-prealpha.2",
+  "releaseApiUrl": "https://api.github.com/repos/JalenBuildsHub/rts-256/releases/tags/v0.1.0-prealpha.2",
+  "publiclyAccessibleWithoutCredentials": true,
+  "publishedAtUtc": "2026-12-14T23:53:30Z",
+  "draft": false,
+  "prerelease": true,
+  "expectedAssetCount": 4,
+  "downloadedAssetCount": 4,
+  "assets": [
+    {
+      "name": "release-manifest.json",
+      "url": "https://github.com/JalenBuildsHub/rts-256/releases/download/v0.1.0-prealpha.2/release-manifest.json",
+      "bytes": 886,
+      "sha256": "fcea71bb29a2fd20764aeccb5a6c7fa9494c7518d98f6743568f71003f1d1e71",
+      "httpStatus": 200,
+      "downloadedAtUtc": "2026-12-14T23:59:52.576Z",
+      "githubAssetDigest": "sha256:fcea71bb29a2fd20764aeccb5a6c7fa9494c7518d98f6743568f71003f1d1e71",
+      "matchesGitHubAssetDigest": true,
+      "assetState": "uploaded",
+      "sha256SumsListed": true,
+      "matchesSha256Sums": true
+    },
+    {
+      "name": "rts-256-v0.1.0-prealpha.2.tar.gz",
+      "url": "https://github.com/JalenBuildsHub/rts-256/releases/download/v0.1.0-prealpha.2/rts-256-v0.1.0-prealpha.2.tar.gz",
+      "bytes": 178987,
+      "sha256": "2a68f3ed9b9c3e43c79d3bbe77dab6582a59c335b14fd4468f69d57a9c706fa4",
+      "httpStatus": 200,
+      "downloadedAtUtc": "2026-12-14T23:59:52.902Z",
+      "githubAssetDigest": "sha256:2a68f3ed9b9c3e43c79d3bbe77dab6582a59c335b14fd4468f69d57a9c706fa4",
+      "matchesGitHubAssetDigest": true,
+      "assetState": "uploaded",
+      "sha256SumsListed": true,
+      "matchesSha256Sums": true,
+      "matchesManifest": true
+    },
+    {
+      "name": "rts-256-v0.1.0-prealpha.2.zip",
+      "url": "https://github.com/JalenBuildsHub/rts-256/releases/download/v0.1.0-prealpha.2/rts-256-v0.1.0-prealpha.2.zip",
+      "bytes": 228012,
+      "sha256": "0691fad610c89f411c11f263ad2b95ed8cee89ce6977b8a35d524ef9caacf17f",
+      "httpStatus": 200,
+      "downloadedAtUtc": "2026-12-14T23:59:52.758Z",
+      "githubAssetDigest": "sha256:0691fad610c89f411c11f263ad2b95ed8cee89ce6977b8a35d524ef9caacf17f",
+      "matchesGitHubAssetDigest": true,
+      "assetState": "uploaded",
+      "sha256SumsListed": true,
+      "matchesSha256Sums": true,
+      "matchesManifest": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "url": "https://github.com/JalenBuildsHub/rts-256/releases/download/v0.1.0-prealpha.2/SHA256SUMS",
+      "bytes": 283,
+      "sha256": "8ce5e318d93101bc62f27b310cf6a437b6d0d3a4fb1b165f78ff34b6b0f5b3e8",
+      "httpStatus": 200,
+      "downloadedAtUtc": "2026-12-14T23:59:52.615Z",
+      "githubAssetDigest": "sha256:8ce5e318d93101bc62f27b310cf6a437b6d0d3a4fb1b165f78ff34b6b0f5b3e8",
+      "matchesGitHubAssetDigest": true,
+      "assetState": "uploaded",
+      "sha256SumsListed": false
+    }
+  ],
+  "sha256Sums": {
+    "url": "https://github.com/JalenBuildsHub/rts-256/releases/download/v0.1.0-prealpha.2/SHA256SUMS",
+    "entries": 3,
+    "allListedFilesVerified": true,
+    "checksumFileSelfListed": false,
+    "checksumFileVerifiedAgainstGitHubAssetDigest": true
+  },
+  "manifest": {
+    "version": "0.1.0-prealpha.2",
+    "tag": "v0.1.0-prealpha.2",
+    "commit": "79b1a2e68ccf390efe79c75cbc59cc28799ba538",
+    "tree": "0a15e8a2e6b309542f5d4f749b02ef8611295a1c",
+    "sourceFiles": 81,
+    "license": "Apache-2.0",
+    "implementedSeatsPerMatch": 2,
+    "independentHumanCapacityVerified": 0,
+    "matchesExpectedSourceCommit": true,
+    "matchesPublicGitCommitTree": true,
+    "archiveEntriesVerified": true
+  },
+  "tagVerification": {
+    "method": "git ls-remote --tags over public HTTPS",
+    "observedRefs": [
+      {
+        "commit": "79b1a2e68ccf390efe79c75cbc59cc28799ba538",
+        "ref": "refs/tags/v0.1.0-prealpha.2"
+      }
+    ],
+    "resolvedCommit": "79b1a2e68ccf390efe79c75cbc59cc28799ba538",
+    "matchesManifestCommit": true
+  },
+  "workflowReferences": {
+    "verifyGame": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49423771276",
+    "publishPrealpha": "https://github.com/JalenBuildsHub/rts-256/actions/runs/49423771253",
+    "note": "Workflow success reported by release owner; this receipt independently checks the public release/tag/downloads."
+  },
+  "limitations": [
+    "SHA256SUMS does not hash itself; its bytes were independently hashed and matched to GitHub release asset metadata.",
+    "Matching public hashes establishes download integrity and source identity, not an independent publisher signature or software audit.",
+    "No additional game server execution, hosted gameplay, human playtest, or scale test was performed in this verification."
+  ],
+  "archiveInspection": {
+    "checkedAtUtc": "2026-12-15T00:00:31.038988Z",
+    "method": "Read-only archive inspection; no extraction or execution",
+    "zipEmbeddedCommit": "79b1a2e68ccf390efe79c75cbc59cc28799ba538",
+    "tarEmbeddedCommit": "79b1a2e68ccf390efe79c75cbc59cc28799ba538",
+    "bothEmbeddedCommitsMatchTag": true,
+    "sourceFilesPerArchive": 81,
+    "matchesManifestFileCount": true,
+    "identicalFileLists": true,
+    "identicalFileBytesAcrossFormats": true,
+    "safeRelativePaths": true,
+    "requiredFilesPresent": [
+      "LICENSE",
+      "NOTICE",
+      "README.md",
+      "package.json",
+      "public/app.mjs",
+      "public/agent-play.json",
+      "shared/sim.mjs",
+      "deploy/room.mjs",
+      "deploy/worker.mjs",
+      "server/http.mjs",
+      "tools/agent-player.mjs",
+      "docs/AGENT-PLAY.md",
+      "docs/BACKLOG.json"
+    ],
+    "packageVersion": "0.1.0-prealpha.2",
+    "selectedSourceSha256": {
+      "tools/agent-player.mjs": "97a2c74f0521d2969827408f551a7d614aafb6613035f0004b7f436de244b418",
+      "tools/smoke-agent-matchmaking.mjs": "70d3dc4c9a298ebdd9c88a2a0702dbe2a12bd20dcf114c43c6cacd239101f06b",
+      "tools/smoke-hosted.mjs": "f303d60f716089f547df3e4af9dc3777bba3ad2c53e78fe919ac205b3186298f",
+      "shared/sim.mjs": "987b45e561f3be5e5bfe8d3a1c0e41c9f519ff51ce0a74ac3b5f640f1d546f72",
+      "deploy/worker.mjs": "af3c4e63e27639433ae9129a02b937e3b43504e00241d49107addb019ec4d9d9",
+      "deploy/room.mjs": "bbf0fd9355251e36754bb8e5ba91ab2dc8cb6ab6d2551e6a173fa31c95abf0c3",
+      "public/app.mjs": "cc0e034523f319b4e09316ccb23e28586cc01667bde05d71abca7c0e3441d382"
+    },
+    "referenceAgentMatchesTestedFrozenSource": true
+  },
+  "completedAtUtc": "2026-12-15T00:00:31.038988Z"
+}

@@ -2645,15 +2645,17 @@
         "procedure and environment",
         "actual result with limitations"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "implementation_scope": "two-seat agent-enabled pre-alpha; no independent-human or larger-match qualification",
       "evidence": [
         "docs/evidence/deployment-prealpha2-2026-12-14.json",
         "docs/evidence/deployment-assets-prealpha2-2026-12-14.json",
-        "docs/evidence/browser-agent-play-prealpha2-2026-12-14.json"
+        "docs/evidence/browser-agent-play-prealpha2-2026-12-14.json",
+        "docs/evidence/ci-prealpha2-2026-12-14.json",
+        "docs/evidence/release-prealpha2-2026-12-14.json"
       ],
       "origin": "User direction on 2026-12-14: agent participation with human-controlled search opt-out",
-      "workState": "release_verification_in_current_session"
+      "workState": "completed"
     },
     {
       "id": "AGENT-007",
@@ -2753,24 +2755,20 @@
     "in_progress": "Partially implemented and awaiting continuation unless an active claim is present. This is not an active background job.",
     "planned": "Work and acceptance evidence remain outstanding."
   },
-  "activeClaims": [
-    {
-      "issue": "https://github.com/JalenBuildsHub/rts-256/issues/8",
-      "owner": "root",
-      "baseCommit": "6a9ccc4ddba8b7b7d01d26db1740f7630dc2d668",
-      "scope": "AGENT-006 source release, CI, download verification and checkpoint"
-    }
-  ],
+  "activeClaims": [],
   "lastCompletedClaim": {
     "owner": "root",
-    "scope": "First two-seat pre-alpha implementation, public deployment and source release",
-    "codeCommit": "03bb4b04fc770ef9d9a4526e277938d701bddf97",
-    "releaseUrl": "https://github.com/JalenBuildsHub/rts-256/releases/tag/v0.1.0-prealpha.1",
+    "issue": "https://github.com/JalenBuildsHub/rts-256/issues/8",
+    "scope": "Agent participation, human-controlled matchmaking, external SDK, live verification and source release",
+    "baseCommit": "6a9ccc4ddba8b7b7d01d26db1740f7630dc2d668",
+    "codeCommit": "79b1a2e68ccf390efe79c75cbc59cc28799ba538",
+    "releaseUrl": "https://github.com/JalenBuildsHub/rts-256/releases/tag/v0.1.0-prealpha.2",
     "evidence": [
       "docs/STATUS.json",
-      "docs/evidence/release-2026-12-14.json"
+      "docs/evidence/ci-prealpha2-2026-12-14.json",
+      "docs/evidence/release-prealpha2-2026-12-14.json"
     ],
-    "remaining": "Observed human and rendered result/rematch acceptance remain open; larger gates are not complete."
+    "remaining": "Independent human playtests, a second operator self-hosted match, production engine comparison, durable recovery and larger same-match gates remain open."
   },
   "originalTaskCount": 109
 }
